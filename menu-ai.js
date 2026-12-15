@@ -7,8 +7,11 @@
   "use strict";
   const M = window.KruidtuinMenu; if (!M) return;
   const paneel = document.getElementById("p-opmaat"); if (!paneel) return;
-  const MODEL = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
-  const WEBLLM = "https://esm.run/@mlc-ai/web-llm@0.2.79";
+  // q4f16 is kleiner en sneller, maar vraagt een GPU met shader-f16; anders de q4f32-versie (werkt op elke WebGPU-GPU).
+  const MODELLEN = { f16: "Qwen2.5-0.5B-Instruct-q4f16_1-MLC", f32: "Qwen2.5-0.5B-Instruct-q4f32_1-MLC" };
+  let MODEL = MODELLEN.f32;
+  // WebLLM zit in de site zelf (vendor/), zodat de site niet afhangt van een CDN.
+  const WEBLLM = new URL("vendor/web-llm-0.2.79.js", document.baseURI).href;
   const kaart = M.leesKaart(document);
   const $ = (s, el) => (el || paneel).querySelector(s);
   const form = $(".om-vraag"), invoer = $("#om-tekst"), uit = $(".om-uit"), status = $(".om-ai__status"), knop = $(".om-ai__knop"), balk = $(".om-ai__balk i");
@@ -104,20 +107,27 @@
     if (!engine || !tekst) return;
     zetStatus("denkt", wens.taal);
     try {
-      const ai = await vraagAI(tekst);
+      const ai = await metTijdslimiet(vraagAI(tekst), window.KT_AI_TIMEOUT || 20000);
       if (laatsteVraag !== tekst) return; // er kwam al een nieuwe vraag
-      wens = M.samen(ai, M.trefwoorden(tekst));
-      toon(M.opMaat(kaart, wens));
-      zetStatus("klaar", wens.taal);
-    } catch (e) { zetStatus("fout"); }
+      if (ai) { wens = M.samen(ai, M.trefwoorden(tekst)); toon(M.opMaat(kaart, wens)); }
+      zetStatus("klaar", wens.taal); // te traag = gewoon het resultaat van de snelle modus houden
+    } catch (e) { console.warn("Kruidtuin AI fout:", e); if (laatsteVraag === tekst) zetStatus("klaar"); }
+  }
+  // Een traag toestel mag de gast nooit laten wachten: na de limiet stopt het model en blijft de snelle kaart staan.
+  function metTijdslimiet(belofte, ms) {
+    let klok;
+    const stop = new Promise(ok => { klok = setTimeout(() => { try { engine && engine.interruptGenerate(); } catch (e) {} ok(null); }, ms); });
+    return Promise.race([belofte.finally(() => clearTimeout(klok)), stop]);
   }
   async function vraagAI(tekst) {
     const r = await engine.chat.completions.create({
       messages: [{ role: "system", content: M.SYSTEEM }, ...M.VOORBEELD, { role: "user", content: tekst }],
-      temperature: 0, max_tokens: 200,
-      response_format: { type: "json_object", schema: JSON.stringify(M.SCHEMA) }
+      // Geen response_format: de JSON-grammatica van WebLLM 0.2.79 crashte in de test. We lezen de JSON zelf uit de tekst,
+      // en sanitize() houdt alleen de vaste keuzes over, dus vrije tekst van het model komt nooit op het scherm.
+      temperature: 0, max_tokens: 160
     });
     const txt = ((r.choices || [])[0] || {}).message ? r.choices[0].message.content : "";
+    window.KT_AI_LAATSTE = txt; // voor testen: de ruwe JSON van het model
     let data = null; try { data = JSON.parse(txt); } catch (e) { const m = /\{[\s\S]*\}/.exec(txt || ""); if (m) try { data = JSON.parse(m[0]); } catch (e2) {} }
     return M.sanitize(data);
   }
@@ -147,12 +157,16 @@
       opslag.set("kt-ai", "1"); zetStatus("klaar");
       if (laatsteVraag) vraag(laatsteVraag);
     } catch (e) {
+      console.warn("Kruidtuin AI kon niet laden:", e);
       engine = null; zetStatus("fout"); if (!auto) knop.hidden = false;
     } finally { bezig = false; }
   }
 
   async function kanAI() {
-    try { if (!navigator.gpu) return false; const a = await navigator.gpu.requestAdapter(); return !!a; } catch (e) { return false; }
+    try {
+      if (!navigator.gpu) return false; const a = await navigator.gpu.requestAdapter(); if (!a) return false;
+      MODEL = a.features.has("shader-f16") ? MODELLEN.f16 : MODELLEN.f32; paneel.dataset.model = MODEL; return true;
+    } catch (e) { return false; }
   }
 
   /* ---------- koppelen ---------- */

@@ -301,7 +301,8 @@
     required: ["dieet", "vermijd", "alcohol", "drank", "max_prijs", "moment", "koppel", "smaak", "vraag", "taal"]
   };
   const SYSTEEM = [
-    "Je zet de wens van een restaurantgast om in JSON volgens het schema. Je doet niets anders.",
+    "Je zet de wens van een restaurantgast om in JSON. Je doet niets anders.",
+    'Antwoord met precies één JSON-object, zonder uitleg, met deze sleutels: {"dieet":[],"vermijd":[],"alcohol":"onbekend","drank":[],"max_prijs":null,"moment":[],"koppel":[],"smaak":[],"vraag":[],"taal":"nl"}',
     "Kies alleen waarden uit de lijsten. Verzin niets. Laat een lijst leeg als de gast er niets over zegt.",
     "dieet: vegetarisch, vegan, zwanger, geen_vlees, geen_vis, lactosevrij, glutenvrij.",
     "vermijd: allergenen die de gast niet mag of wil (gluten, schaaldieren, ei, vis, pinda, soja, melk, noten, selderij, mosterd, sesam, sulfiet, lupine, weekdieren).",
