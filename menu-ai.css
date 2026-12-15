@@ -1,0 +1,67 @@
+/* Tab "Op maat" in de huisstijl van Kruidtuin (munt, inkt, duindoorn, papier, Archivo). */
+.demo-band{ background:var(--duindoorn); color:var(--inkt); text-align:center; font-weight:750; font-size:.78rem; letter-spacing:.04em; padding:7px 16px; position:relative; z-index:150; }
+
+.om{ display:grid; gap:40px; }
+@media (min-width:900px){ .om{ grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(36px, 6vw, 96px); align-items:start; } .om__links{ position:sticky; top:28px; } }
+.om__titel{ font-weight:900; font-stretch:90%; font-size:clamp(2rem, 4.4vw, 3.2rem); line-height:.95; letter-spacing:-.015em; margin:0 0 14px; }
+.om__titel em{ font-style:normal; background:var(--munt); padding:0 .12em; }
+.om__uitleg{ font-size:.95rem; max-width:44ch; margin-bottom:22px; }
+.om-vraag{ display:grid; grid-template-columns:minmax(0,1fr) auto; border:3px solid var(--inkt); background:#fff; }
+.om-vraag textarea{ font:inherit; font-size:1.05rem; border:0; padding:14px 14px 12px; min-height:92px; resize:vertical; background:none; color:var(--inkt); grid-column:1 / -1; }
+.om-vraag textarea:focus{ outline:none; }
+.om-vraag:focus-within{ outline:3px solid var(--duindoorn); outline-offset:3px; }
+.om-vraag button{ grid-column:2; appearance:none; border:0; border-radius:0; background:var(--inkt); color:var(--munt); font-family:var(--f); font-weight:850; font-stretch:115%; text-transform:uppercase; letter-spacing:.06em; font-size:.85rem; padding:14px 22px; cursor:pointer; }
+.om-vraag button:hover{ background:var(--munt); color:var(--inkt); }
+.om-voorbeelden{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 26px; }
+.om-voorbeelden button{ appearance:none; border:1.5px solid var(--inkt); border-radius:0; background:var(--papier); color:var(--inkt); font-family:var(--f); font-weight:650; font-size:.82rem; padding:8px 11px 7px; cursor:pointer; text-align:left; }
+.om-voorbeelden button:hover{ background:var(--munt-zacht); }
+
+.om-ai{ border-top:1px solid var(--lijn); padding-top:16px; display:grid; gap:10px; }
+.om-ai__status{ font-size:.85rem; color:var(--grijs); margin:0; }
+.om-ai__status::before{ content:""; display:inline-block; width:9px; height:9px; margin-right:8px; background:var(--grijs); vertical-align:1px; }
+[data-ai="klaar"] .om-ai__status::before{ background:var(--munt); }
+[data-ai="denkt"] .om-ai__status::before{ background:var(--duindoorn); }
+.om-ai__knop{ justify-self:start; appearance:none; border:2px solid var(--inkt); border-radius:0; background:var(--munt); color:var(--inkt); font-family:var(--f); font-weight:850; font-size:.85rem; padding:11px 15px 10px; cursor:pointer; text-align:left; }
+.om-ai__knop small{ display:block; font-weight:600; font-size:.74rem; margin-top:2px; }
+.om-ai__knop:hover{ background:var(--inkt); color:var(--munt); }
+.om-ai__balk{ height:6px; background:var(--lijn); display:none; }
+.om-ai__balk i{ display:block; height:100%; width:0; background:var(--munt); transition:width .3s; }
+[data-ai="laden"] .om-ai__balk{ display:block; }
+
+.om-uit{ display:grid; gap:30px; min-width:0; }
+.om-leeg{ font-size:1.05rem; color:var(--grijs); border-top:3px solid var(--inkt); padding-top:18px; }
+.om-kop{ margin:0 0 12px; }
+.om-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.om-chip{ appearance:none; display:inline-flex; gap:10px; align-items:center; border:0; border-radius:0; background:var(--inkt); color:var(--papier); font-family:var(--f); font-weight:700; font-size:.88rem; padding:8px 10px 7px 12px; cursor:pointer; }
+.om-chip__x{ color:var(--munt); font-weight:900; }
+.om-chip:hover{ background:var(--duindoorn-inkt); }
+.om-meld, .om-info{ border-left:6px solid var(--munt); background:#fff; padding:14px 16px; display:grid; gap:8px; font-size:.98rem; }
+.om-info{ border-left-color:var(--inkt); }
+.om-budget{ font-weight:800; }
+.om-blad + .om-blad{ margin-top:22px; }
+.om-moment{ font-weight:900; font-stretch:94%; text-transform:uppercase; font-size:1.3rem; margin:0 0 6px; }
+.om-gangen{ list-style:none; margin:0; padding:0; border-top:3px solid var(--inkt); }
+.om-gang{ display:grid; grid-template-columns:2.4rem minmax(0,1fr); gap:14px; padding:14px 0 12px; border-bottom:1px solid var(--lijn); }
+.om-opties{ display:grid; gap:10px; }
+.om-gerecht__naam{ margin:0; font-weight:800; font-stretch:94%; font-size:clamp(1.15rem, 2.2vw, 1.5rem); line-height:1.1; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
+.om-status{ font-weight:800; font-stretch:115%; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 7px 3px; background:var(--munt); color:var(--inkt); }
+.om-aanpassen .om-status{ background:var(--munt-zacht); }
+.om-vragen .om-status{ background:var(--duindoorn); color:var(--inkt); }
+.om-reden{ margin:4px 0 0; font-size:.9rem; color:var(--grijs); }
+.om-dranken{ list-style:none; margin:0; padding:0; border-top:3px solid var(--inkt); }
+.om-dranken li{ padding:12px 0 11px; border-bottom:1px solid var(--lijn); }
+.om-dranken .r{ display:flex; justify-content:space-between; gap:14px; align-items:baseline; }
+.om-dranken b{ font-weight:800; }
+.om-dranken .p{ font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.om-dranken p{ margin-top:4px; font-size:.9rem; max-width:60ch; }
+.om-voet{ display:grid; gap:12px; justify-items:start; }
+.om-noot{ font-size:.8rem; color:var(--grijs); max-width:60ch; }
+@media (max-width:599px){
+  .om-vraag button{ grid-column:1 / -1; }
+  .om-dranken .r{ flex-direction:column; gap:2px; }
+}
+@media (orientation:landscape) and (max-height:500px){
+  .om__links{ position:static; }
+  .om-vraag textarea{ min-height:60px; }
+}
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }

@@ -2,6 +2,7 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kruidtuin · Restaurant in Gent</title>
 <meta name="description" content="Restaurant Kruidtuin, Kortrijksesteenweg 27 in Gent. Lichte seizoenskeuken met producten van lokale kweek. Lunch van drie of vier gangen vanaf 49 euro, vijfgangendiner 79 euro. Open op dinsdag, woensdag, vrijdag en zaterdag.">
@@ -429,8 +430,10 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 }
 
 </style>
+<link rel="stylesheet" href="menu-ai.css">
 </head>
 <body>
+<p class="demo-band">Voorstel / demo door Samuel, geen officiële website</p>
 <a class="skip" href="#hoofd">Naar de inhoud</a>
 
 <nav class="rail" aria-label="Hoofdmenu">
@@ -594,6 +597,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
         <button class="tab" type="button" role="tab" id="tab-lunch" aria-controls="p-lunch" aria-selected="true" data-hash="lunch">Lunch</button>
         <button class="tab" type="button" role="tab" id="tab-diner" aria-controls="p-diner" aria-selected="false" tabindex="-1" data-hash="diner">Diner</button>
         <button class="tab" type="button" role="tab" id="tab-drank" aria-controls="p-drank" aria-selected="false" tabindex="-1" data-hash="drank">Drank</button>
+        <button class="tab" type="button" role="tab" id="tab-opmaat" aria-controls="p-opmaat" aria-selected="false" tabindex="-1" data-hash="opmaat">Op maat ✦</button>
         <span class="tabs__streep" aria-hidden="true"></span>
       </div>
 
@@ -613,22 +617,22 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
             <ol class="gangen">
               <li class="gang">
                 <span class="gang__nr">1</span>
-                <div class="gerecht"><p class="gerecht__hoofd">Venkel</p><p class="gerecht__rest">karnemelk, zeeuwse mossel, zomerpostelein</p></div>
+                <div class="gerecht" data-tags="weekdieren melk" data-soort="vis"><p class="gerecht__hoofd">Venkel</p><p class="gerecht__rest">karnemelk, zeeuwse mossel, zomerpostelein</p></div>
               </li>
               <li class="gang">
                 <span class="gang__nr">2</span>
                 <div>
-                  <div class="gerecht"><p class="gerecht__hoofd">Heek</p><p class="gerecht__rest">pijlinktvis, kooltjes, groene paprika, bisque</p></div>
+                  <div class="gerecht" data-tags="vis weekdieren schaaldieren" data-soort="vis"><p class="gerecht__hoofd">Heek</p><p class="gerecht__rest">pijlinktvis, kooltjes, groene paprika, bisque</p></div>
                   <p class="of label">en/of</p>
-                  <div class="gerecht"><p class="gerecht__hoofd">Rundswang</p><p class="gerecht__rest">girolles, mousseline aardappel, hazelnoot, pompoen</p></div>
+                  <div class="gerecht" data-tags="noten melk" data-soort="vlees"><p class="gerecht__hoofd">Rundswang</p><p class="gerecht__rest">girolles, mousseline aardappel, hazelnoot, pompoen</p></div>
                 </div>
               </li>
               <li class="gang">
                 <span class="gang__nr">3</span>
                 <div>
-                  <div class="gerecht"><p class="gerecht__hoofd">IJs popcorn</p><p class="gerecht__rest">mandarijn, crumble, gezouten karamel</p></div>
+                  <div class="gerecht" data-tags="melk gluten" data-soort="veg"><p class="gerecht__hoofd">IJs popcorn</p><p class="gerecht__rest">mandarijn, crumble, gezouten karamel</p></div>
                   <p class="of label">en/of</p>
-                  <div class="gerecht"><p class="gerecht__hoofd">Selectie kazen</p><p class="gerecht__rest">chutney en brood <span class="gerecht__extra">+8</span></p></div>
+                  <div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p class="gerecht__hoofd">Selectie kazen</p><p class="gerecht__rest">chutney en brood <span class="gerecht__extra">+8</span></p></div>
                 </div>
               </li>
             </ol>
@@ -654,18 +658,18 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
           <div>
             <ol class="gangen">
               <li class="gang"><span class="gang__nr">1</span>
-                <div class="gerecht"><p class="gerecht__hoofd">Zeeuwse mossel</p><p class="gerecht__rest">venkel, karnemelk, zomerpostelein</p></div></li>
+                <div class="gerecht" data-tags="weekdieren melk" data-soort="vis"><p class="gerecht__hoofd">Zeeuwse mossel</p><p class="gerecht__rest">venkel, karnemelk, zomerpostelein</p></div></li>
               <li class="gang"><span class="gang__nr">2</span>
-                <div class="gerecht"><p class="gerecht__hoofd">Tartaar van runderbavette</p><p class="gerecht__rest"><mark>duindoornbes</mark>, wortel, zonnebloempit</p></div></li>
+                <div class="gerecht" data-tags="rund rauw" data-soort="vlees"><p class="gerecht__hoofd">Tartaar van runderbavette</p><p class="gerecht__rest"><mark>duindoornbes</mark>, wortel, zonnebloempit</p></div></li>
               <li class="gang"><span class="gang__nr">3</span>
-                <div class="gerecht"><p class="gerecht__hoofd">Heek</p><p class="gerecht__rest">pijlinktvis, kooltjes, groene paprika, bisque</p></div></li>
+                <div class="gerecht" data-tags="vis weekdieren schaaldieren" data-soort="vis"><p class="gerecht__hoofd">Heek</p><p class="gerecht__rest">pijlinktvis, kooltjes, groene paprika, bisque</p></div></li>
               <li class="gang"><span class="gang__nr">4</span>
-                <div class="gerecht"><p class="gerecht__hoofd">Rundswang</p><p class="gerecht__rest">girolles, mousseline aardappel, hazelnoot, pompoen</p></div></li>
+                <div class="gerecht" data-tags="noten melk" data-soort="vlees"><p class="gerecht__hoofd">Rundswang</p><p class="gerecht__rest">girolles, mousseline aardappel, hazelnoot, pompoen</p></div></li>
               <li class="gang"><span class="gang__nr">5</span>
                 <div>
-                  <div class="gerecht"><p class="gerecht__hoofd">IJs popcorn</p><p class="gerecht__rest">mandarijn, crumble, gezouten karamel</p></div>
+                  <div class="gerecht" data-tags="melk gluten" data-soort="veg"><p class="gerecht__hoofd">IJs popcorn</p><p class="gerecht__rest">mandarijn, crumble, gezouten karamel</p></div>
                   <p class="of label">en/of</p>
-                  <div class="gerecht"><p class="gerecht__hoofd">Selectie kazen</p><p class="gerecht__rest">chutney, brood <span class="gerecht__extra">+8</span></p></div>
+                  <div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p class="gerecht__hoofd">Selectie kazen</p><p class="gerecht__rest">chutney, brood <span class="gerecht__extra">+8</span></p></div>
                 </div></li>
             </ol>
             <div class="menu-noten">
@@ -834,6 +838,33 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Podere Il Macchione, Vino Nobile di Montepulciano DOCG, 2021</b><span class="p">82</span></div><p>Diep robijnrood met een stevige body. Sappig fruit van pruim en cassis, een jonge tanninestructuur en frisse zuren van de sangiovese.</p></li>
             </ul>
           </section>
+        </div>
+      </div>
+      <div class="paneel" role="tabpanel" id="p-opmaat" aria-labelledby="tab-opmaat" hidden data-ai="uit">
+        <div class="om">
+          <div class="om__links">
+            <p class="om__titel">Jouw kaart, <em>op maat</em>.</p>
+            <p class="om__uitleg">Zeg wat je wil of niet mag. De kaart past zich aan: wat past, wat de keuken kan aanpassen en welke drank erbij hoort.</p>
+            <form class="om-vraag" autocomplete="off">
+              <label class="sr-only" for="om-tekst">Jouw wens</label>
+              <textarea id="om-tekst" maxlength="300" rows="3" placeholder="Bv. ik ben zwanger en eet geen rauw vlees"></textarea>
+              <button type="submit">Pas aan</button>
+            </form>
+            <div class="om-voorbeelden" aria-label="Voorbeelden">
+              <button type="button" data-voorbeeld="Ik ben zwanger">Ik ben zwanger</button>
+              <button type="button" data-voorbeeld="Ik eet vegetarisch">Vegetarisch</button>
+              <button type="button" data-voorbeeld="Geen alcohol, ik moet nog rijden">Geen alcohol, ik rijd</button>
+              <button type="button" data-voorbeeld="Witte wijn bij de vis, fles onder 55 euro">Witte wijn bij de vis onder €55</button>
+              <button type="button" data-voorbeeld="Ik ben allergisch aan noten">Notenallergie</button>
+              <button type="button" data-voorbeeld="No shellfish please, and something fresh to drink">In English</button>
+            </div>
+            <div class="om-ai">
+              <p class="om-ai__status" role="status">Snelle modus.</p>
+              <div class="om-ai__balk" aria-hidden="true"><i></i></div>
+              <button class="om-ai__knop" type="button" hidden>Zet de slimme AI aan<small>Eenmalig ± 300 MB, draait op je eigen toestel</small></button>
+            </div>
+          </div>
+          <div class="om-uit" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -1332,5 +1363,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   }
 })();
 </script>
+<script src="menu-ai-engine.js"></script>
+<script src="menu-ai.js"></script>
 </body>
 </html>
