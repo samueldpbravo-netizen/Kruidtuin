@@ -5,7 +5,7 @@
   --duindoorn:#E8731C; --duindoorn-zacht:#FBE3D0; --duindoorn-inkt:#A84A08; --papier:#F5F7F3; --wit:#fff;
   --lijn:rgba(11,15,13,.1); --lijn-2:rgba(11,15,13,.16);
   --f:"Archivo","Helvetica Neue",Arial,sans-serif; --ease:cubic-bezier(.2,.8,.2,1); --veer:cubic-bezier(.34,1.56,.64,1);
-  --r:18px; --kop:60px; --blad:max(270px, 36dvh);
+  --r:18px; --kop:60px; --blad:max(210px, 33.333%);
 }
 *{ box-sizing:border-box; }
 html,body{ height:100%; }
