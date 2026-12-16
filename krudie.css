@@ -81,6 +81,9 @@ body.is-intro.is-binnen .app{ visibility:visible; }
 .klaar:active{ transform:scale(.95); }
 
 /* ---------- podium (boven): wensen, kaart, dranken ---------- */
+.podium{ scrollbar-width:thin; scrollbar-color:rgba(11,15,13,.15) transparent; }
+.podium::-webkit-scrollbar{ width:6px; } .podium::-webkit-scrollbar-thumb{ background:rgba(11,15,13,.15); border-radius:6px; }
+button, .snel, .blad__greep, .kop, .slim{ -webkit-user-select:none; user-select:none; }
 .podium{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 16px 20px; display:flex; flex-direction:column; gap:14px; transition:opacity .3s; }
 .podium > *{ flex-shrink:0; }
 .app:has(.blad.is-open) .podium{ opacity:0; }
