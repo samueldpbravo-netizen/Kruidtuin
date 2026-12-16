@@ -5,7 +5,8 @@
    Alles wordt getoond met textContent. */
 (function () {
   "use strict";
-  const M = window.KruidtuinMenu, AI = window.KruidtuinAI;
+  const M = window.KruidtuinMenu, AI = window.KruidtuinAI, B = window.KrudieBrein;
+  const kies = a => Array.isArray(a) ? a[Math.floor(Math.random() * a.length)] : a;
   const $ = s => document.querySelector(s);
   const lijst = $(".berichten"), snel = $(".snel"), form = $(".invoer"), invoer = $("#kr-tekst"), status = $(".kop__status");
   const blad = $(".blad"), greep = $(".blad__greep"), podium = $(".podium");
@@ -38,7 +39,7 @@
   const Z = {
     nl: {
       intro: "Hallo! Ik ben Krudie, jouw hulp vandaag.",
-      welkom: ["Hallo! Ik ben Krudie 🌿 Zeg wat je niet mag of niet wil, dan pas ik de kaart hierboven aan.", "Ik weet ook alles over de uren, prijzen, de weg en reserveren."],
+      welkom: ["Hallo! Ik ben Krudie 🌿 Zeg wat je niet mag of niet wil, dan pas ik de kaart hierboven aan.", "Vraag me ook wat er in een gerecht zit, welke wijn past, hoe laat het is of wanneer we open zijn."],
       terug: "Welkom terug! Wat wil je nog weten?",
       denkt: "denkt na…", status: "Hulp van Kruidtuin", statusSlim: "✦ Slimme modus aan",
       titel: "Wat eten we vandaag?", titelOpMaat: "Jouw kaart op maat", kaartNu: "De kaart", kaartJij: "Jouw kaart",
@@ -46,21 +47,21 @@
       menuWens: "Hierboven staat de kaart. Zeg wat je niet mag of niet wil, dan pas ik ze aan.",
       menuKlaar: n => n ? `Klaar! Kijk hierboven: bij ${n} gerecht${n > 1 ? "en" : ""} moet je even opletten.` : "Goed nieuws: alles op de kaart past. Kijk maar hierboven.",
       drankKlaar: "Ik zette een paar dranken voor je klaar, hierboven.", drank: "Dranken voor jou", geenDrank: "Daar vind ik geen drank voor op de kaart. Vraag het gerust aan het personeel.",
-      noot: "Allergenen zijn een inschatting. Zeg ze altijd bij je reservatie.",
+      noot: "Allergenen zijn een inschatting. Zeg ze altijd aan het personeel.",
       toon: "Toon op de website", reserveer: "Reserveer een tafel", bekijk: "Bekijk de kaart ↑",
       hallo: "Hallo! Waarmee kan ik helpen? Het menu, een allergie, wijn of de uren?",
       dank: "Graag gedaan! Nog iets? Of tik rechtsboven op Klaar.",
       dag: "Smakelijk! Ik breng je naar de website.",
-      onbekend: "Dat weet ik niet. Ik help met het menu, allergieën, wijn, uren, prijzen en de weg. Voor iets anders: bel 09 311 99 89.",
+      onbekend: ["Hmm, dat weet ik niet zeker. Ik ken de kaart, allergieën, de wijn en het restaurant. Voor de rest helpt het personeel je graag.", "Daar moet ik je het antwoord op schuldig blijven 🌿 Vraag het gerust aan het personeel, of vraag mij iets over de gerechten of de wijn.", "Dat is niet mijn blaadje. Ik help je met de kaart, allergieën en drank; voor iets anders is het personeel er."],
       opnieuw: "Oké, we beginnen opnieuw. Wat wil je weten?",
       tafelgenoot: "Jij drinkt geen alcohol, dus de wijn is voor je tafelgenoot. Vraag gerust naar de alcoholvrije dranken.",
       slimLaden: "Slimme modus laden", slimAan: "✦ Slimme modus staat aan, op je eigen toestel.", slimFout: "De slimme modus lukt niet op dit toestel. Ik begrijp je ook zo.",
-      snel: ["Wat staat er op het menu?", "Ik ben zwanger", "Ik eet vegetarisch", "Notenallergie", "Witte wijn onder €50", "Geen alcohol, ik rijd", "Wanneer zijn jullie open?", "Waar zijn jullie?", "Wat kost het?"],
+      snel: ["Wat staat er op het menu?", "Ik ben zwanger", "Ik eet vegetarisch", "Notenallergie", "Witte wijn onder €50", "Geen alcohol, ik rijd", "Wat is het dessert?", "Hebben jullie een kindermenu?", "Tot hoe laat is de keuken open?"],
       begin: "Opnieuw", lunch: "Lunch", diner: "Diner", groter: "Chat groter maken", kleiner: "Chat kleiner maken", glas: " glas"
     },
     en: {
       intro: "Hi! I'm Krudie, your helper today.",
-      welkom: ["Hi! I'm Krudie 🌿 Tell me what you can't or don't want to eat, and I'll adapt the menu above.", "I also know the hours, prices, directions and booking."],
+      welkom: ["Hi! I'm Krudie 🌿 Tell me what you can't or don't want to eat, and I'll adapt the menu above.", "Ask me what's in a dish, which wine fits, what time it is or when we're open."],
       terug: "Welcome back! What else would you like to know?",
       denkt: "thinking…", status: "Kruidtuin's helper", statusSlim: "✦ Smart mode on",
       titel: "What are we eating today?", titelOpMaat: "Your menu, tailored", kaartNu: "The menu", kaartJij: "Your menu",
@@ -68,16 +69,16 @@
       menuWens: "The menu is up top. Tell me what you can't or don't want to eat and I'll adapt it.",
       menuKlaar: n => n ? `Done! Look above: watch out with ${n} dish${n > 1 ? "es" : ""}.` : "Good news: everything on the menu fits. Have a look above.",
       drankKlaar: "I picked a few drinks for you, up top.", drank: "Drinks for you", geenDrank: "I can't find a drink for that on the list. Please ask the staff.",
-      noot: "Allergens are an estimate. Always mention them when you book.",
+      noot: "Allergens are an estimate. Always tell the staff.",
       toon: "Show on the website", reserveer: "Book a table", bekijk: "See the menu ↑",
       hallo: "Hi! How can I help? The menu, an allergy, wine or the hours?",
       dank: "You're welcome! Anything else? Or tap Done at the top right.",
       dag: "Enjoy your meal! I'll take you to the website.",
-      onbekend: "I don't know that. I can help with the menu, allergies, wine, hours, prices and directions. For anything else: call 09 311 99 89.",
+      onbekend: ["Hmm, I'm not sure about that. I know the menu, allergies, the wine and the restaurant. For anything else, the staff will gladly help.", "I'll have to pass on that one 🌿 Ask the staff, or ask me about the dishes or the wine."],
       opnieuw: "Okay, let's start over. What would you like to know?",
       tafelgenoot: "You don't drink alcohol, so the wine is for your companion. Just ask for the alcohol-free drinks.",
       slimLaden: "Loading smart mode", slimAan: "✦ Smart mode is on, on your own device.", slimFout: "Smart mode doesn't work on this device. I understand you anyway.",
-      snel: ["What's on the menu?", "I'm pregnant", "I'm vegetarian", "Nut allergy", "White wine under €50", "No alcohol, I'm driving", "When are you open?", "Where are you?", "How much is it?"],
+      snel: ["What's on the menu?", "I'm pregnant", "I'm vegetarian", "Nut allergy", "White wine under €50", "No alcohol, I'm driving", "What's for dessert?", "Is there a kids' menu?", "Until when is the kitchen open?"],
       begin: "Start over", lunch: "Lunch", diner: "Dinner", groter: "Make chat bigger", kleiner: "Make chat smaller", glas: " glass"
     }
   };
@@ -151,7 +152,7 @@
   }
 
   /* ---------- podium: wensen, kaart, dranken ---------- */
-  const podiumStaat = { chips: [], menu: null, moment: "diner", dranken: [], tafelgenoot: false, geenDrank: false };
+  const podiumStaat = { chips: [], menu: null, moment: B ? B.standaardMoment(B.nu()) : "diner", dranken: [], tafelgenoot: false, geenDrank: false };
   const st = s => el("span", "st st--" + s, s === "past" ? t().past : s === "aanpassen" ? t().aanpassen : t().vragen);
   function neutraleKaart() {
     return ["lunch", "diner"].map(m => { const g = {}; kaart.gerechten.filter(x => x.moment === m).forEach(x => (g[x.gang] = g[x.gang] || []).push(x)); return { moment: m, gangen: Object.keys(g).sort((a, b) => a - b).map(k => ({ nr: Number(k), opties: g[k] })) }; });
@@ -170,8 +171,6 @@
     }
     sec.append(kop);
     const m = menus.find(x => x.moment === podiumStaat.moment);
-    const prijzen = kaart.menus.filter(x => x.moment === m.moment && !x.extra).map(x => "€" + x.bedrag).join(" / ");
-    if (prijzen) sec.append(el("p", "kaart__prijs", (m.moment === "lunch" ? t().lunch : t().diner) + " · " + prijzen));
     const ol = el("ol");
     m.gangen.forEach(g => {
       const li = el("li"); li.append(el("span", "nr", String(g.nr))); const kol = el("div");
@@ -204,8 +203,7 @@
       const a = el("button", "actie actie--hoofd", t().toon + " →"); a.type = "button"; a.addEventListener("click", () => naarSite("#opmaat"));
       ac.append(a);
     }
-    const r = el("button", "actie", t().reserveer); r.type = "button"; r.addEventListener("click", () => naarSite("#reserveren")); ac.append(r);
-    ac.hidden = false;
+    ac.hidden = !ac.children.length;
     const noot = $(".podium__noot"); noot.textContent = t().noot; noot.hidden = !podiumStaat.menu;
   }
   function toonPodium(doel) {
@@ -238,8 +236,13 @@
     invoer.value = "";
     rij = rij.then(() => antwoord(tekst)).catch(() => {});
   }
+  // de gast zit al in het restaurant: niet "bij je reservatie" maar "aan het personeel"
+  const terPlekke = m => m.replace(/laat het weten bij je reservatie/g, "zeg het aan het personeel").replace(/zeg het bij je reservatie/g, "zeg het aan het personeel")
+    .replace(/Bel even, dan/g, "Vraag het personeel, dan").replace(/mention it when you book and/g, "tell the staff and").replace(/mention it when you book/g, "tell the staff")
+    .replace(/Give them a call to see what is possible/g, "Ask the staff what is possible");
+  const ctx = {}; // waar het gesprek over ging, voor vragen als "en morgen?"
   async function antwoord(tekst) {
-    gast(tekst); invoer.value = "";
+    gast(tekst);
     const plek = typBericht();
     const begin = performance.now();
     await kaartKlaar;
@@ -247,6 +250,8 @@
     let w = M.trefwoorden(tekst);
     if (AI && AI.actief()) { const ai = await AI.wens(tekst); if (ai) w = M.samen(ai, w); }
     const andereTaal = w.taal !== taal; taal = w.taal;
+    // het brein: klok, dag, uren, gerechten, kleine praat
+    const brein = B ? B.begrijp(tekst, { taal, kaart, ctx, geenGerecht: !!(w.drank.length || w.koppel.length || w.smaak.length) }) : { ids: [], antwoorden: [] };
     // nadenken mag even duren: zo voelt het als een gesprek
     const denktijd = 650 + Math.min(900, tekst.length * 18) + Math.random() * 400;
     await wacht(Math.max(0, denktijd - (performance.now() - begin)));
@@ -256,55 +261,48 @@
       geheugen = null; meeTekst = []; Object.assign(podiumStaat, { chips: [], menu: null, dranken: [], tafelgenoot: false });
       tekenPodium(true); tekenSnel(); return zeg([{ tekst: t().opnieuw }], plek);
     }
-    const etenWens = w.dieet.length || w.vermijd.length || w.alcohol !== "onbekend";
+    // wat over eten of drinken gaat (niet: "kindermenu", "tafel", "open")
+    const etenWens = !!(w.dieet.length || w.vermijd.length || w.alcohol !== "onbekend");
+    const drankWens = !!(w.drank.length || w.koppel.length || w.smaak.length);
     if (etenWens) { geheugen = M.samen(w, geheugen || M.trefwoorden("")); meeTekst.push(tekst); }
-    if (R.klaar.test(zin) && M.isLeeg(w)) {
+    if (R.klaar.test(zin) && !etenWens && !drankWens && !brein.ids.length) {
       await zeg([{ tekst: t().dag }], plek); plant("zwaai"); await wacht(1200); return naarSite(meeTekst.length ? "#opmaat" : "");
     }
-    // de wens van nu, aangevuld met wat Krudie al weet (allergieën blijven gelden)
-    const nu = geheugen ? M.samen(w, Object.assign({}, geheugen, { drank: [], koppel: [], smaak: [], vraag: [], max_prijs: null, moment: [] })) : w;
-    nu.taal = w.taal;
-    if (!etenWens && (w.drank.length || w.max_prijs != null || w.koppel.length || w.smaak.length)) meeTekst.push(tekst);
-    const res = M.opMaat(kaart, nu);
-    // Vraagt de gast zelf naar wijn of bier terwijl Krudie "geen alcohol" onthoudt (bv. zwanger)? Dan is die drank voor een tafelgenoot.
-    const vraagtAlcohol = w.drank.some(d => ["wijn", "rood", "wit", "rose", "schuim", "bier", "aperitief"].includes(d)) && w.alcohol !== "nee";
-    let tafelgenoot = false;
-    if (vraagtAlcohol && nu.alcohol === "nee") {
-      const voorAnder = M.opMaat(kaart, Object.assign({}, w, { dieet: [], vermijd: [], alcohol: "onbekend" }));
-      res.dranken = voorAnder.dranken; res.geenDrank = voorAnder.geenDrank; tafelgenoot = true;
-    }
-    const nieuwEten = !!(w.dieet.length || w.vermijd.length || w.moment.length);
-    const regels = [];
+    const regels = brein.antwoorden.map(a => ({ tekst: a }));
 
-    if (res.leeg || (!w.dieet.length && !w.vermijd.length && !w.drank.length && !w.koppel.length && !w.smaak.length && w.max_prijs == null && !w.vraag.length && w.alcohol === "onbekend")) {
-      if (R.menu.test(zin)) { toonPodium(); regels.push({ tekst: t().menuWens }); }
-      else if (R.dank.test(zin)) regels.push({ tekst: t().dank });
-      else if (R.hallo.test(zin)) regels.push({ tekst: t().hallo });
-      else regels.push({ tekst: t().onbekend });
+    if (etenWens || drankWens) {
+      // de wens van nu, aangevuld met wat Krudie al weet (allergieën blijven gelden)
+      const w2 = Object.assign({}, w, { vraag: [], max_prijs: drankWens ? w.max_prijs : null, moment: etenWens ? w.moment : [] });
+      const nu = geheugen ? M.samen(w2, Object.assign({}, geheugen, { drank: [], koppel: [], smaak: [], vraag: [], max_prijs: null, moment: [] })) : w2;
+      nu.taal = w.taal;
+      if (!etenWens) meeTekst.push(tekst);
+      const res = M.opMaat(kaart, nu);
+      // Vraagt de gast zelf naar wijn of bier terwijl Krudie "geen alcohol" onthoudt (bv. zwanger)? Dan is die drank voor een tafelgenoot.
+      const vraagtAlcohol = w.drank.some(d => ["wijn", "rood", "wit", "rose", "schuim", "bier", "aperitief"].includes(d)) && w.alcohol !== "nee";
+      let tafelgenoot = false;
+      if (vraagtAlcohol && nu.alcohol === "nee") {
+        const voorAnder = M.opMaat(kaart, Object.assign({}, w2, { dieet: [], vermijd: [], alcohol: "onbekend" }));
+        res.dranken = voorAnder.dranken; res.geenDrank = voorAnder.geenDrank; tafelgenoot = true;
+      }
+      if (geheugen) podiumStaat.chips = res.chips.filter(c => ["dieet", "vermijd", "alcohol"].includes(c.veld));
+      if (etenWens && res.menu.length) { podiumStaat.menu = res.menu; if (w.moment.length === 1) podiumStaat.moment = w.moment[0]; }
+      if (drankWens) { podiumStaat.dranken = res.dranken; podiumStaat.tafelgenoot = tafelgenoot && res.dranken.length > 0; }
+      tekenPodium(true); toonPodium(drankWens && !etenWens ? $(".dranken") : null);
+      if (etenWens) res.meldingen.forEach(m => regels.push({ meld: terPlekke(m) }));
+      if (etenWens && res.menu.length) {
+        const opletten = res.menu.reduce((n, m) => n + m.gangen.reduce((k, g) => k + g.opties.filter(o => o.status !== "past").length, 0), 0);
+        regels.push({ tekst: t().menuKlaar(opletten) });
+      }
+      if (drankWens) regels.push({ tekst: res.dranken.length ? t().drankKlaar : t().geenDrank });
       return zeg(regels, plek);
     }
 
-    // podium bijwerken: wensen, kaart en/of dranken
-    let podiumNieuw = false;
-    if (geheugen && res.chips.length) podiumStaat.chips = res.chips.filter(c => ["dieet", "vermijd", "alcohol"].includes(c.veld));
-    if (res.menu.length && nieuwEten) {
-      podiumStaat.menu = res.menu; if (w.moment.length === 1) podiumStaat.moment = w.moment[0]; podiumNieuw = true;
+    if (!regels.length) {
+      if (R.menu.test(zin)) { toonPodium(); regels.push({ tekst: t().menuWens }); }
+      else if (R.dank.test(zin)) regels.push({ tekst: t().dank });
+      else if (R.hallo.test(zin)) regels.push({ tekst: t().hallo });
+      else regels.push({ tekst: kies(t().onbekend) });
     }
-    const vraagtDrank = !!(w.drank.length || w.koppel.length || w.smaak.length);
-    if (vraagtDrank) { podiumStaat.dranken = res.dranken; podiumStaat.tafelgenoot = tafelgenoot && res.dranken.length > 0; podiumNieuw = true; }
-    if (podiumNieuw) { tekenPodium(true); toonPodium(vraagtDrank && !nieuwEten ? $(".dranken") : null); }
-
-    // chat: kort
-    res.antwoorden.forEach(a => regels.push({ tekst: a }));
-    if (nieuwEten) res.meldingen.forEach(m => regels.push({ meld: m }));
-    if (res.menu.length && nieuwEten) {
-      const opletten = res.menu.reduce((n, m) => n + m.gangen.reduce((k, g) => k + g.opties.filter(o => o.status !== "past").length, 0), 0);
-      regels.push({ tekst: t().menuKlaar(opletten) });
-    }
-    if (res.budget && !w.drank.length) regels.push({ tekst: res.budget });
-    if (vraagtDrank) regels.push(res.dranken.length ? { tekst: t().drankKlaar } : { tekst: t().geenDrank });
-    if (!regels.length) regels.push({ tekst: t().onbekend });
-    if (w.vraag.includes("reserveren")) regels.push({ knop: [t().reserveer + " →", () => naarSite("#reserveren")] });
     return zeg(regels, plek);
   }
 

@@ -434,11 +434,9 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 </style>
 <link rel="stylesheet" href="menu-ai.css">
 <script>
-/* Eerste bezoek in deze sessie: eerst Krudie, de hulp. Niet bij een link naar een deel van de site, niet voor zoekrobots. */
-(function () { try {
-  if (location.hash || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent) || sessionStorage.getItem("kt-krudie-gezien")) return;
-  sessionStorage.setItem("kt-krudie-gezien", "1"); location.replace("krudie.html");
-} catch (e) {} })();
+/* Krudie (krudie.html) is de QR-pagina voor gasten in het restaurant. Wie de site gewoon opzoekt, ziet de gewone site.
+   Kwam de gast via Krudie hierheen, dan staat rechtsonder een knop terug naar Krudie. */
+(function () { try { if (sessionStorage.getItem("kt-krudie-gezien")) document.documentElement.classList.add("via-krudie"); } catch (e) {} })();
 </script>
 </head>
 <body>

@@ -67,6 +67,8 @@
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
 /* knop naar Krudie, op elke plek van de site */
+.krudie-knop{ display:none !important; }
+.via-krudie .krudie-knop{ display:flex !important; }
 .krudie-knop{ position:fixed; z-index:45; right:16px; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); display:flex; align-items:center; gap:8px; padding:6px 14px 6px 8px; background:var(--inkt); color:var(--papier); text-decoration:none; border:2px solid var(--inkt); box-shadow:4px 4px 0 var(--munt); font-weight:700; font-size:.86rem; transition:transform .25s cubic-bezier(.34,1.56,.64,1); animation:krudie-in .6s cubic-bezier(.34,1.56,.64,1) 1s both; }
 .krudie-knop img{ width:36px; height:45px; transform-origin:50% 90%; animation:krudie-wieg 3.5s ease-in-out infinite; }
 .krudie-knop b{ color:var(--munt); font-weight:900; }
