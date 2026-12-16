@@ -1,4 +1,5 @@
-/* Krudie · de hulp van Kruidtuin.
+/* Krudie · de hulp van Kruidtuin (gsm-ontwerp).
+   Boven: wensen, de kaart (op maat) en dranken. Onder: de chat op 1/3 van het scherm, uitklapbaar.
    Elk antwoord komt uit vaste teksten of uit de kaart van de site zelf (index.html), nooit uit vrije tekst van een AI.
    Begrijpen gebeurt met trefwoorden (elk toestel) en, als de gast het aanzet, met Qwen in de eigen browser (kruidtuin-ai.js).
    Alles wordt getoond met textContent. */
@@ -7,58 +8,77 @@
   const M = window.KruidtuinMenu, AI = window.KruidtuinAI;
   const $ = s => document.querySelector(s);
   const lijst = $(".berichten"), snel = $(".snel"), form = $(".invoer"), invoer = $("#kr-tekst"), status = $(".kop__status");
-  const planten = () => document.querySelectorAll(".app .kr");
+  const blad = $(".blad"), greep = $(".blad__greep"), podium = $(".podium");
   const sessie = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const rustig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wacht = ms => new Promise(ok => setTimeout(ok, rustig ? 0 : ms));
   const el = (tag, cls, tekst) => { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; };
   sessie.set("kt-krudie-gezien", "1");
 
+  /* ---------- het figuurtje (vaste tekening, geen gebruikerstekst) ---------- */
+  const KR = '<svg viewBox="0 0 100 112" aria-hidden="true">' +
+    '<ellipse cx="50" cy="106" rx="22" ry="4" fill="#0B0F0D" opacity=".12"/>' +
+    '<g class="kr-lijf">' +
+      '<path d="M50 98c0 5 3 8 8 9" stroke="#3F8A66" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<g class="kr-arm kr-arm--l"><ellipse cx="13" cy="70" rx="7" ry="11" transform="rotate(35 13 70)" fill="#4FA27C"/></g>' +
+      '<g class="kr-arm kr-arm--r"><ellipse cx="87" cy="70" rx="7" ry="11" transform="rotate(-35 87 70)" fill="#4FA27C"/></g>' +
+      '<path d="M50 6C76 14 92 38 89 62 86 86 68 99 50 99S14 86 11 62C8 38 24 14 50 6z" fill="#6CBA96"/>' +
+      '<path d="M50 6C32 14 18 34 18 56c0 10 3 19 9 26C16 74 11 62 11 62 8 38 24 14 50 6z" fill="#8FD0B1" opacity=".7"/>' +
+      '<path d="M50 10v30M50 24l-9-7M50 30l9-7" stroke="#3F8A66" stroke-width="2.4" stroke-linecap="round" opacity=".55" fill="none"/>' +
+      '<ellipse cx="29" cy="68" rx="6" ry="3.6" fill="#F3A26B" opacity=".6"/><ellipse cx="71" cy="68" rx="6" ry="3.6" fill="#F3A26B" opacity=".6"/>' +
+      '<g class="kr-ogen"><ellipse cx="38" cy="57" rx="6" ry="7.6" fill="#0B0F0D"/><ellipse cx="62" cy="57" rx="6" ry="7.6" fill="#0B0F0D"/>' +
+        '<circle cx="40.3" cy="54" r="2.3" fill="#fff"/><circle cx="64.3" cy="54" r="2.3" fill="#fff"/></g>' +
+      '<path class="kr-mond" d="M44 70q6 5 12 0" stroke="#0B0F0D" stroke-width="2.8" stroke-linecap="round" fill="none"/>' +
+      '<ellipse class="kr-mond-open" cx="50" cy="71.5" rx="4.2" ry="3.6" fill="#0B0F0D"/>' +
+    '</g></svg>';
+  document.querySelectorAll("[data-krudie]").forEach(n => { n.innerHTML = KR; });
+  const kopAv = $(".kop__av");
+
   /* ---------- teksten ---------- */
   const Z = {
     nl: {
       intro: "Hallo! Ik ben Krudie, jouw hulp vandaag.",
-      welkom: ["Ik ben de hulp van Kruidtuin. Zeg wat je niet mag of niet wil, en ik maak de kaart op maat.", "Ik weet ook alles over de openingsuren, de prijzen, de weg en reserveren. Vraag maar!"],
+      welkom: ["Hallo! Ik ben Krudie 🌿 Zeg wat je niet mag of niet wil, dan pas ik de kaart hierboven aan.", "Ik weet ook alles over de uren, prijzen, de weg en reserveren."],
       terug: "Welkom terug! Wat wil je nog weten?",
-      denkt: "Krudie denkt na", begrepen: "Ik heb begrepen", menu: "Jouw menu", drank: "Drank voor jou", kaart: "De kaart nu",
+      denkt: "denkt na…", status: "Hulp van Kruidtuin", statusSlim: "✦ Slimme modus aan",
+      titel: "Wat eten we vandaag?", titelOpMaat: "Jouw kaart op maat", kaartNu: "De kaart", kaartJij: "Jouw kaart",
       past: "Past", aanpassen: "Wordt aangepast", vragen: "Vraag het personeel",
-      geenMenuWens: "Hier is de kaart van nu. Zeg gerust wat je niet mag of niet wil, dan pas ik ze aan.",
-      menuKlaar: n => n ? `Klaar! Bij ${n} gerecht${n > 1 ? "en" : ""} moet je even opletten, de rest past.` : "Goed nieuws: alles op de kaart past bij jouw wens.",
-      drankKlaar: "Deze dranken passen erbij:", geenDrank: "Daar vind ik geen drank voor op de kaart. Vraag het gerust aan het personeel.",
-      noot: "Allergenen zijn een inschatting. Zeg het altijd bij je reservatie.",
-      toon: "Toon dit op de website", reserveer: "Reserveer een tafel", site: "Naar de website",
-      hallo: "Hallo! Waarmee kan ik je helpen? Het menu, een allergie, wijn of de openingsuren?",
-      dank: "Graag gedaan! Nog iets? Of zeg \"klaar\" en ik breng je naar de website.",
-      dag: "Smakelijk! Ik breng je naar de website. Klik rechtsonder op mij als je nog iets wil weten.",
-      onbekend: "Daar weet ik het antwoord niet op. Ik help met het menu, allergieën, wijn, openingsuren, prijzen en de weg. Voor iets anders: bel 09 311 99 89.",
+      menuWens: "Hierboven staat de kaart. Zeg wat je niet mag of niet wil, dan pas ik ze aan.",
+      menuKlaar: n => n ? `Klaar! Kijk hierboven: bij ${n} gerecht${n > 1 ? "en" : ""} moet je even opletten.` : "Goed nieuws: alles op de kaart past. Kijk maar hierboven.",
+      drankKlaar: "Ik zette een paar dranken voor je klaar, hierboven.", drank: "Dranken voor jou", geenDrank: "Daar vind ik geen drank voor op de kaart. Vraag het gerust aan het personeel.",
+      noot: "Allergenen zijn een inschatting. Zeg ze altijd bij je reservatie.",
+      toon: "Toon op de website", reserveer: "Reserveer een tafel", bekijk: "Bekijk de kaart ↑",
+      hallo: "Hallo! Waarmee kan ik helpen? Het menu, een allergie, wijn of de uren?",
+      dank: "Graag gedaan! Nog iets? Of tik rechtsboven op Klaar.",
+      dag: "Smakelijk! Ik breng je naar de website.",
+      onbekend: "Dat weet ik niet. Ik help met het menu, allergieën, wijn, uren, prijzen en de weg. Voor iets anders: bel 09 311 99 89.",
       opnieuw: "Oké, we beginnen opnieuw. Wat wil je weten?",
-      tafelgenoot: "Jij drinkt geen alcohol, dus deze wijn is voor je tafelgenoot. Voor jou: vraag gerust naar de alcoholvrije dranken.",
-      slimUit: "Slimme modus staat uit. Ik begrijp je ook zo.", slimGeen: "", slimLaden: "Slimme modus laden", slimAan: "✦ Slimme modus staat aan, op je eigen toestel.", slimFout: "De slimme modus lukt niet op dit toestel. Ik begrijp je ook zo.",
-      online: "Online · hulp van Kruidtuin", onlineSlim: "Online · ✦ slimme modus",
-      snel: ["Wat staat er op het menu?", "Ik ben zwanger", "Ik eet vegetarisch", "Ik heb een notenallergie", "Witte wijn onder €50", "Geen alcohol, ik rijd", "Wanneer zijn jullie open?", "Waar zijn jullie?", "Wat kost het?", "Ik ben klaar"],
-      begin: "Opnieuw beginnen", lunch: "Lunch", diner: "Diner"
+      tafelgenoot: "Jij drinkt geen alcohol, dus de wijn is voor je tafelgenoot. Vraag gerust naar de alcoholvrije dranken.",
+      slimLaden: "Slimme modus laden", slimAan: "✦ Slimme modus staat aan, op je eigen toestel.", slimFout: "De slimme modus lukt niet op dit toestel. Ik begrijp je ook zo.",
+      snel: ["Wat staat er op het menu?", "Ik ben zwanger", "Ik eet vegetarisch", "Notenallergie", "Witte wijn onder €50", "Geen alcohol, ik rijd", "Wanneer zijn jullie open?", "Waar zijn jullie?", "Wat kost het?"],
+      begin: "Opnieuw", lunch: "Lunch", diner: "Diner", groter: "Chat groter maken", kleiner: "Chat kleiner maken", glas: " glas"
     },
     en: {
       intro: "Hi! I'm Krudie, your helper today.",
-      welkom: ["I'm Kruidtuin's helper. Tell me what you can't or don't want to eat, and I'll tailor the menu.", "I also know the opening hours, prices, the way here and booking. Just ask!"],
+      welkom: ["Hi! I'm Krudie 🌿 Tell me what you can't or don't want to eat, and I'll adapt the menu above.", "I also know the hours, prices, directions and booking."],
       terug: "Welcome back! What else would you like to know?",
-      denkt: "Krudie is thinking", begrepen: "What I understood", menu: "Your menu", drank: "Drinks for you", kaart: "Today's menu",
+      denkt: "thinking…", status: "Kruidtuin's helper", statusSlim: "✦ Smart mode on",
+      titel: "What are we eating today?", titelOpMaat: "Your menu, tailored", kaartNu: "The menu", kaartJij: "Your menu",
       past: "Fits", aanpassen: "Will be adapted", vragen: "Ask the staff",
-      geenMenuWens: "Here's the menu right now. Tell me what you can't or don't want to eat and I'll adapt it.",
-      menuKlaar: n => n ? `Done! Watch out with ${n} dish${n > 1 ? "es" : ""}, the rest fits.` : "Good news: everything on the menu fits your wish.",
-      drankKlaar: "These drinks go with it:", geenDrank: "I can't find a drink for that on the list. Please ask the staff.",
+      menuWens: "The menu is up top. Tell me what you can't or don't want to eat and I'll adapt it.",
+      menuKlaar: n => n ? `Done! Look above: watch out with ${n} dish${n > 1 ? "es" : ""}.` : "Good news: everything on the menu fits. Have a look above.",
+      drankKlaar: "I picked a few drinks for you, up top.", drank: "Drinks for you", geenDrank: "I can't find a drink for that on the list. Please ask the staff.",
       noot: "Allergens are an estimate. Always mention them when you book.",
-      toon: "Show this on the website", reserveer: "Book a table", site: "To the website",
-      hallo: "Hi! How can I help? The menu, an allergy, wine or the opening hours?",
-      dank: "You're welcome! Anything else? Or say \"done\" and I'll take you to the website.",
-      dag: "Enjoy your meal! I'll take you to the website. Click me at the bottom right if you need anything else.",
-      onbekend: "I don't know the answer to that. I can help with the menu, allergies, wine, opening hours, prices and directions. For anything else: call 09 311 99 89.",
+      toon: "Show on the website", reserveer: "Book a table", bekijk: "See the menu ↑",
+      hallo: "Hi! How can I help? The menu, an allergy, wine or the hours?",
+      dank: "You're welcome! Anything else? Or tap Done at the top right.",
+      dag: "Enjoy your meal! I'll take you to the website.",
+      onbekend: "I don't know that. I can help with the menu, allergies, wine, hours, prices and directions. For anything else: call 09 311 99 89.",
       opnieuw: "Okay, let's start over. What would you like to know?",
-      tafelgenoot: "You don't drink alcohol, so this wine is for your companion. For you: just ask for the alcohol-free drinks.",
-      slimUit: "Smart mode is off. I understand you anyway.", slimGeen: "", slimLaden: "Loading smart mode", slimAan: "✦ Smart mode is on, on your own device.", slimFout: "Smart mode doesn't work on this device. I understand you anyway.",
-      online: "Online · Kruidtuin's helper", onlineSlim: "Online · ✦ smart mode",
-      snel: ["What's on the menu?", "I'm pregnant", "I'm vegetarian", "Nut allergy", "White wine under €50", "No alcohol, I'm driving", "When are you open?", "Where are you?", "How much is it?", "I'm done"],
-      begin: "Start over", lunch: "Lunch", diner: "Dinner"
+      tafelgenoot: "You don't drink alcohol, so the wine is for your companion. Just ask for the alcohol-free drinks.",
+      slimLaden: "Loading smart mode", slimAan: "✦ Smart mode is on, on your own device.", slimFout: "Smart mode doesn't work on this device. I understand you anyway.",
+      snel: ["What's on the menu?", "I'm pregnant", "I'm vegetarian", "Nut allergy", "White wine under €50", "No alcohol, I'm driving", "When are you open?", "Where are you?", "How much is it?"],
+      begin: "Start over", lunch: "Lunch", diner: "Dinner", groter: "Make chat bigger", kleiner: "Make chat smaller", glas: " glass"
     }
   };
   let taal = "nl"; // de site is Nederlandstalig; Krudie schakelt naar Engels zodra de gast Engels schrijft
@@ -70,74 +90,138 @@
     kaart = M.leesKaart(new DOMParser().parseFromString(html, "text/html"));
   }).catch(() => {});
 
-  /* ---------- plant-toestanden ---------- */
+  /* ---------- Krudie-toestanden ---------- */
   function plant(toestand) {
-    planten().forEach(p => { p.classList.remove("kr--denkt", "kr--praat", "kr--zwaai"); if (toestand) { void p.offsetWidth; p.classList.add("kr--" + toestand); } });
-    status.textContent = toestand === "denkt" ? t().denkt + "..." : (AI && AI.actief() ? t().onlineSlim : t().online);
+    document.querySelectorAll(".kr").forEach(p => { p.classList.remove("kr--denkt", "kr--praat", "kr--zwaai"); if (toestand) { void p.offsetWidth; p.classList.add("kr--" + toestand); } });
+    status.textContent = toestand === "denkt" ? t().denkt : (AI && AI.actief() ? t().statusSlim : t().status);
+    status.classList.toggle("is-denkt", toestand === "denkt");
   }
-  const avatar = () => { const a = el("span", "msg__av kr"); a.innerHTML = '<svg viewBox="0 0 120 150" aria-hidden="true"><use href="#krudie"/></svg>'; return a; };
-  const naarOnder = () => { lijst.scrollTop = lijst.scrollHeight; };
 
-  /* ---------- berichten ---------- */
-  function gast(tekst) { const li = el("li", "msg msg--gast", tekst); lijst.append(li); naarOnder(); }
-  function denkBericht() {
-    const li = el("li", "msg msg--krudie"); const d = el("div", "denkt"); d.append(el("i"), el("i"), el("i"), el("span", "denkt__tekst", t().denkt));
-    li.append(avatar(), d); lijst.append(li); naarOnder(); plant("denkt"); return li;
+  /* ---------- het blad (chat) ---------- */
+  function zetBlad(open) {
+    blad.classList.toggle("is-open", open);
+    greep.setAttribute("aria-expanded", String(open));
+    greep.setAttribute("aria-label", open ? t().kleiner : t().groter);
+    setTimeout(naarOnder, 460);
+  }
+  greep.addEventListener("click", () => { if (!gesleept) zetBlad(!blad.classList.contains("is-open")); });
+  // vegen op het handvat: omhoog = groot, omlaag = klein
+  let sleepY = null, sleepH = 0, gesleept = false;
+  greep.addEventListener("pointerdown", e => { sleepY = e.clientY; sleepH = blad.getBoundingClientRect().height; gesleept = false; greep.setPointerCapture(e.pointerId); });
+  greep.addEventListener("pointermove", e => {
+    if (sleepY == null) return; const dy = e.clientY - sleepY;
+    if (Math.abs(dy) > 6) { gesleept = true; blad.classList.add("sleept"); const max = $(".app").getBoundingClientRect().height - 80; blad.style.height = Math.min(max, Math.max(200, sleepH - dy)) + "px"; }
+  });
+  const loslaten = e => {
+    if (sleepY == null) return; const dy = e.clientY - sleepY; sleepY = null;
+    blad.classList.remove("sleept"); blad.style.height = "";
+    if (gesleept) zetBlad(dy < -30 ? true : dy > 30 ? false : blad.classList.contains("is-open"));
+    setTimeout(() => { gesleept = false; }, 0);
+  };
+  greep.addEventListener("pointerup", loslaten); greep.addEventListener("pointercancel", loslaten);
+
+  /* ---------- chatberichten (kort) ---------- */
+  const naarOnder = () => { lijst.scrollTop = lijst.scrollHeight; };
+  function gast(tekst) { lijst.append(el("li", "msg msg--gast", tekst)); naarOnder(); }
+  function typBericht() {
+    const li = el("li", "msg msg--krudie"); const d = el("span", "typt"); d.append(el("i"), el("i"), el("i"));
+    d.setAttribute("aria-label", "Krudie " + t().denkt); li.append(d); lijst.append(li); naarOnder(); plant("denkt"); return li;
   }
   async function typ(node, tekst) {
     if (rustig) { node.textContent = tekst; return; }
-    const stap = Math.max(1, Math.ceil(tekst.length / 60));
-    for (let i = 0; i <= tekst.length; i += stap) { node.textContent = tekst.slice(0, i); naarOnder(); await wacht(14); }
+    const stap = Math.max(1, Math.ceil(tekst.length / 50));
+    for (let i = 0; i <= tekst.length; i += stap) { node.textContent = tekst.slice(0, i); naarOnder(); await wacht(16); }
     node.textContent = tekst;
   }
-  // delen: [{ballon:"..."}, {meld:"..."}, {knoop: Node}, {acties:[...]}]
-  async function krudie(delen, plek) {
-    const li = plek || el("li", "msg msg--krudie"); li.replaceChildren(avatar());
-    const inhoud = el("div", "msg__inhoud"); li.append(inhoud); if (!plek) lijst.append(li);
+  // regels: [{tekst}, {meld}, {knop:[label, fn]}]; de eerste regel komt in de plek van het typ-bericht
+  async function zeg(regels, plek) {
     plant("praat");
-    for (const d of delen) {
-      if (d.ballon || d.meld) { const b = el("div", d.meld ? "ballon ballon--meld" : "ballon"); const p = el("p"); b.append(p); inhoud.append(b); await typ(p, d.ballon || d.meld); }
-      else if (d.knoop) { inhoud.append(d.knoop); naarOnder(); await wacht(220); }
-      else if (d.acties) { const r = el("div", "acties"); d.acties.forEach(a => r.append(a)); inhoud.append(r); }
-      naarOnder();
+    for (let i = 0; i < regels.length; i++) {
+      const r = regels[i];
+      let li = i === 0 && plek ? plek : null;
+      if (r.knop) {
+        if (li) li.remove();
+        const k = el("li", "msg msg--knop"); const b = el("button", null, r.knop[0]); b.type = "button"; b.addEventListener("click", r.knop[1]); k.append(b); lijst.append(k); naarOnder(); continue;
+      }
+      if (!li) { li = el("li", "msg msg--krudie"); lijst.append(li); if (i) await wacht(260); }
+      li.className = "msg msg--krudie" + (r.meld ? " msg--meld" : "");
+      await typ(li, r.tekst || r.meld);
     }
-    setTimeout(() => plant(null), 900);
+    setTimeout(() => plant(null), 700);
   }
 
-  /* ---------- kaartjes ---------- */
+  /* ---------- podium: wensen, kaart, dranken ---------- */
+  const podiumStaat = { chips: [], menu: null, moment: "diner", dranken: [], tafelgenoot: false, geenDrank: false };
   const st = s => el("span", "st st--" + s, s === "past" ? t().past : s === "aanpassen" ? t().aanpassen : t().vragen);
-  function menuKaartje(m, metStatus) {
-    const k = el("div", "kaartje"); const kop = el("div", "kaartje__kop");
+  function neutraleKaart() {
+    return ["lunch", "diner"].map(m => { const g = {}; kaart.gerechten.filter(x => x.moment === m).forEach(x => (g[x.gang] = g[x.gang] || []).push(x)); return { moment: m, gangen: Object.keys(g).sort((a, b) => a - b).map(k => ({ nr: Number(k), opties: g[k] })) }; });
+  }
+  function tekenKaart(nieuw) {
+    const sec = $(".kaart"); sec.replaceChildren();
+    const metStatus = !!podiumStaat.menu;
+    const menus = (podiumStaat.menu || neutraleKaart()).filter(m => m.gangen.length);
+    if (!menus.length) return;
+    if (!menus.some(m => m.moment === podiumStaat.moment)) podiumStaat.moment = menus[0].moment;
+    const kop = el("div", "kaart__kop"); kop.append(el("b", null, metStatus ? t().kaartJij : t().kaartNu));
+    if (menus.length > 1) {
+      const seg = el("div", "seg"); seg.setAttribute("role", "group");
+      menus.forEach(m => { const b = el("button", null, m.moment === "lunch" ? t().lunch : t().diner); b.type = "button"; b.setAttribute("aria-pressed", String(m.moment === podiumStaat.moment)); b.addEventListener("click", () => { podiumStaat.moment = m.moment; tekenKaart(false); }); seg.append(b); });
+      kop.append(seg);
+    }
+    sec.append(kop);
+    const m = menus.find(x => x.moment === podiumStaat.moment);
     const prijzen = kaart.menus.filter(x => x.moment === m.moment && !x.extra).map(x => "€" + x.bedrag).join(" / ");
-    kop.append(el("b", null, m.moment === "lunch" ? t().lunch : t().diner), el("span", null, prijzen)); k.append(kop);
+    if (prijzen) sec.append(el("p", "kaart__prijs", (m.moment === "lunch" ? t().lunch : t().diner) + " · " + prijzen));
     const ol = el("ol");
     m.gangen.forEach(g => {
       const li = el("li"); li.append(el("span", "nr", String(g.nr))); const kol = el("div");
       g.opties.forEach(o => {
-        const r = el("div", "gerecht-r"); r.append(el("b", null, o.naam));
-        if (metStatus) { r.append(st(o.status)); if (o.redenen && o.redenen.length) r.append(el("small", null, o.redenen.join(" · "))); }
-        else if (o.rest) r.append(el("small", null, o.rest));
-        kol.append(r);
+        const d = el("div", "gerecht"); const r = el("div", "gerecht__r"); r.append(el("b", null, o.naam));
+        if (metStatus) { r.append(st(o.status)); d.append(r); if (o.redenen && o.redenen.length) d.append(el("small", null, o.redenen.join(" · "))); }
+        else { d.append(r); if (o.rest) d.append(el("small", null, o.rest)); }
+        kol.append(d);
       });
       li.append(kol); ol.append(li);
     });
-    k.append(ol); return k;
+    sec.append(ol);
+    if (nieuw) { sec.classList.remove("is-nieuw"); void sec.offsetWidth; sec.classList.add("is-nieuw"); }
   }
-  function drankKaartje(dranken) {
-    const k = el("div", "kaartje"); const kop = el("div", "kaartje__kop"); kop.append(el("b", null, t().drank)); k.append(kop);
-    const ul = el("ul");
-    dranken.slice(0, 4).forEach(d => { const li = el("li", "drank"); li.append(el("b", null, d.naam), el("span", null, "€" + String(d.glas != null ? d.glas : d.prijs).replace(".", ",") + (d.glas != null ? (taal === "en" ? " glass" : " glas") : ""))); ul.append(li); });
-    k.append(ul); return k;
+  function tekenPodium(nieuw) {
+    const opMaat = !!podiumStaat.menu || podiumStaat.chips.length;
+    $(".podium__titel").textContent = opMaat ? t().titelOpMaat : t().titel;
+    const w = $(".wensen"); w.replaceChildren(); podiumStaat.chips.forEach(c => w.append(el("span", null, c.tekst))); w.hidden = !podiumStaat.chips.length;
+    tekenKaart(nieuw);
+    const dr = $(".dranken"); dr.replaceChildren();
+    if (podiumStaat.dranken.length) {
+      dr.append(el("h2", null, t().drank)); const rij = el("div", "dranken__rij");
+      podiumStaat.dranken.slice(0, 6).forEach(d => { const k = el("div", "drank"); k.append(el("b", null, d.naam), el("span", null, "€" + String(d.glas != null ? d.glas : d.prijs).replace(".", ",") + (d.glas != null ? t().glas : ""))); rij.append(k); });
+      dr.append(rij); if (podiumStaat.tafelgenoot) dr.append(el("p", "dranken__meld", t().tafelgenoot));
+      if (nieuw) { dr.classList.remove("is-nieuw"); void dr.offsetWidth; dr.classList.add("is-nieuw"); }
+    }
+    dr.hidden = !podiumStaat.dranken.length;
+    const ac = $(".podium__acties"); ac.replaceChildren();
+    if (podiumStaat.menu || podiumStaat.dranken.length) {
+      const a = el("button", "actie actie--hoofd", t().toon + " →"); a.type = "button"; a.addEventListener("click", () => naarSite("#opmaat"));
+      ac.append(a);
+    }
+    const r = el("button", "actie", t().reserveer); r.type = "button"; r.addEventListener("click", () => naarSite("#reserveren")); ac.append(r);
+    ac.hidden = false;
+    const noot = $(".podium__noot"); noot.textContent = t().noot; noot.hidden = !podiumStaat.menu;
   }
-  function knop(tekst, doe, licht) { const b = el("button", "actie" + (licht ? " actie--licht" : ""), tekst); b.type = "button"; b.addEventListener("click", doe); return b; }
+  function toonPodium(doel) {
+    zetBlad(false);
+    const top = doel && !doel.hidden ? doel.offsetTop - podium.offsetTop - 8 : 0;
+    podium.scrollTo({ top, behavior: rustig ? "auto" : "smooth" });
+  }
 
   /* ---------- naar de website ---------- */
   let meeTekst = [];
   function naarSite(hash) {
     if (meeTekst.length) sessie.set("kt-vraag", meeTekst.join(". ").slice(0, 300));
     document.body.classList.add("is-weg");
-    setTimeout(() => { location.href = "index.html" + (hash || ""); }, rustig ? 0 : 650);
+    setTimeout(() => { location.href = "index.html" + (hash || ""); }, rustig ? 0 : 560);
   }
+  $(".klaar").addEventListener("click", () => naarSite(meeTekst.length ? "#opmaat" : ""));
 
   /* ---------- vraag beantwoorden ---------- */
   let geheugen = null; // wat Krudie onthoudt in dit gesprek: dieet, allergieën, alcohol
@@ -148,33 +232,40 @@
     menu: /\b(menu|kaart|eten|gerechten|gerecht|wat (is|zit|staat) er|wat serveren|what'?s on|food|dishes|eat)\b/,
     opnieuw: /\b(opnieuw|reset|start over)\b/
   };
-  async function beantwoord(tekst) {
+  let rij = Promise.resolve(); // vragen na elkaar beantwoorden, er gaat er geen verloren
+  function beantwoord(tekst) {
     tekst = String(tekst || "").slice(0, 300).trim(); if (!tekst) return;
+    invoer.value = "";
+    rij = rij.then(() => antwoord(tekst)).catch(() => {});
+  }
+  async function antwoord(tekst) {
     gast(tekst); invoer.value = "";
-    const plek = denkBericht();
+    const plek = typBericht();
     const begin = performance.now();
     await kaartKlaar;
     const zin = M.norm ? M.norm(tekst) : tekst.toLowerCase();
     let w = M.trefwoorden(tekst);
     if (AI && AI.actief()) { const ai = await AI.wens(tekst); if (ai) w = M.samen(ai, w); }
-    taal = w.taal;
+    const andereTaal = w.taal !== taal; taal = w.taal;
     // nadenken mag even duren: zo voelt het als een gesprek
     const denktijd = 650 + Math.min(900, tekst.length * 18) + Math.random() * 400;
     await wacht(Math.max(0, denktijd - (performance.now() - begin)));
-    tekenSnel();
+    if (andereTaal) { tekenSnel(); tekenPodium(false); }
 
-    if (R.opnieuw.test(zin)) { geheugen = null; meeTekst = []; return krudie([{ ballon: t().opnieuw }], plek); }
+    if (R.opnieuw.test(zin)) {
+      geheugen = null; meeTekst = []; Object.assign(podiumStaat, { chips: [], menu: null, dranken: [], tafelgenoot: false });
+      tekenPodium(true); tekenSnel(); return zeg([{ tekst: t().opnieuw }], plek);
+    }
     const etenWens = w.dieet.length || w.vermijd.length || w.alcohol !== "onbekend";
     if (etenWens) { geheugen = M.samen(w, geheugen || M.trefwoorden("")); meeTekst.push(tekst); }
     if (R.klaar.test(zin) && M.isLeeg(w)) {
-      await krudie([{ ballon: t().dag }], plek); plant("zwaai"); await wacht(1500); return naarSite(meeTekst.length ? "#opmaat" : "");
+      await zeg([{ tekst: t().dag }], plek); plant("zwaai"); await wacht(1200); return naarSite(meeTekst.length ? "#opmaat" : "");
     }
     // de wens van nu, aangevuld met wat Krudie al weet (allergieën blijven gelden)
     const nu = geheugen ? M.samen(w, Object.assign({}, geheugen, { drank: [], koppel: [], smaak: [], vraag: [], max_prijs: null, moment: [] })) : w;
     nu.taal = w.taal;
     if (!etenWens && (w.drank.length || w.max_prijs != null || w.koppel.length || w.smaak.length)) meeTekst.push(tekst);
     const res = M.opMaat(kaart, nu);
-    const delen = [];
     // Vraagt de gast zelf naar wijn of bier terwijl Krudie "geen alcohol" onthoudt (bv. zwanger)? Dan is die drank voor een tafelgenoot.
     const vraagtAlcohol = w.drank.some(d => ["wijn", "rood", "wit", "rose", "schuim", "bier", "aperitief"].includes(d)) && w.alcohol !== "nee";
     let tafelgenoot = false;
@@ -183,52 +274,52 @@
       res.dranken = voorAnder.dranken; res.geenDrank = voorAnder.geenDrank; tafelgenoot = true;
     }
     const nieuwEten = !!(w.dieet.length || w.vermijd.length || w.moment.length);
+    const regels = [];
 
     if (res.leeg || (!w.dieet.length && !w.vermijd.length && !w.drank.length && !w.koppel.length && !w.smaak.length && w.max_prijs == null && !w.vraag.length && w.alcohol === "onbekend")) {
-      if (R.menu.test(zin)) {
-        delen.push({ ballon: t().geenMenuWens });
-        ["lunch", "diner"].forEach(m => { const g = {}; kaart.gerechten.filter(x => x.moment === m).forEach(x => (g[x.gang] = g[x.gang] || []).push(x)); delen.push({ knoop: menuKaartje({ moment: m, gangen: Object.keys(g).sort((a, b) => a - b).map(k => ({ nr: Number(k), opties: g[k] })) }, false) }); });
-        delen.push({ acties: [knop(t().reserveer + " →", () => naarSite("#reserveren"), true)] });
-      } else if (R.dank.test(zin)) delen.push({ ballon: t().dank });
-      else if (R.hallo.test(zin)) delen.push({ ballon: t().hallo });
-      else delen.push({ ballon: t().onbekend });
-      return krudie(delen, plek);
+      if (R.menu.test(zin)) { toonPodium(); regels.push({ tekst: t().menuWens }); }
+      else if (R.dank.test(zin)) regels.push({ tekst: t().dank });
+      else if (R.hallo.test(zin)) regels.push({ tekst: t().hallo });
+      else regels.push({ tekst: t().onbekend });
+      return zeg(regels, plek);
     }
 
-    if (res.chips.length && (w.dieet.length || w.vermijd.length || w.alcohol !== "onbekend")) delen.push({ ballon: t().begrepen + ": " + res.chips.map(c => c.tekst).join(", ") + "." });
-    res.antwoorden.forEach(a => delen.push({ ballon: a }));
-    if (nieuwEten) res.meldingen.forEach(m => delen.push({ meld: m }));
-    if (tafelgenoot) delen.push({ meld: t().tafelgenoot });
+    // podium bijwerken: wensen, kaart en/of dranken
+    let podiumNieuw = false;
+    if (geheugen && res.chips.length) podiumStaat.chips = res.chips.filter(c => ["dieet", "vermijd", "alcohol"].includes(c.veld));
+    if (res.menu.length && nieuwEten) {
+      podiumStaat.menu = res.menu; if (w.moment.length === 1) podiumStaat.moment = w.moment[0]; podiumNieuw = true;
+    }
+    const vraagtDrank = !!(w.drank.length || w.koppel.length || w.smaak.length);
+    if (vraagtDrank) { podiumStaat.dranken = res.dranken; podiumStaat.tafelgenoot = tafelgenoot && res.dranken.length > 0; podiumNieuw = true; }
+    if (podiumNieuw) { tekenPodium(true); toonPodium(vraagtDrank && !nieuwEten ? $(".dranken") : null); }
+
+    // chat: kort
+    res.antwoorden.forEach(a => regels.push({ tekst: a }));
+    if (nieuwEten) res.meldingen.forEach(m => regels.push({ meld: m }));
     if (res.menu.length && nieuwEten) {
       const opletten = res.menu.reduce((n, m) => n + m.gangen.reduce((k, g) => k + g.opties.filter(o => o.status !== "past").length, 0), 0);
-      delen.push({ ballon: t().menuKlaar(opletten) });
-      res.menu.forEach(m => delen.push({ knoop: menuKaartje(m, true) }));
+      regels.push({ tekst: t().menuKlaar(opletten) });
     }
-    if (res.budget && !w.drank.length) delen.push({ ballon: res.budget });
-    const vraagtDrank = !!(w.drank.length || w.koppel.length || w.smaak.length);
-    if (!vraagtDrank) { res.dranken = []; res.geenDrank = false; }
-    if (res.dranken.length) { delen.push({ ballon: t().drankKlaar }); delen.push({ knoop: drankKaartje(res.dranken) }); }
-    else if (res.geenDrank) delen.push({ ballon: t().geenDrank });
-    const acties = [];
-    if ((res.menu.length && nieuwEten) || res.dranken.length) acties.push(knop(t().toon + " →", () => naarSite("#opmaat")));
-    if (w.vraag.includes("reserveren") || (res.menu.length && nieuwEten)) acties.push(knop(t().reserveer + " →", () => naarSite("#reserveren"), true));
-    if (acties.length) delen.push({ acties });
-    if (res.menu.length && nieuwEten) { const n = el("p", "kaartje__noot", t().noot); delen.push({ knoop: n }); }
-    return krudie(delen, plek);
+    if (res.budget && !w.drank.length) regels.push({ tekst: res.budget });
+    if (vraagtDrank) regels.push(res.dranken.length ? { tekst: t().drankKlaar } : { tekst: t().geenDrank });
+    if (!regels.length) regels.push({ tekst: t().onbekend });
+    if (w.vraag.includes("reserveren")) regels.push({ knop: [t().reserveer + " →", () => naarSite("#reserveren")] });
+    return zeg(regels, plek);
   }
 
   /* ---------- snelle vragen ---------- */
   function tekenSnel() {
     snel.replaceChildren();
-    t().snel.forEach(v => { const b = el("button", null, v); b.type = "button"; b.addEventListener("click", () => beantwoord(v)); snel.append(b); });
     if (geheugen) { const b = el("button", null, "↺ " + t().begin); b.type = "button"; b.addEventListener("click", () => beantwoord(taal === "en" ? "start over" : "opnieuw")); snel.append(b); }
+    t().snel.forEach(v => { const b = el("button", null, v); b.type = "button"; b.addEventListener("click", () => beantwoord(v)); snel.append(b); });
   }
 
   /* ---------- slimme modus ---------- */
-  const slimKnop = $(".slim__knop"), slimStatus = $(".slim__status"), slimBalk = $(".slim__balk"), slimBalkI = $(".slim__balk i");
+  const slim = $(".slim"), slimKnop = $(".slim__knop"), slimStatus = $(".slim__status"), slimBalk = $(".slim__balk"), slimBalkI = $(".slim__balk i");
   async function zetSlimAan(auto) {
     if (!AI || AI.actief() || AI.bezig()) return;
-    slimKnop.hidden = true; slimBalk.hidden = false; slimStatus.textContent = t().slimLaden + "...";
+    slimKnop.hidden = true; slimBalk.hidden = false; slimStatus.textContent = t().slimLaden + "…";
     const ok = await AI.start(p => { slimStatus.textContent = `${t().slimLaden}: ${p}%`; slimBalkI.style.width = p + "%"; });
     slimBalk.hidden = true;
     if (ok) { slimStatus.textContent = t().slimAan; plant(null); }
@@ -236,41 +327,61 @@
   }
   slimKnop.addEventListener("click", () => zetSlimAan(false));
   (AI ? AI.kan() : Promise.resolve(false)).then(ok => {
-    if (!ok) { slimStatus.textContent = ""; return; }
-    slimKnop.hidden = false; slimStatus.textContent = "";
+    if (!ok) return;
+    slim.hidden = false;
     if (AI.eerderAan()) zetSlimAan(true);
   });
 
   /* ---------- koppelen ---------- */
   form.addEventListener("submit", e => { e.preventDefault(); beantwoord(invoer.value); });
   const weg = el("div", "weg"); weg.setAttribute("aria-hidden", "true"); document.body.append(weg);
+  kaartKlaar.then(() => tekenPodium(false));
+  tekenSnel();
 
   /* ---------- intro ---------- */
-  const intro = $(".intro"), introTekst = $(".intro__tekst"), ballon = $(".intro__ballon");
-  let introKlaar = false;
-  async function start(terug) {
-    if (introKlaar) return; introKlaar = true;
-    document.body.classList.remove("is-intro");
+  const intro = $(".intro"), introKr = $(".intro__kr"), introTekst = $(".intro__tekst"), ballon = $(".intro__ballon");
+  let binnen = false;
+  async function naarBinnen(terug, vliegen) {
+    if (binnen) return; binnen = true;
+    document.body.classList.add("is-binnen");
     $(".app").removeAttribute("aria-hidden");
-    tekenSnel();
-    await wacht(250);
-    if (terug) await krudie([{ ballon: t().terug }]);
-    else await krudie([{ ballon: t().intro }, { ballon: t().welkom[0] }, { ballon: t().welkom[1] }]);
+    if (vliegen && !rustig && introKr.animate) {
+      // Krudie vliegt van het midden naar het rondje in de kop
+      intro.classList.add("is-weg");
+      const van = introKr.getBoundingClientRect(), naar = kopAv.getBoundingClientRect();
+      kopAv.style.visibility = "hidden";
+      const dx = (naar.left + naar.width / 2) - (van.left + van.width / 2), dy = (naar.top + naar.height / 2) - (van.top + van.height / 2), s = (naar.width - 8) / van.width;
+      const vlucht = introKr.animate([
+        { transform: "none" },
+        { transform: `translate(${dx * .35}px, ${dy * .2 - 40}px) scale(${(1 + s) / 2}) rotate(-8deg)`, offset: .45 },
+        { transform: `translate(${dx}px, ${dy}px) scale(${s})` }
+      ], { duration: 750, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
+      await vlucht.finished.catch(() => {});
+      kopAv.style.visibility = "";
+    }
+    document.body.classList.remove("is-intro");
+    intro.classList.add("is-klaar");
+    await wacht(350);
+    if (terug) await zeg([{ tekst: t().terug }]);
+    else await zeg([{ tekst: t().welkom[0] }, { tekst: t().welkom[1] }]);
     plant("zwaai");
     if (matchMedia("(pointer:fine)").matches) invoer.focus();
   }
-  $(".intro__skip").addEventListener("click", () => start(false));
-  intro.addEventListener("click", e => { if (e.target === intro) start(false); });
-  document.addEventListener("keydown", e => { if (!introKlaar && (e.key === "Escape" || e.key === "Enter")) start(false); });
+  $(".intro__skip").addEventListener("click", () => naarBinnen(false, false));
+  document.addEventListener("keydown", e => { if (!binnen && (e.key === "Escape" || e.key === "Enter")) naarBinnen(false, false); });
 
   (async () => {
-    if (sessie.get("kt-krudie-intro") === "1" || rustig) return start(sessie.get("kt-krudie-intro") === "1");
+    const terug = sessie.get("kt-krudie-intro") === "1";
+    if (terug || rustig) { naarBinnen(terug, false); return; }
     sessie.set("kt-krudie-intro", "1");
-    await wacht(1500);                      // de pot komt op, de plant groeit
+    intro.classList.add("speelt");
+    await wacht(2050);                       // cirkel opent, Krudie groeit, ogen gaan open
+    if (binnen) return;
+    introKr.classList.add("kr--zwaai");
     ballon.classList.add("is-zichtbaar");
     const zin = t().intro;
-    for (let i = 0; i <= zin.length && !introKlaar; i++) { introTekst.textContent = zin.slice(0, i); await wacht(38); }
-    await wacht(1300);
-    start(false);
+    for (let i = 0; i <= zin.length && !binnen; i++) { introTekst.textContent = zin.slice(0, i); await wacht(36); }
+    await wacht(1100);
+    naarBinnen(false, true);
   })();
 })();

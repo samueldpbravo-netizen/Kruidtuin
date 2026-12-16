@@ -3,81 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0F0D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F5F7F3">
 <title>Krudie · Kruidtuin Gent</title>
 <meta name="description" content="Krudie, de hulp van restaurant Kruidtuin: vraag naar het menu, allergieën, wijn, openingsuren en de weg.">
 <link rel="icon" href="img/logo.jpg">
 <link rel="stylesheet" href="krudie.css">
 </head>
 <body class="is-intro">
-<p class="demo-band">Voorstel / demo door Samuel, geen officiële website</p>
-
-<!-- De plant. Eén tekening, gebruikt in de intro, op het podium en in de kop. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="krudie" viewBox="0 0 120 150">
-      <g class="kr-pot"><path d="M30 112h60l-7 34H37z" fill="#0B0F0D"/><rect x="26" y="104" width="68" height="12" fill="#0B0F0D"/><rect x="26" y="108" width="68" height="4" fill="#6CBA96"/></g>
-      <g class="kr-plant">
-        <path class="kr-steel" d="M60 106V70" stroke="#3F8A66" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <path class="kr-arm kr-arm--l" d="M58 92c-10-2-20-10-22-20 10 0 20 6 22 20z" fill="#6CBA96" stroke="#0B0F0D" stroke-width="2.5" stroke-linejoin="round"/>
-        <path class="kr-arm kr-arm--r" d="M62 88c10-2 20-10 22-20-10 0-20 6-22 20z" fill="#6CBA96" stroke="#0B0F0D" stroke-width="2.5" stroke-linejoin="round"/>
-        <g class="kr-hoofd">
-          <path class="kr-spruit" d="M60 22c-2-8 2-14 10-16 0 8-4 14-10 16z" fill="#6CBA96" stroke="#0B0F0D" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M60 18C34 18 22 38 24 54c2 14 16 22 36 22s34-8 36-22c2-16-10-36-36-36z" fill="#6CBA96" stroke="#0B0F0D" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M60 24v46" stroke="#BFE0CE" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-          <ellipse cx="38" cy="56" rx="6" ry="3.5" fill="#E8731C" opacity=".35"/>
-          <ellipse cx="82" cy="56" rx="6" ry="3.5" fill="#E8731C" opacity=".35"/>
-          <g class="kr-ogen">
-            <g class="kr-oog"><ellipse cx="46" cy="46" rx="5.5" ry="7" fill="#0B0F0D"/><circle class="kr-glans" cx="48" cy="43" r="2" fill="#F5F7F3"/></g>
-            <g class="kr-oog"><ellipse cx="74" cy="46" rx="5.5" ry="7" fill="#0B0F0D"/><circle class="kr-glans" cx="76" cy="43" r="2" fill="#F5F7F3"/></g>
-          </g>
-          <path class="kr-mond" d="M53 60q7 6 14 0" stroke="#0B0F0D" stroke-width="3" stroke-linecap="round" fill="none"/>
-        </g>
-      </g>
-    </symbol>
-  </defs>
-</svg>
 
 <!-- ===== INTRO ===== -->
 <section class="intro" aria-label="Welkom">
-  <div class="intro__k" aria-hidden="true">K</div>
-  <div class="intro__plant kr kr--groei kr--zwaai"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#krudie"/></svg></div>
-  <p class="intro__ballon"><span class="intro__tekst" aria-live="polite"></span><span class="cursor" aria-hidden="true"></span></p>
+  <div class="intro__cirkel" aria-hidden="true"></div>
+  <div class="intro__midden">
+    <div class="intro__kr kr" data-krudie></div>
+    <p class="intro__ballon"><span class="intro__tekst" aria-live="polite"></span></p>
+  </div>
   <button class="intro__skip" type="button">Overslaan</button>
 </section>
 
-<!-- ===== CHAT ===== -->
+<!-- ===== APP ===== -->
 <div class="app" aria-hidden="true">
+  <p class="demo-band">Demo door Samuel · geen officiële website</p>
   <header class="kop">
-    <a class="kop__logo" href="index.html" aria-label="Naar de website van Kruidtuin"><img src="img/logo.jpg" width="40" height="40" alt=""></a>
-    <div class="kop__wie">
-      <span class="kop__plant kr"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#krudie"/></svg></span>
-      <span><b>Krudie</b><small class="kop__status" aria-live="polite">Online · hulp van Kruidtuin</small></span>
-    </div>
-    <a class="kop__site" href="index.html"><span class="lang">Naar de </span>website <span aria-hidden="true">→</span></a>
+    <span class="kop__av kr" data-krudie></span>
+    <span class="kop__wie"><b>Krudie</b><small class="kop__status" aria-live="polite">Hulp van Kruidtuin</small></span>
+    <button class="klaar" type="button">Klaar <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </header>
 
-  <aside class="podium" aria-hidden="true">
-    <div class="podium__plant kr"><svg viewBox="0 0 120 150"><use href="#krudie"/></svg><span class="denkwolk"><i></i><i></i><i></i></span></div>
-    <p class="podium__naam">Krudie</p>
-    <p class="podium__sub">Ik ken de kaart, de wijnen en de weg. Vraag maar.</p>
-  </aside>
-
-  <main class="chat">
-    <ol class="berichten" aria-live="polite" aria-label="Gesprek met Krudie"></ol>
-    <div class="snel" aria-label="Snelle vragen"></div>
-    <form class="invoer" autocomplete="off">
-      <label class="sr-only" for="kr-tekst">Vraag iets aan Krudie</label>
-      <input id="kr-tekst" type="text" maxlength="300" placeholder="Vraag iets aan Krudie..." enterkeyhint="send">
-      <button type="submit" aria-label="Verstuur"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="square"/></svg></button>
-    </form>
-    <div class="slim">
-      <button class="slim__knop" type="button" hidden>✦ Slimme modus aanzetten <small>± 300 MB, eenmalig, draait op je eigen toestel</small></button>
+  <main class="podium" aria-label="Menu en suggesties">
+    <div class="podium__kop">
+      <p class="podium__boven">Kruidtuin · Gent</p>
+      <h1 class="podium__titel">Wat eten we vandaag?</h1>
+      <div class="wensen" hidden></div>
+    </div>
+    <section class="kaart" aria-label="Menu"></section>
+    <section class="dranken" hidden></section>
+    <div class="podium__acties" hidden></div>
+    <p class="podium__noot" hidden></p>
+    <div class="slim" hidden>
+      <button class="slim__knop" type="button"><b>✦ Slimme modus</b><small>Begrijpt lange zinnen beter · ± 300 MB, eenmalig, op je eigen toestel</small></button>
       <p class="slim__status"></p>
       <div class="slim__balk" hidden><i></i></div>
     </div>
   </main>
+
+  <section class="blad" aria-label="Gesprek met Krudie">
+    <button class="blad__greep" type="button" aria-label="Chat groter maken" aria-expanded="false"><i></i></button>
+    <div class="snel" aria-label="Snelle vragen"></div>
+    <ol class="berichten" aria-live="polite"></ol>
+    <form class="invoer" autocomplete="off">
+      <label class="sr-only" for="kr-tekst">Vraag iets aan Krudie</label>
+      <input id="kr-tekst" type="text" maxlength="300" placeholder="Vraag iets aan Krudie…" enterkeyhint="send">
+      <button type="submit" aria-label="Verstuur"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+  </section>
 </div>
 
 <script src="menu-ai-engine.js"></script>
