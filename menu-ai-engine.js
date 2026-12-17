@@ -78,13 +78,13 @@
           moment, gang: nr, keuze: opties.length > 1,
           naam: (d.querySelector(".gerecht__hoofd") || {}).textContent.trim(),
           rest: ((d.querySelector(".gerecht__rest") || {}).textContent || "").replace(/\+\d+/, "").trim(),
-          extra: Number(((d.querySelector(".gerecht__extra") || {}).textContent || "").replace(/\D/g, "")) || 0,
+          extra: num((d.querySelector(".gerecht__extra") || {}).textContent || ""),
           tags: (d.dataset.tags || "").split(/\s+/).filter(Boolean),
           soort: d.dataset.soort || ""
         }));
       });
       p.querySelectorAll(".prijs").forEach(pr => {
-        const bedrag = Number((pr.querySelector("b") || {}).textContent.replace(/[^\d]/g, "")) || 0;
+        const bedrag = num((pr.querySelector("b") || {}).textContent || "");
         const label = ((pr.querySelector(".label") || {}).textContent || "").trim();
         kaart.menus.push({ moment, bedrag, label, extra: pr.classList.contains("prijs--extra") });
       });

@@ -178,10 +178,10 @@
     sec.classList.toggle("is-op-maat", metStatus);
     // kop zoals de gedrukte kaart: grote K links, adres en uren rechts
     const kop = el("div", "kaart__kop");
-    kop.append(el("span", "kaart__k", "K"));
-    const info = el("p", "kaart__info"); ["Kortrijksesteenweg 27", "9000 Gent", "Lunch 12:00 – 14:00", "Diner 19:00 – 21:30"].forEach((r, i) => { if (i) info.append(document.createElement("br")); info.append(r); });
-    kop.append(info); sec.append(kop);
     const titelRij = el("div", "kaart__titels");
+    kop.append(titelRij, el("span", "kaart__k", "K"));
+    const info = el("p", "kaart__info"); ["Kortrijksesteenweg 27", "B-9000 Gent", "09 311 99 89", "Lunch 12:00 - 14:00", "Diner 19:00 - 21:30"].forEach((r, i) => { if (i) info.append(document.createElement("br")); info.append(r); });
+    kop.append(info); sec.append(kop);
     menus.forEach(m => {
       const b = el("button", "kaart__titel", m.moment === "lunch" ? t().lunch : t().diner); b.type = "button";
       b.setAttribute("aria-pressed", String(m.moment === podiumStaat.moment));
@@ -192,13 +192,11 @@
       const b = el("button", "kaart__titel", t().drankTitel); b.type = "button"; b.setAttribute("aria-pressed", String(podiumStaat.moment === "drank"));
       b.addEventListener("click", () => { podiumStaat.moment = "drank"; tekenKaart(false); }); titelRij.append(b);
     }
-    sec.append(titelRij);
     if (podiumStaat.moment === "drank" && metDrank) {
       const ul = el("ol", "kaart__drank");
       podiumStaat.dranken.slice(0, 4).forEach(d => {
-        const li = el("li"); li.append(el("span", "nr", String(d.glas != null ? d.glas : d.prijs).replace(".", ",")));
-        const kol = el("div", "gerecht"); kol.append(el("b", null, d.naam)); if (d.oms) kol.append(el("small", null, d.oms.split(/(?<=\.)\s/)[0]));
-        if (d.glas != null) kol.append(el("span", "tag tag--aan", taal === "en" ? "per glass" : "per glas"));
+        const li = el("li"); li.append(el("span", "nr", (d.glas != null ? d.glas + "/" + d.prijs : String(d.prijs)).replace(/\./g, ",")));
+        const kol = el("div", "gerecht"); kol.append(el("b", null, d.naam)); if (d.oms) kol.append(el("small", null, d.oms.split(/(?<=[.!])\s/)[0]));
         li.append(kol); ul.append(li);
       });
       sec.append(ul);
@@ -208,13 +206,14 @@
     }
     const m = menus.find(x => x.moment === podiumStaat.moment);
     const ol = el("ol");
+    ol.className = "kaart__gangen";
     m.gangen.forEach(g => {
-      const li = el("li"); li.append(el("span", "nr", String(g.nr))); const kol = el("div");
+      const li = el("li"); const kol = el("div");
       g.opties.forEach((o, i) => {
         if (i) kol.append(el("p", "kaart__of", taal === "en" ? "and/or" : "en/of"));
         const d = el("div", "gerecht" + (metStatus ? " is-" + o.status : ""));
-        d.append(el("b", null, o.naam));
-        if (o.rest) d.append(el("small", null, o.rest));
+        const ex = (kaart.gerechten.find(x => x.naam === o.naam && x.moment === m.moment) || {}).extra;
+        d.append(el("b", null, o.naam + (o.rest ? ", " + o.rest : "") + (ex ? " +" + String(ex.toFixed(1)).replace(".", ",") : "")));
         if (metStatus && o.status === "past") d.append(el("span", "tag tag--past", taal === "en" ? "✓ fits" : "✓ past"));
         if (metStatus && o.status === "aanpassen") d.append(el("span", "tag tag--aan", t().tagAan(o.redenen || [])));
         if (metStatus && o.status === "vragen") d.append(el("span", "tag tag--vraag", t().tagVraag(o.redenen || [])));
@@ -223,6 +222,11 @@
       li.append(kol); ol.append(li);
     });
     sec.append(ol);
+    const voet = el("div", "kaart__voet");
+    kaart.menus.filter(x => x.moment === m.moment).forEach(x => {
+      const r = el("p", "kaart__prijs"); r.append(el("span", null, (x.extra ? "+" : "") + x.bedrag.toFixed(1).replace(".", ",")), el("b", null, x.label)); voet.append(r);
+    });
+    sec.append(voet);
     if (metStatus) sec.append(el("p", "kaart__noot", t().noot));
     if (nieuw) { sec.classList.remove("is-nieuw"); void sec.offsetWidth; sec.classList.add("is-nieuw"); }
     pas();
