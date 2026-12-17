@@ -324,6 +324,34 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   *, *::before, *::after{ transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
 
+
+/* ---------- VASTE kaart: elke bladzijde is een vast blad op schermhoogte; de letters schalen (--s) tot alles erop past ---------- */
+.papier{ --s:1; font-size:calc(16px * var(--s)); height:min(calc(100svh - 170px), 940px); width:100%; max-width:min(860px, calc((100svh - 170px) * .78)); overflow:hidden; display:flex; flex-direction:column; padding:calc(22px * var(--s) + 6px) clamp(16px, 4vw, 52px); }
+@media (max-width:999px){ .papier{ height:calc(100svh - 58px - 150px); max-width:none; } }
+.papier__k{ font-size:4.4em; }
+.papier__info{ font-size:.72em; }
+.papier__titel{ font-size:3.8em; margin:.35em 0 .15em; }
+.prijzen{ margin-bottom:1em; } .prijs b{ font-size:1.5em; } .prijs .label{ font-size:.95em; }
+.gangen{ gap:1em; } .gang__nr{ font-size:.9em; }
+.gerecht__hoofd{ font-size:1.55em; } .gerecht__rest{ font-size:1.15em; }
+.of{ font-size:.7em; margin:.4em 0; }
+.menu-noten{ margin-top:auto; padding-top:.8em; font-size:.85em; }
+.drank-kolommen{ columns:1 !important; margin-top:.6em; }
+.drank-groep{ margin:0 0 1.2em; }
+.drank-groep h3{ font-size:2.6em; margin-bottom:.3em; }
+.drank-groep ul{ gap:.5em; }
+.drank-groep li{ grid-template-columns:3.2em minmax(0,1fr); }
+.r b{ font-size:1.05em; } .r .p{ font-size:.78em; } .drank-groep li p{ font-size:.9em; }
+.papier__voet{ margin-top:auto; font-weight:700; font-size:.75em; }
+.papier__nr{ margin-top:.4em; text-align:right; font-weight:800; font-size:.7em; }
+.bladen{ display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:6px; }
+.bladen::-webkit-scrollbar{ display:none; }
+.bladen .papier{ flex:0 0 100%; scroll-snap-align:center; }
+@media (min-width:1000px){ .bladen .papier{ flex-basis:min(860px, calc((100svh - 170px) * .78)); } }
+.bladen__nav{ display:flex; justify-content:center; align-items:center; gap:16px; margin-top:12px; font-weight:800; }
+.bladen__knop{ appearance:none; width:44px; height:44px; border-radius:50%; border:2px solid var(--inkt); background:transparent; font:inherit; font-size:1.1rem; cursor:pointer; }
+.bladen__knop:hover{ background:var(--inkt); color:var(--papier); }
+.kaart{ padding-block:clamp(28px, 5vw, 70px); }
 </style>
 <link rel="stylesheet" href="menu-ai.css">
 <script>
@@ -473,17 +501,11 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
       </div>
 
       <div class="paneel" role="tabpanel" id="p-drank" aria-labelledby="tab-drank" hidden>
-        <div class="papier papier--drank">
-          <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
-          <h3 class="papier__titel">Drank</h3>
-        <div class="drank-intro">
-          <nav class="drank-nav label" aria-label="Drankkaart">
-            <a href="#d-aperitief">Aperitief</a><a href="#d-zonder">Non-alcoholisch</a><a href="#d-bier">Bier</a><a href="#d-fris">Fris</a><a href="#d-schuim">Schuim</a><a href="#d-rose">Rosé</a><a href="#d-wit">Wit</a><a href="#d-rood">Rood</a><a href="#d-kelder">Kelderresten</a>
-          </nav>
-        </div>
-
-        <div class="drank-kolommen">
-          <section class="drank-groep" id="d-aperitief">
+        <div class="bladen" tabindex="0" aria-label="Drankkaart, opzij vegen voor de volgende bladzijde">
+          <div class="papier papier--drank" data-blad="1">
+            <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
+            <h3 class="papier__titel">Drank</h3><div class="drank-kolommen">
+              <section class="drank-groep" id="d-aperitief">
             <h3>Aperitief</h3>
             <ul>
               <li><div class="r"><b>Champagne Gilbert Leseurre, extra brut, Pinot noir</b><span class="p"><i>glas</i>15 · <i>fles</i>75</span></div><p>Weelderige champagne met toetsen van peer, heerlijk mineraal met een lange afdronk.</p></li>
@@ -509,8 +531,13 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Fris erbij (cola, tonic, ...)</b><span class="p">+3</span></div></li>
             </ul>
           </section>
-
-          <section class="drank-groep" id="d-zonder">
+            </div>
+            <p class="papier__nr">1 / 7</p>
+          </div>
+          <div class="papier papier--drank" data-blad="2">
+            <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
+            <div class="drank-kolommen">
+              <section class="drank-groep" id="d-zonder">
             <h3>Non-alcoholisch</h3>
             <ul>
               <li><div class="r"><b>NONA June</b><span class="p">10</span></div><p>Belgische alcoholvrije gin.</p></li>
@@ -520,8 +547,24 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Bron kombucha</b><span class="p">8,5</span></div><p>Tamarinde, Vent du Sud of Bois de Bourgogne.</p></li>
             </ul>
           </section>
-
-          <section class="drank-groep" id="d-bier">
+              <section class="drank-groep" id="d-fris">
+            <h3>Fris</h3>
+            <ul>
+              <li><div class="r"><b>Water 0,5 l, plat of bruisend</b><span class="p">6</span></div></li>
+              <li><div class="r"><b>Cola of Cola Zero</b><span class="p">4</span></div></li>
+              <li><div class="r"><b>Tonic Gasco</b><span class="p">4</span></div></li>
+              <li><div class="r"><b>Ginger beer</b><span class="p">5</span></div></li>
+              <li><div class="r"><b>Sap van 't moment</b><span class="p">5</span></div></li>
+              <li><div class="r"><b>Zester, waterkefir van kweepeer</b><span class="p">6,5</span></div></li>
+            </ul>
+          </section>
+            </div>
+            <p class="papier__nr">2 / 7</p>
+          </div>
+          <div class="papier papier--drank" data-blad="3">
+            <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
+            <div class="drank-kolommen">
+              <section class="drank-groep" id="d-bier">
             <h3>Bier</h3>
             <ul>
               <li><div class="r"><b>Stella</b><span class="p">5</span></div></li>
@@ -545,27 +588,13 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Nada Viven IPA (0,3%)</b><span class="p">6</span></div></li>
             </ul>
           </section>
-
-          <section class="drank-groep" id="d-fris">
-            <h3>Fris</h3>
-            <ul>
-              <li><div class="r"><b>Water 0,5 l, plat of bruisend</b><span class="p">6</span></div></li>
-              <li><div class="r"><b>Cola of Cola Zero</b><span class="p">4</span></div></li>
-              <li><div class="r"><b>Tonic Gasco</b><span class="p">4</span></div></li>
-              <li><div class="r"><b>Ginger beer</b><span class="p">5</span></div></li>
-              <li><div class="r"><b>Sap van 't moment</b><span class="p">5</span></div></li>
-              <li><div class="r"><b>Zester, waterkefir van kweepeer</b><span class="p">6,5</span></div></li>
-            </ul>
-          </section>
-        </div>
-
-        <div class="wijn-kop">
-          <p>Wijnkaart</p>
-          <small>Prijs per fles. Vraag naar onze suggesties per glas.</small>
-        </div>
-
-        <div class="drank-kolommen">
-          <section class="drank-groep drank-groep--wijn" id="d-schuim">
+            </div>
+            <p class="papier__nr">3 / 7</p>
+          </div>
+          <div class="papier papier--drank" data-blad="4">
+            <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
+            <div class="drank-kolommen">
+              <section class="drank-groep drank-groep--wijn" id="d-schuim">
             <h3>Schuim</h3>
             <ul>
               <li><div class="r"><b>D'hellekapelle, pet nat, Dornfelder, Heuvelland, 2024</b><span class="p">52</span></div><p>Fris en aromatisch, met toetsen van rood fruit en levendige zuurtjes. Ongefilterd en puur, met een fruitige, zachte afdronk.</p></li>
@@ -575,8 +604,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Fleury, Notes Blanches, brut nature, Côte des Bar, 2014</b><span class="p">160</span></div><p>Bijzondere champagne van het biodynamische huis Fleury, 100% Pinot blanc. Witte bloemen, peer, appel en een hint van amandel en brioche. Fris en zacht romig, gedragen door een minerale spanning.</p></li>
             </ul>
           </section>
-
-          <section class="drank-groep drank-groep--wijn" id="d-rose">
+              <section class="drank-groep drank-groep--wijn" id="d-rose">
             <h3>Rosé</h3>
             <ul>
               <li><div class="r"><b>Château de Gragnos, Cosmos, Languedoc, 2025</b><span class="p">45</span></div><p>Grenache en Carignan. Licht geparfumeerde maar intense rosé met veel diepgang en een fruitige afdronk van aardbei en gekonfijt rood fruit.</p></li>
@@ -584,8 +612,13 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Ménard Pierre, Rosetta MMXXIV, Loire, 2024</b><span class="p">64</span></div><p>Cabernet franc, Grolleau, Chenin. Karaktervolle rosé uit Anjou, een blend van wit en rood. Kers, rode appel en gekonfijte framboos.</p></li>
             </ul>
           </section>
-
-          <section class="drank-groep drank-groep--wijn" id="d-wit">
+            </div>
+            <p class="papier__voet">Wijn: prijs per fles. Vraag naar onze suggesties per glas.</p><p class="papier__nr">4 / 7</p>
+          </div>
+          <div class="papier papier--drank" data-blad="5">
+            <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
+            <div class="drank-kolommen">
+              <section class="drank-groep drank-groep--wijn" id="d-wit">
             <h3>Wit</h3>
             <ul>
               <li><div class="r"><b>Weingut Machherndl, Federspiel Ried Hochrein, Oostenrijk, 2023</b><span class="p">45</span></div><p>Grüner Veltliner. Fris, levendig en bloemig, met toetsen van groene peper en appel.</p></li>
@@ -600,8 +633,13 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Pacaud Vignerons, Monsieur Jacques, Bourgogne blanc, 2023</b><span class="p">68</span></div><p>Chardonnay. Zuivere natuurwijn, 9 maanden gerijpt op fijne gist in inox en betonnen citernes.</p></li>
             </ul>
           </section>
-
-          <section class="drank-groep drank-groep--wijn" id="d-rood">
+            </div>
+            <p class="papier__voet">Wijn: prijs per fles. Vraag naar onze suggesties per glas.</p><p class="papier__nr">5 / 7</p>
+          </div>
+          <div class="papier papier--drank" data-blad="6">
+            <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
+            <div class="drank-kolommen">
+              <section class="drank-groep drank-groep--wijn" id="d-rood">
             <h3>Rood</h3>
             <ul>
               <li><div class="r"><b>Lestignac, Fleuve, Bergerac, 2023</b><span class="p">44</span></div><p>Merlot. Makkelijk drinkbaar, enkel opgevoed op inox en beton. Klein rood fruit, kan ook licht gekoeld.</p></li>
@@ -616,8 +654,13 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Bodegas Pinord, +7, Priorat, 2019</b><span class="p">78</span></div><p>Cabernet sauvignon, Syrah, Grenache. Intens en krachtig met toetsen van tabak. Een mooie balans tussen kracht en elegantie.</p></li>
             </ul>
           </section>
-
-          <section class="drank-groep drank-groep--wijn" id="d-kelder">
+            </div>
+            <p class="papier__voet">Wijn: prijs per fles. Vraag naar onze suggesties per glas.</p><p class="papier__nr">6 / 7</p>
+          </div>
+          <div class="papier papier--drank" data-blad="7">
+            <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
+            <div class="drank-kolommen">
+              <section class="drank-groep drank-groep--wijn" id="d-kelder">
             <h3>Kelderresten</h3>
             <h4 class="label">Wit</h4>
             <ul>
@@ -631,8 +674,11 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Podere Il Macchione, Vino Nobile di Montepulciano DOCG, 2021</b><span class="p">82</span></div><p>Diep robijnrood met een stevige body. Sappig fruit van pruim en cassis, een jonge tanninestructuur en frisse zuren van de sangiovese.</p></li>
             </ul>
           </section>
+            </div>
+            <p class="papier__voet">Wijn: prijs per fles. Vraag naar onze suggesties per glas.</p><p class="papier__nr">7 / 7</p>
+          </div>
         </div>
-        </div>
+        <div class="bladen__nav"><button type="button" class="bladen__knop" data-blad-stap="-1" aria-label="Vorige bladzijde">←</button><span class="bladen__teller">1 / 7</span><button type="button" class="bladen__knop" data-blad-stap="1" aria-label="Volgende bladzijde">→</button></div>
       </div>
       <div class="paneel" role="tabpanel" id="p-opmaat" aria-labelledby="tab-opmaat" hidden data-ai="uit">
         <div class="om">
@@ -942,6 +988,28 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(zetStreep);
   zetStreep();
 
+
+  /* ---------- 2b. de kaart is vast: elk blad past op het scherm, de letters schalen mee ---------- */
+  function pasBlad(b) {
+    if (!b.clientHeight) return;
+    let sc = 1; b.style.setProperty("--s", sc);
+    while (b.scrollHeight > b.clientHeight + 1 && sc > 0.45) { sc = Math.round((sc - 0.03) * 100) / 100; b.style.setProperty("--s", sc); }
+  }
+  const pasAlles = () => $$(".paneel:not([hidden]) .papier").forEach(pasBlad);
+  tabs.forEach(t => t.addEventListener("click", () => requestAnimationFrame(pasAlles)));
+  addEventListener("resize", pasAlles);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pasAlles);
+  pasAlles();
+  const bladen = $(".bladen"), bladTeller = $(".bladen__teller");
+  if (bladen) {
+    const alle = $$(".papier", bladen);
+    const welk = () => Math.round(bladen.scrollLeft / (alle[0].offsetWidth + 20));
+    bladen.addEventListener("scroll", () => { bladTeller.textContent = (welk() + 1) + " / " + alle.length; }, { passive: true });
+    $$("[data-blad-stap]").forEach(k => k.addEventListener("click", () => {
+      const i = Math.max(0, Math.min(alle.length - 1, welk() + Number(k.dataset.bladStap)));
+      bladen.scrollTo({ left: alle[i].offsetLeft - bladen.offsetLeft, behavior: minderBeweging.matches ? "auto" : "smooth" });
+    }));
+  }
   /* ---------- 3. vensters (juridisch, privacy, cookies) ---------- */
   let terugFocus = null;
   function openVenster(naam) {
@@ -972,7 +1040,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
     if (tab) { kies(tab); const m = $("#menu"); if (m) m.scrollIntoView(); return; }
     if (h.indexOf("d-") === 0) {
       kies(tabs[2]);
-      requestAnimationFrame(() => { const el = document.getElementById(h); if (el) el.scrollIntoView(); });
+      requestAnimationFrame(() => { pasAlles(); const el = document.getElementById(h); const blad = el && el.closest(".papier"); if (blad) { blad.parentElement.scrollLeft = blad.offsetLeft - blad.parentElement.offsetLeft; document.getElementById("menu").scrollIntoView(); } });
       return;
     }
     if (/^(juridisch|privacy|cookies)$/.test(h)) openVenster(h);

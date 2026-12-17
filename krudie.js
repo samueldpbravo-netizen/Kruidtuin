@@ -51,7 +51,7 @@
       navragen: l => `⚠ Eerst navragen: ${l}.`,
       en: " en ", weg: w => `Oké, "${w}" is eraf. De kaart is aangepast.`, leegNu: "Oké, alle wensen zijn eraf. Je ziet weer de gewone kaart.",
       tagAan: r => "↻ keuken past aan" + (r.length ? ": zonder " + r.join(", ") : ""), tagVraag: r => "⚠ " + r.join(" · "), weghalen: w => `${w} weghalen`,
-      drankKlaar: "Ik zette een paar dranken voor je klaar, hierboven.", drank: "Dranken voor jou", geenDrank: "Daar vind ik geen drank voor op de kaart. Vraag het gerust aan het personeel.",
+      drankKlaar: "Ik zette een paar dranken voor je op de kaart, onder Drank.", drankTitel: "Drank", drank: "Dranken voor jou", geenDrank: "Daar vind ik geen drank voor op de kaart. Vraag het gerust aan het personeel.",
       noot: "Allergenen zijn een inschatting. Zeg ze altijd aan het personeel.",
       toon: "Toon op de website", reserveer: "Reserveer een tafel", bekijk: "Bekijk de kaart ↑",
       hallo: "Hallo! Waarmee kan ik helpen? Het menu, een allergie, wijn of de uren?",
@@ -78,7 +78,7 @@
       navragen: l => `⚠ Check with the staff first: ${l}.`,
       en: " and ", weg: w => `Okay, "${w}" is removed. The menu is updated.`, leegNu: "Okay, all wishes are removed. You see the normal menu again.",
       tagAan: r => "↻ kitchen adapts" + (r.length ? ": without " + r.join(", ") : ""), tagVraag: r => "⚠ " + r.join(" · "), weghalen: w => `Remove ${w}`,
-      drankKlaar: "I picked a few drinks for you, up top.", drank: "Drinks for you", geenDrank: "I can't find a drink for that on the list. Please ask the staff.",
+      drankKlaar: "I put a few drinks on the menu for you, under Drinks.", drankTitel: "Drinks", drank: "Drinks for you", geenDrank: "I can't find a drink for that on the list. Please ask the staff.",
       noot: "Allergens are an estimate. Always tell the staff.",
       toon: "Show on the website", reserveer: "Book a table", bekijk: "See the menu ↑",
       hallo: "Hi! How can I help? The menu, an allergy, wine or the hours?",
@@ -173,7 +173,8 @@
     const metStatus = !!podiumStaat.menu;
     const menus = (podiumStaat.menu || neutraleKaart()).filter(m => m.gangen.length);
     if (!menus.length) return;
-    if (!menus.some(m => m.moment === podiumStaat.moment)) podiumStaat.moment = menus[0].moment;
+    const metDrank = podiumStaat.dranken.length > 0;
+    if (!(metDrank && podiumStaat.moment === "drank") && !menus.some(m => m.moment === podiumStaat.moment)) podiumStaat.moment = menus[0].moment;
     sec.classList.toggle("is-op-maat", metStatus);
     // kop zoals de gedrukte kaart: grote K links, adres en uren rechts
     const kop = el("div", "kaart__kop");
@@ -187,7 +188,24 @@
       b.addEventListener("click", () => { podiumStaat.moment = m.moment; tekenKaart(false); });
       titelRij.append(b);
     });
+    if (metDrank) {
+      const b = el("button", "kaart__titel", t().drankTitel); b.type = "button"; b.setAttribute("aria-pressed", String(podiumStaat.moment === "drank"));
+      b.addEventListener("click", () => { podiumStaat.moment = "drank"; tekenKaart(false); }); titelRij.append(b);
+    }
     sec.append(titelRij);
+    if (podiumStaat.moment === "drank" && metDrank) {
+      const ul = el("ol", "kaart__drank");
+      podiumStaat.dranken.slice(0, 4).forEach(d => {
+        const li = el("li"); li.append(el("span", "nr", String(d.glas != null ? d.glas : d.prijs).replace(".", ",")));
+        const kol = el("div", "gerecht"); kol.append(el("b", null, d.naam)); if (d.oms) kol.append(el("small", null, d.oms.split(/(?<=\.)\s/)[0]));
+        if (d.glas != null) kol.append(el("span", "tag tag--aan", taal === "en" ? "per glass" : "per glas"));
+        li.append(kol); ul.append(li);
+      });
+      sec.append(ul);
+      if (podiumStaat.tafelgenoot) sec.append(el("p", "kaart__noot", t().tafelgenoot));
+      if (nieuw) { sec.classList.remove("is-nieuw"); void sec.offsetWidth; sec.classList.add("is-nieuw"); }
+      pas(); return;
+    }
     const m = menus.find(x => x.moment === podiumStaat.moment);
     const ol = el("ol");
     m.gangen.forEach(g => {
@@ -205,8 +223,17 @@
       li.append(kol); ol.append(li);
     });
     sec.append(ol);
+    if (metStatus) sec.append(el("p", "kaart__noot", t().noot));
     if (nieuw) { sec.classList.remove("is-nieuw"); void sec.offsetWidth; sec.classList.add("is-nieuw"); }
+    pas();
   }
+  // de kaart is een vaste pagina: alles past erop, de letters worden kleiner tot het past (nooit scrollen)
+  function pas() {
+    const sec = $(".kaart"); if (!sec || !sec.clientHeight) return;
+    let s = 1; sec.style.setProperty("--s", s);
+    while (sec.scrollHeight > sec.clientHeight + 1 && s > 0.5) { s = Math.round((s - 0.04) * 100) / 100; sec.style.setProperty("--s", s); }
+  }
+  addEventListener("resize", () => pas());
   // wat er past, in woorden, voor het moment dat op de kaart staat
   function samenvatting(menu) {
     const m = menu.find(x => x.moment === podiumStaat.moment) || menu[0]; if (!m) return [];
@@ -248,33 +275,12 @@
   const enkel = chips => chips.filter(c => !(c.veld === "vermijd" && ((c.waarde === "gluten" && chips.some(x => x.waarde === "glutenvrij")) || (c.waarde === "melk" && chips.some(x => x.waarde === "lactosevrij")))));
   function tekenPodium(nieuw) {
     podiumStaat.chips = enkel(podiumStaat.chips);
-    const opMaat = !!podiumStaat.menu || podiumStaat.chips.length;
-    $(".podium__titel").textContent = opMaat ? t().titelOpMaat : t().titel;
     const w = $(".wensen"); w.replaceChildren();
     podiumStaat.chips.forEach(c => { const b = el("button", null, c.tekst + " ×"); b.type = "button"; b.setAttribute("aria-label", t().weghalen(c.tekst)); b.addEventListener("click", () => haalWeg(c)); w.append(b); });
     w.hidden = !podiumStaat.chips.length;
     tekenKaart(nieuw);
-    const dr = $(".dranken"); dr.replaceChildren();
-    if (podiumStaat.dranken.length) {
-      dr.append(el("h2", null, t().drank)); const rij = el("div", "dranken__rij");
-      podiumStaat.dranken.slice(0, 6).forEach(d => { const k = el("div", "drank"); k.append(el("b", null, d.naam), el("span", null, "€" + String(d.glas != null ? d.glas : d.prijs).replace(".", ",") + (d.glas != null ? t().glas : ""))); rij.append(k); });
-      dr.append(rij); if (podiumStaat.tafelgenoot) dr.append(el("p", "dranken__meld", t().tafelgenoot));
-      if (nieuw) { dr.classList.remove("is-nieuw"); void dr.offsetWidth; dr.classList.add("is-nieuw"); }
-    }
-    dr.hidden = !podiumStaat.dranken.length;
-    const ac = $(".podium__acties"); ac.replaceChildren();
-    if (podiumStaat.menu || podiumStaat.dranken.length) {
-      const a = el("button", "actie actie--hoofd", t().toon + " →"); a.type = "button"; a.addEventListener("click", () => naarSite("#opmaat"));
-      ac.append(a);
-    }
-    ac.hidden = !ac.children.length;
-    const noot = $(".podium__noot"); noot.textContent = t().noot; noot.hidden = !podiumStaat.menu;
   }
-  function toonPodium(doel) {
-    zetBlad(false);
-    const top = doel && !doel.hidden ? doel.offsetTop - podium.offsetTop - 8 : 0;
-    podium.scrollTo({ top, behavior: rustig ? "auto" : "smooth" });
-  }
+  function toonPodium() { zetBlad(false); setTimeout(pas, 480); }
 
   /* ---------- naar de website ---------- */
   let meeTekst = [];
@@ -351,8 +357,9 @@
       }
       if (geheugen) podiumStaat.chips = res.chips.filter(c => ["dieet", "vermijd", "alcohol"].includes(c.veld));
       if (etenWens && res.menu.length) { podiumStaat.menu = res.menu; if (w.moment.length === 1) podiumStaat.moment = w.moment[0]; }
-      if (drankWens) { podiumStaat.dranken = res.dranken; podiumStaat.tafelgenoot = tafelgenoot && res.dranken.length > 0; }
-      tekenPodium(true); toonPodium(drankWens && !etenWens ? $(".dranken") : null);
+      if (drankWens) { podiumStaat.dranken = res.dranken; podiumStaat.tafelgenoot = tafelgenoot && res.dranken.length > 0; if (!etenWens && res.dranken.length) podiumStaat.moment = "drank"; }
+      if (etenWens && podiumStaat.moment === "drank") podiumStaat.moment = w.moment.length === 1 ? w.moment[0] : B.standaardMoment(B.nu());
+      tekenPodium(true); toonPodium();
       // enkel de meldingen over wat de gast NU zegt (niet elke keer opnieuw "vegetarisch kan")
       if (etenWens) M.opMaat(kaart, Object.assign({}, w2, { drank: [], koppel: [], smaak: [] })).meldingen.forEach(m => regels.push({ meld: terPlekke(m) }));
       if (etenWens && res.menu.length) samenvatting(res.menu).forEach(x => regels.push({ tekst: x }));

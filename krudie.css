@@ -84,7 +84,9 @@ body.is-intro.is-binnen .app{ visibility:visible; }
 .podium{ scrollbar-width:thin; scrollbar-color:rgba(11,15,13,.15) transparent; }
 .podium::-webkit-scrollbar{ width:6px; } .podium::-webkit-scrollbar-thumb{ background:rgba(11,15,13,.15); border-radius:6px; }
 button, .snel, .blad__greep, .kop, .slim{ -webkit-user-select:none; user-select:none; }
-.podium{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 16px 20px; display:flex; flex-direction:column; gap:14px; transition:opacity .3s; }
+.podium{ flex:1 1 auto; min-height:0; overflow:hidden; padding:6px 14px 14px; display:flex; flex-direction:column; gap:8px; transition:opacity .3s; }
+.podium__boven, .podium__titel, .podium .dranken, .podium__acties, .podium__noot{ display:none !important; }
+.wensen{ margin-top:0 !important; }
 .podium > *{ flex-shrink:0; }
 .app:has(.blad.is-open) .podium{ opacity:0; }
 .podium__boven{ margin:0; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--munt-diep); }
@@ -93,28 +95,32 @@ button, .snel, .blad__greep, .kop, .slim{ -webkit-user-select:none; user-select:
 .wensen button{ border:0; padding:6px 11px; border-radius:999px; background:var(--inkt); color:var(--papier); font-size:.8rem; font-weight:650; }
 .wensen button:active{ transform:scale(.95); }
 
-/* de kaart: zoals de gedrukte menukaart van Kruidtuin (muntgroen papier, smalle hoofdletters) */
-.kaart{ --papier-k:#99C69D; background:var(--papier-k); color:var(--inkt); border-radius:6px; padding:16px 16px 14px; box-shadow:0 1px 0 rgba(11,15,13,.06), 0 14px 30px rgba(11,15,13,.13); font-stretch:72%; }
-.kaart__kop{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-.kaart__k{ font-weight:900; font-stretch:62%; font-size:3.6rem; line-height:.8; letter-spacing:-.04em; }
-.kaart__info{ margin:0; text-align:right; font-weight:800; font-size:.64rem; line-height:1.3; letter-spacing:.02em; text-transform:uppercase; }
-.kaart__titels{ display:flex; gap:16px; margin:16px 0 4px; }
-.kaart__titel{ border:0; background:none; padding:0; font-weight:900; font-stretch:62%; font-size:2.3rem; line-height:1; text-transform:uppercase; letter-spacing:-.005em; opacity:.32; transition:opacity .2s; }
+/* de kaart: een VASTE pagina zoals de gedrukte menukaart. Ze vult het scherm boven de chat, scrolt nooit;
+   de letters schalen mee (--s) zodat alles erop past. */
+.kaart{ --papier-k:#99C69D; --s:1; flex:1 1 auto; min-height:0; overflow:hidden; display:flex; flex-direction:column;
+  background:var(--papier-k); color:var(--inkt); border-radius:6px; padding:calc(14px * var(--s)) 16px calc(12px * var(--s));
+  box-shadow:0 1px 0 rgba(11,15,13,.06), 0 14px 30px rgba(11,15,13,.13); font-stretch:72%; font-size:calc(16px * var(--s)); }
+.kaart__kop{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex:none; }
+.kaart__k{ font-weight:900; font-stretch:62%; font-size:3em; line-height:.8; letter-spacing:-.04em; }
+.kaart__info{ margin:0; text-align:right; font-weight:800; font-size:.62em; line-height:1.3; letter-spacing:.02em; text-transform:uppercase; }
+.kaart__titels{ display:flex; gap:.9em; margin:.7em 0 .15em; flex:none; }
+.kaart__titel{ border:0; background:none; padding:0; font-weight:900; font-stretch:62%; font-size:2.1em; line-height:1; text-transform:uppercase; opacity:.32; transition:opacity .2s; }
 .kaart__titel[aria-pressed="true"]{ opacity:1; }
-.kaart__wens{ margin:6px 0 2px; display:inline-block; background:var(--inkt); color:var(--papier-k); padding:3px 8px 2px; font-weight:800; font-size:.74rem; letter-spacing:.03em; text-transform:uppercase; }
-.kaart ol{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:14px; }
-.kaart li{ display:grid; grid-template-columns:20px 1fr; gap:6px; }
-.nr{ font-weight:900; font-size:.8rem; padding-top:.3em; }
-.gerecht{ display:grid; gap:1px; transition:opacity .3s; }
-.gerecht b{ font-weight:900; font-size:1.22rem; line-height:1.05; text-transform:uppercase; letter-spacing:.005em; }
-.gerecht small{ font-weight:600; font-size:1rem; line-height:1.25; }
-.kaart__of{ margin:4px 0; font-weight:800; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; opacity:.6; }
-.tag{ justify-self:start; margin-top:4px; padding:2px 7px 1px; border-radius:3px; font-weight:800; font-size:.72rem; letter-spacing:.02em; text-transform:uppercase; font-stretch:80%; }
+.kaart ol{ list-style:none; margin:.5em 0 0; padding:0; display:grid; gap:.75em; align-content:start; }
+.kaart li{ display:grid; grid-template-columns:1.6em 1fr; gap:.35em; }
+.kaart__drank li{ grid-template-columns:2.4em 1fr; }
+.nr{ font-weight:900; font-size:.8em; padding-top:.3em; }
+.gerecht{ display:grid; gap:.05em; transition:opacity .3s; }
+.gerecht b{ font-weight:900; font-size:1.2em; line-height:1.05; text-transform:uppercase; }
+.gerecht small{ font-weight:600; font-size:.98em; line-height:1.22; }
+.kaart__of{ margin:.2em 0; font-weight:800; font-size:.6em; letter-spacing:.08em; text-transform:uppercase; opacity:.6; }
+.tag{ justify-self:start; margin-top:.25em; padding:.12em .45em .06em; border-radius:3px; font-weight:800; font-size:.72em; letter-spacing:.02em; text-transform:uppercase; font-stretch:80%; }
 .tag--past{ background:var(--inkt); color:var(--papier-k); }
 .tag--aan{ background:rgba(255,255,255,.55); color:var(--inkt); }
 .tag--vraag{ background:var(--duindoorn); color:var(--inkt); }
 .gerecht.is-vragen b, .gerecht.is-vragen small{ opacity:.45; }
 .gerecht.is-vragen b{ text-decoration:line-through; text-decoration-thickness:2px; }
+.kaart__noot{ margin:auto 0 0; padding-top:.6em; font-weight:700; font-size:.68em; line-height:1.3; flex:none; }
 .kaart.is-nieuw, .dranken.is-nieuw{ animation:nieuw .6s var(--ease); }
 @keyframes nieuw{ from{ opacity:0; transform:translateY(12px); } }
 
@@ -199,3 +205,6 @@ body.is-weg .weg{ transform:none; border-radius:0; transition:transform .55s var
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+.podium > .kaart{ flex:1 1 auto; }
+.podium__kop:not(:has(.wensen:not([hidden]))){ display:none; }
+.podium .slim{ display:none !important; } /* de kaart is vast: niets anders in het podium */
