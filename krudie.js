@@ -45,7 +45,12 @@
       titel: "Wat eten we vandaag?", titelOpMaat: "Jouw kaart op maat", kaartNu: "De kaart", kaartJij: "Jouw kaart",
       past: "Past", aanpassen: "Wordt aangepast", vragen: "Vraag het personeel",
       menuWens: "Hierboven staat de kaart. Zeg wat je niet mag of niet wil, dan pas ik ze aan.",
-      menuKlaar: n => n ? `Klaar! Kijk hierboven: bij ${n} gerecht${n > 1 ? "en" : ""} moet je even opletten.` : "Goed nieuws: alles op de kaart past. Kijk maar hierboven.",
+      samen: (wens, mo) => `Kaart aangepast voor ${wens}, ${mo === "lunch" ? "bij de lunch" : "bij het diner"}:`,
+      pastZo: l => `✓ Past zo: ${l}.`, alles: "✓ Alles op de kaart past.",
+      pastAan: l => `↻ De keuken maakt een aangepaste versie van: ${l}.`,
+      navragen: l => `⚠ Eerst navragen: ${l}.`,
+      en: " en ", weg: w => `Oké, "${w}" is eraf. De kaart is aangepast.`, leegNu: "Oké, alle wensen zijn eraf. Je ziet weer de gewone kaart.",
+      tagAan: r => "↻ keuken past aan" + (r.length ? ": zonder " + r.join(", ") : ""), tagVraag: r => "⚠ " + r.join(" · "), weghalen: w => `${w} weghalen`,
       drankKlaar: "Ik zette een paar dranken voor je klaar, hierboven.", drank: "Dranken voor jou", geenDrank: "Daar vind ik geen drank voor op de kaart. Vraag het gerust aan het personeel.",
       noot: "Allergenen zijn een inschatting. Zeg ze altijd aan het personeel.",
       toon: "Toon op de website", reserveer: "Reserveer een tafel", bekijk: "Bekijk de kaart ↑",
@@ -67,7 +72,12 @@
       titel: "What are we eating today?", titelOpMaat: "Your menu, tailored", kaartNu: "The menu", kaartJij: "Your menu",
       past: "Fits", aanpassen: "Will be adapted", vragen: "Ask the staff",
       menuWens: "The menu is up top. Tell me what you can't or don't want to eat and I'll adapt it.",
-      menuKlaar: n => n ? `Done! Look above: watch out with ${n} dish${n > 1 ? "es" : ""}.` : "Good news: everything on the menu fits. Have a look above.",
+      samen: (wens, mo) => `Menu adapted for ${wens}, ${mo === "lunch" ? "at lunch" : "at dinner"}:`,
+      pastZo: l => `✓ Fits as is: ${l}.`, alles: "✓ Everything on the menu fits.",
+      pastAan: l => `↻ The kitchen makes an adapted version of: ${l}.`,
+      navragen: l => `⚠ Check with the staff first: ${l}.`,
+      en: " and ", weg: w => `Okay, "${w}" is removed. The menu is updated.`, leegNu: "Okay, all wishes are removed. You see the normal menu again.",
+      tagAan: r => "↻ kitchen adapts" + (r.length ? ": without " + r.join(", ") : ""), tagVraag: r => "⚠ " + r.join(" · "), weghalen: w => `Remove ${w}`,
       drankKlaar: "I picked a few drinks for you, up top.", drank: "Drinks for you", geenDrank: "I can't find a drink for that on the list. Please ask the staff.",
       noot: "Allergens are an estimate. Always tell the staff.",
       toon: "Show on the website", reserveer: "Book a table", bekijk: "See the menu ↑",
@@ -157,27 +167,39 @@
   function neutraleKaart() {
     return ["lunch", "diner"].map(m => { const g = {}; kaart.gerechten.filter(x => x.moment === m).forEach(x => (g[x.gang] = g[x.gang] || []).push(x)); return { moment: m, gangen: Object.keys(g).sort((a, b) => a - b).map(k => ({ nr: Number(k), opties: g[k] })) }; });
   }
+  const lijstje = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + t().en + a[a.length - 1];
   function tekenKaart(nieuw) {
     const sec = $(".kaart"); sec.replaceChildren();
     const metStatus = !!podiumStaat.menu;
     const menus = (podiumStaat.menu || neutraleKaart()).filter(m => m.gangen.length);
     if (!menus.length) return;
     if (!menus.some(m => m.moment === podiumStaat.moment)) podiumStaat.moment = menus[0].moment;
-    const kop = el("div", "kaart__kop"); kop.append(el("b", null, metStatus ? t().kaartJij : t().kaartNu));
-    if (menus.length > 1) {
-      const seg = el("div", "seg"); seg.setAttribute("role", "group");
-      menus.forEach(m => { const b = el("button", null, m.moment === "lunch" ? t().lunch : t().diner); b.type = "button"; b.setAttribute("aria-pressed", String(m.moment === podiumStaat.moment)); b.addEventListener("click", () => { podiumStaat.moment = m.moment; tekenKaart(false); }); seg.append(b); });
-      kop.append(seg);
-    }
-    sec.append(kop);
+    sec.classList.toggle("is-op-maat", metStatus);
+    // kop zoals de gedrukte kaart: grote K links, adres en uren rechts
+    const kop = el("div", "kaart__kop");
+    kop.append(el("span", "kaart__k", "K"));
+    const info = el("p", "kaart__info"); ["Kortrijksesteenweg 27", "9000 Gent", "Lunch 12:00 – 14:00", "Diner 19:00 – 21:30"].forEach((r, i) => { if (i) info.append(document.createElement("br")); info.append(r); });
+    kop.append(info); sec.append(kop);
+    const titelRij = el("div", "kaart__titels");
+    menus.forEach(m => {
+      const b = el("button", "kaart__titel", m.moment === "lunch" ? t().lunch : t().diner); b.type = "button";
+      b.setAttribute("aria-pressed", String(m.moment === podiumStaat.moment));
+      b.addEventListener("click", () => { podiumStaat.moment = m.moment; tekenKaart(false); });
+      titelRij.append(b);
+    });
+    sec.append(titelRij);
     const m = menus.find(x => x.moment === podiumStaat.moment);
     const ol = el("ol");
     m.gangen.forEach(g => {
       const li = el("li"); li.append(el("span", "nr", String(g.nr))); const kol = el("div");
-      g.opties.forEach(o => {
-        const d = el("div", "gerecht"); const r = el("div", "gerecht__r"); r.append(el("b", null, o.naam));
-        if (metStatus) { r.append(st(o.status)); d.append(r); if (o.redenen && o.redenen.length) d.append(el("small", null, o.redenen.join(" · "))); }
-        else { d.append(r); if (o.rest) d.append(el("small", null, o.rest)); }
+      g.opties.forEach((o, i) => {
+        if (i) kol.append(el("p", "kaart__of", taal === "en" ? "and/or" : "en/of"));
+        const d = el("div", "gerecht" + (metStatus ? " is-" + o.status : ""));
+        d.append(el("b", null, o.naam));
+        if (o.rest) d.append(el("small", null, o.rest));
+        if (metStatus && o.status === "past") d.append(el("span", "tag tag--past", taal === "en" ? "✓ fits" : "✓ past"));
+        if (metStatus && o.status === "aanpassen") d.append(el("span", "tag tag--aan", t().tagAan(o.redenen || [])));
+        if (metStatus && o.status === "vragen") d.append(el("span", "tag tag--vraag", t().tagVraag(o.redenen || [])));
         kol.append(d);
       });
       li.append(kol); ol.append(li);
@@ -185,10 +207,52 @@
     sec.append(ol);
     if (nieuw) { sec.classList.remove("is-nieuw"); void sec.offsetWidth; sec.classList.add("is-nieuw"); }
   }
+  // wat er past, in woorden, voor het moment dat op de kaart staat
+  function samenvatting(menu) {
+    const m = menu.find(x => x.moment === podiumStaat.moment) || menu[0]; if (!m) return [];
+    const past = [], aan = [], vraag = [];
+    m.gangen.forEach(g => g.opties.forEach(o => {
+      if (o.status === "past") past.push(o.naam);
+      else if (o.status === "aanpassen") aan.push(o.naam);
+      else vraag.push(o.naam + (o.redenen && o.redenen.length ? " (" + o.redenen.join(", ") + ")" : ""));
+    }));
+    const wens = enkel(podiumStaat.chips).map(c => c.tekst).join(" + ");
+    const uit = [t().samen(wens || "jou", m.moment)];
+    if (!aan.length && !vraag.length) uit.push(t().alles);
+    else {
+      if (past.length) uit.push(t().pastZo(lijstje(past)));
+      if (aan.length) uit.push(t().pastAan(lijstje(aan)));
+      if (vraag.length) uit.push(t().navragen(lijstje(vraag)));
+    }
+    return [uit.join("\n")];
+  }
+  // een wens wegtikken: de rest blijft gelden
+  function haalWeg(chip) {
+    if (!geheugen) return;
+    const g = JSON.parse(JSON.stringify(geheugen));
+    if (chip.veld === "alcohol") g.alcohol = "onbekend";
+    else if (Array.isArray(g[chip.veld])) g[chip.veld] = g[chip.veld].filter(x => x !== chip.waarde);
+    if (chip.veld === "dieet" && chip.waarde === "zwanger") g.alcohol = "onbekend";
+    if (chip.veld === "dieet" && chip.waarde === "glutenvrij") g.vermijd = g.vermijd.filter(x => x !== "gluten");
+    if (chip.veld === "dieet" && chip.waarde === "lactosevrij") g.vermijd = g.vermijd.filter(x => x !== "melk");
+    if (chip.veld === "vermijd" && chip.waarde === "gluten") g.dieet = g.dieet.filter(x => x !== "glutenvrij");
+    if (chip.veld === "vermijd" && chip.waarde === "melk") g.dieet = g.dieet.filter(x => x !== "lactosevrij");
+    geheugen = M.sanitize(g); geheugen.taal = taal;
+    const leeg = !geheugen.dieet.length && !geheugen.vermijd.length && geheugen.alcohol === "onbekend";
+    if (leeg) { geheugen = null; Object.assign(podiumStaat, { chips: [], menu: null }); }
+    else { const res = M.opMaat(kaart, Object.assign({}, geheugen, { drank: [], koppel: [], smaak: [], vraag: [], max_prijs: null, moment: [] })); podiumStaat.chips = res.chips.filter(c => ["dieet", "vermijd", "alcohol"].includes(c.veld)); podiumStaat.menu = res.menu.length ? res.menu : null; }
+    tekenPodium(true); tekenSnel();
+    rij = rij.then(() => zeg([{ tekst: leeg ? t().leegNu : t().weg(chip.tekst) }])).catch(() => {});
+  }
+  // "glutenvrij" en "geen gluten" zijn dezelfde wens: toon er één
+  const enkel = chips => chips.filter(c => !(c.veld === "vermijd" && ((c.waarde === "gluten" && chips.some(x => x.waarde === "glutenvrij")) || (c.waarde === "melk" && chips.some(x => x.waarde === "lactosevrij")))));
   function tekenPodium(nieuw) {
+    podiumStaat.chips = enkel(podiumStaat.chips);
     const opMaat = !!podiumStaat.menu || podiumStaat.chips.length;
     $(".podium__titel").textContent = opMaat ? t().titelOpMaat : t().titel;
-    const w = $(".wensen"); w.replaceChildren(); podiumStaat.chips.forEach(c => w.append(el("span", null, c.tekst))); w.hidden = !podiumStaat.chips.length;
+    const w = $(".wensen"); w.replaceChildren();
+    podiumStaat.chips.forEach(c => { const b = el("button", null, c.tekst + " ×"); b.type = "button"; b.setAttribute("aria-label", t().weghalen(c.tekst)); b.addEventListener("click", () => haalWeg(c)); w.append(b); });
+    w.hidden = !podiumStaat.chips.length;
     tekenKaart(nieuw);
     const dr = $(".dranken"); dr.replaceChildren();
     if (podiumStaat.dranken.length) {
@@ -246,12 +310,13 @@
     const plek = typBericht();
     const begin = performance.now();
     await kaartKlaar;
-    const zin = M.norm ? M.norm(tekst) : tekst.toLowerCase();
+    const schoon = M.spreek ? M.spreek(tekst) : tekst; // "wa is er vo veggi" -> "wat is er voor veggie"
+    const zin = M.norm ? M.norm(schoon) : schoon.toLowerCase();
     let w = M.trefwoorden(tekst);
     if (AI && AI.actief()) { const ai = await AI.wens(tekst); if (ai) w = M.samen(ai, w); }
     const andereTaal = w.taal !== taal; taal = w.taal;
     // het brein: klok, dag, uren, gerechten, kleine praat
-    const brein = B ? B.begrijp(tekst, { taal, kaart, ctx, geenGerecht: !!(w.drank.length || w.koppel.length || w.smaak.length) }) : { ids: [], antwoorden: [] };
+    const brein = B ? B.begrijp(schoon, { taal, kaart, ctx, geenGerecht: !!(w.drank.length || w.koppel.length || w.smaak.length) }) : { ids: [], antwoorden: [] };
     // nadenken mag even duren: zo voelt het als een gesprek
     const denktijd = 650 + Math.min(900, tekst.length * 18) + Math.random() * 400;
     await wacht(Math.max(0, denktijd - (performance.now() - begin)));
@@ -288,17 +353,15 @@
       if (etenWens && res.menu.length) { podiumStaat.menu = res.menu; if (w.moment.length === 1) podiumStaat.moment = w.moment[0]; }
       if (drankWens) { podiumStaat.dranken = res.dranken; podiumStaat.tafelgenoot = tafelgenoot && res.dranken.length > 0; }
       tekenPodium(true); toonPodium(drankWens && !etenWens ? $(".dranken") : null);
-      if (etenWens) res.meldingen.forEach(m => regels.push({ meld: terPlekke(m) }));
-      if (etenWens && res.menu.length) {
-        const opletten = res.menu.reduce((n, m) => n + m.gangen.reduce((k, g) => k + g.opties.filter(o => o.status !== "past").length, 0), 0);
-        regels.push({ tekst: t().menuKlaar(opletten) });
-      }
+      // enkel de meldingen over wat de gast NU zegt (niet elke keer opnieuw "vegetarisch kan")
+      if (etenWens) M.opMaat(kaart, Object.assign({}, w2, { drank: [], koppel: [], smaak: [] })).meldingen.forEach(m => regels.push({ meld: terPlekke(m) }));
+      if (etenWens && res.menu.length) samenvatting(res.menu).forEach(x => regels.push({ tekst: x }));
       if (drankWens) regels.push({ tekst: res.dranken.length ? t().drankKlaar : t().geenDrank });
       return zeg(regels, plek);
     }
 
     if (!regels.length) {
-      if (R.menu.test(zin)) { toonPodium(); regels.push({ tekst: t().menuWens }); }
+      if (R.menu.test(zin)) { toonPodium(); if (podiumStaat.menu) samenvatting(podiumStaat.menu).forEach(x => regels.push({ tekst: x })); else regels.push({ tekst: t().menuWens }); }
       else if (R.dank.test(zin)) regels.push({ tekst: t().dank });
       else if (R.hallo.test(zin)) regels.push({ tekst: t().hallo });
       else regels.push({ tekst: kies(t().onbekend) });

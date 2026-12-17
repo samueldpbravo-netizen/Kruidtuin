@@ -27,7 +27,7 @@
      Wisselt de kaart, dan ook data-tags en data-soort aanpassen. Daarna: demo-band en noindex weghalen.
 -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Kruidtuin","url":"https://www.kruidtuingent.be/","telephone":"+32 9 311 99 89","email":"info@kruidtuingent.be","image":"https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin-7-1500x1102.jpg","address":{"@type":"PostalAddress","streetAddress":"Kortrijksesteenweg 27","postalCode":"9000","addressLocality":"Gent","addressCountry":"BE"},"geo":{"@type":"GeoCoordinates","latitude":51.041316,"longitude":3.718555},"servesCuisine":["Belgisch","Seizoenskeuken"],"acceptsReservations":true,"menu":"https://www.kruidtuingent.be/#menu","paymentAccepted":"Contactloos, Apple Pay","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Friday","Saturday"],"opens":"12:00","closes":"15:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Friday","Saturday"],"opens":"19:00","closes":"23:45"}],"sameAs":["https://www.instagram.com/kruidtuin_gent/","https://www.facebook.com/Kruidtuingent"]}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Kruidtuin","url":"https://www.kruidtuingent.be/","telephone":"+32 9 311 99 89","email":"info@kruidtuingent.be","image":"https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin-7-1500x1102.jpg","address":{"@type":"PostalAddress","streetAddress":"Kortrijksesteenweg 27","postalCode":"9000","addressLocality":"Gent","addressCountry":"BE"},"geo":{"@type":"GeoCoordinates","latitude":51.041316,"longitude":3.718555},"servesCuisine":["Belgisch","Seizoenskeuken"],"acceptsReservations":true,"menu":"https://www.kruidtuingent.be/#menu","paymentAccepted":"Contactloos, Apple Pay","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Friday","Saturday"],"opens":"12:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Friday","Saturday"],"opens":"19:00","closes":"21:30"}],"sameAs":["https://www.instagram.com/kruidtuin_gent/","https://www.facebook.com/Kruidtuingent"]}
 </script>
 <style>
 /* Archivo (SIL Open Font License), variabel in breedte en gewicht, ingebed. */
@@ -106,7 +106,6 @@ main, .voet{ margin-left:var(--rail); }
 .knop:hover{ background:var(--munt); color:var(--inkt); }
 .knop:hover span{ transform:translateX(6px); }
 .knop:focus-visible{ outline:3px solid var(--duindoorn); outline-offset:-7px; }
-.reserveer .knop:hover{ background:var(--papier); }
 
 /* ---------- zijbalk ---------- */
 .rail{ display:none; }
@@ -162,17 +161,6 @@ main, .voet{ margin-left:var(--rail); }
   .hero__info{ grid-column:9 / -1; grid-row:2; padding-top:6px; }
 }
 
-/* ---------- etiket ---------- */
-.etiket{ border:2px solid var(--inkt); background:var(--papier); padding:0 16px 6px; font-size:.9rem; }
-.etiket__kop{ display:flex; justify-content:space-between; gap:12px; background:var(--munt); margin:0 -16px 4px; padding:9px 16px 8px; }
-.etiket dl{ margin:0; }
-.etiket dl > div{ display:grid; grid-template-columns:6.6em minmax(0,1fr); gap:12px; padding:8px 0; border-bottom:1px dotted var(--lijn); }
-.etiket dl > div:last-child{ border-bottom:0; }
-.etiket dt{ color:var(--grijs); padding-top:.3em; }
-.etiket dd{ margin:0; font-variant-numeric:tabular-nums; }
-.etiket dd a{ text-decoration:none; font-weight:700; }
-.etiket dd a:hover{ background:var(--munt); }
-
 /* ---------- specimen (opgeplakte foto) ---------- */
 .specimen{ margin:0; position:relative; background:var(--munt-zacht); }
 .specimen img{ width:100%; height:auto; aspect-ratio:var(--ar, 3 / 2); object-fit:cover; }
@@ -183,7 +171,6 @@ main, .voet{ margin-left:var(--rail); }
 .specimen.is-zonder-foto{ background:repeating-linear-gradient(135deg, var(--munt-zacht) 0 14px, var(--papier) 14px 28px); }
 .specimen.is-zonder-foto img{ opacity:0; }
 .hero__foto::after{ display:none; }
-.hero__foto figcaption{ bottom:auto; right:auto; top:22px; left:14px; }
 
 /* ---------- stempel ---------- */
 .stempel{ position:absolute; z-index:5; width:clamp(96px, 11vw, 148px); aspect-ratio:1; right:clamp(-10px, -1.6vw, -26px); top:clamp(-30px, -2.4vw, -14px); transform:rotate(-12deg); transition:transform .6s var(--ease); }
@@ -191,199 +178,105 @@ main, .voet{ margin-left:var(--rail); }
 .hero__beeld:hover .stempel{ transform:rotate(14deg); }
 @media (max-width:899px){ .stempel{ right:-6px; } }
 
-/* ---------- de keuken ---------- */
-.keuken{ padding-block:clamp(72px, 10vw, 150px) clamp(72px, 9vw, 130px); }
-.keuken__grid{ display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:36px clamp(16px, 2.2vw, 30px); }
-.keuken__kop{ grid-column:1 / -1; display:grid; gap:22px; }
-.keuken__kop .groot{ max-width:16ch; }
-.keuken__foto{ grid-column:1 / -1; transform:rotate(-1deg); }
-.keuken__tekst{ grid-column:1 / -1; display:grid; gap:20px; max-width:56ch; }
-.keuken__tekst b{ font-weight:800; font-stretch:110%; text-transform:uppercase; font-size:.78em; letter-spacing:.04em; background:var(--munt); padding:.1em .35em; margin-right:.4em; }
-@media (min-width:900px){
-  .keuken__kop{ grid-column:1 / span 10; }
-  .keuken__foto{ grid-column:1 / span 6; margin-top:20px; }
-  .keuken__tekst{ grid-column:8 / span 5; align-self:end; padding-bottom:28px; }
-}
+/* ---------- feiten in de hero ---------- */
+.feiten{ margin:0; border-top:2px solid var(--inkt); }
+.feit{ display:grid; grid-template-columns:4.6em minmax(0,1fr); gap:12px; padding:10px 0 9px; border-bottom:1px solid var(--lijn); }
+.feit dt{ color:var(--grijs); padding-top:.35em; }
+.feit dd{ margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; }
+.feit dd b{ font-weight:850; font-stretch:90%; font-size:1.15rem; font-variant-numeric:tabular-nums; }
+.feit--nu dd{ flex-wrap:nowrap; align-items:flex-start; gap:8px; font-weight:650; }
+.hero__kaart{ font-weight:750; }
 
-/* ---------- beelden: horizontale strook ---------- */
-.strip{ background:var(--inkt); color:var(--papier); position:relative; --accent-lijn:var(--munt); }
-.strip__plak{ padding-block:clamp(60px, 8vw, 104px) clamp(56px, 7vw, 90px); overflow:hidden; }
-.strip__kop{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px 28px; }
-.strip__kop .groot{ font-size:clamp(2.1rem, 4.4vw, 4rem); max-width:14ch; }
-.strip__kop .oog{ margin-bottom:16px; }
-.strip__teller{ font-weight:900; font-stretch:90%; font-size:clamp(2.6rem, 5.6vw, 4.8rem); line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.strip__teller span{ background:var(--munt); color:var(--inkt); padding:0 .12em; }
-.strip__teller small{ font-size:.36em; opacity:.6; margin-left:.4em; font-weight:600; font-stretch:115%; }
-.strip__baan{
-  display:flex; align-items:flex-start; gap:clamp(30px, 5vw, 84px);
-  padding:46px var(--pad-r) 34px var(--pad);
-  overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--munt) transparent;
-  overscroll-behavior-x:contain;
-}
-.strip .specimen{ flex:0 0 auto; scroll-snap-align:center; background:var(--inkt-2); }
-.strip .specimen--p{ width:min(72vw, 360px); }
-.strip .specimen--l{ width:min(86vw, 560px); }
-.strip__hint{ opacity:.6; margin-top:8px; }
-@media (min-width:900px){
-  .strip .specimen{ margin-top:var(--y, 0px); }
-  .strip .specimen--p{ width:auto; height:min(58vh, 540px); }
-  .strip .specimen--l{ width:auto; height:min(40vh, 370px); }
-  .strip .specimen img{ height:100%; width:auto; }
-}
-.strip.is-gekoppeld{ height:var(--strip-h, auto); }
-.strip.is-gekoppeld .strip__plak{ position:sticky; top:0; height:100vh; display:flex; flex-direction:column; justify-content:center; padding-block:40px; }
-.strip.is-gekoppeld .strip__baan{ overflow:visible; will-change:transform; scroll-snap-type:none; }
-.strip.is-gekoppeld .strip__hint{ display:none; }
-
-/* ---------- menu ---------- */
-.kaart{ padding-block:clamp(76px, 10vw, 150px); }
-.kaart__kop{ display:grid; gap:20px; margin-bottom:40px; }
-.kaart__kop .groot{ max-width:15ch; }
-.tabs{ display:flex; position:relative; isolation:isolate; border-bottom:3px solid var(--inkt); margin-bottom:46px; overflow-x:auto; scrollbar-width:none; }
-.tab{ position:relative; z-index:1; appearance:none; background:none; border:0; border-radius:0; cursor:pointer; font-family:var(--f); font-weight:900; font-stretch:94%; text-transform:uppercase; font-size:clamp(1.5rem, 3.8vw, 2.7rem); line-height:1; color:var(--inkt); opacity:.38; padding:14px 18px 11px; transition:opacity .25s; }
-.tab:hover{ opacity:.75; }
-.tab[aria-selected="true"]{ opacity:1; }
-.tab:focus-visible{ outline-offset:-4px; }
-.tabs__streep{ position:absolute; z-index:0; top:0; bottom:0; left:0; width:0; background:var(--munt); transition:left .45s var(--ease), width .45s var(--ease); }
-.paneel{ animation:paneel-in .5s var(--ease) both; }
+/* ---------- de kaart: zoals de gedrukte menukaart (muntgroen papier, smalle hoofdletters) ---------- */
+.kaart{ padding-block:clamp(56px, 8vw, 110px); }
+.kaart__kop{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 28px; margin-bottom:22px; }
+.kaart__kop .oog{ margin:0; }
+.tabs{ display:flex; gap:6px; position:relative; overflow-x:auto; scrollbar-width:none; }
+.tab{ appearance:none; border:2px solid var(--inkt); border-radius:999px; background:transparent; color:var(--inkt); cursor:pointer; font-family:var(--f); font-weight:800; font-stretch:90%; font-size:.95rem; letter-spacing:.02em; text-transform:uppercase; padding:9px 16px 8px; white-space:nowrap; transition:background-color .2s, color .2s; }
+.tab:hover{ background:var(--munt-zacht); }
+.tab[aria-selected="true"]{ background:var(--inkt); color:var(--papier); }
+.tabs__streep{ display:none; }
+.paneel{ animation:paneel-in .45s var(--ease) both; }
 @keyframes paneel-in{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
 
-.menu-blad{ display:grid; gap:44px; }
-@media (min-width:900px){ .menu-blad{ grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(36px, 6vw, 96px); } }
-.prijzen{ display:grid; align-content:start; }
-@media (min-width:900px){ .prijzen{ position:sticky; top:28px; } }
-.prijs{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; gap:16px; border-bottom:1px solid var(--lijn); padding:12px 0 10px; }
-.prijs b{ font-weight:900; font-stretch:88%; font-size:clamp(3.2rem, 6vw, 4.8rem); line-height:.86; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
-.prijs--extra b{ font-size:2rem; background:var(--munt); padding:.06em .14em 0; }
-.prijzen__noot{ font-size:.88rem; margin-top:18px; display:grid; gap:8px; max-width:40ch; }
-.gangen{ list-style:none; margin:0; padding:0; border-top:3px solid var(--inkt); }
-.gang{ display:grid; grid-template-columns:2.4rem minmax(0,1fr); gap:16px; padding:24px 0 22px; border-bottom:1px solid var(--lijn); }
-.gang__nr{ width:2.2rem; height:2.2rem; display:grid; place-items:center; background:var(--munt); font-weight:900; font-size:1.05rem; line-height:1; font-variant-numeric:tabular-nums; }
-.gerecht__hoofd{ font-weight:800; font-stretch:94%; font-size:clamp(1.6rem, 3.2vw, 2.4rem); line-height:1.02; letter-spacing:-.012em; margin:0; text-decoration:underline transparent; text-underline-offset:9px; text-decoration-thickness:2px; transition:text-decoration-color .25s; }
-.gerecht:hover .gerecht__hoofd{ text-decoration-color:var(--accent-lijn); text-decoration-style:wavy; }
-.gerecht__rest{ margin-top:.45em; font-size:1.02rem; max-width:52ch; }
-.gerecht__rest mark{ background:none; color:var(--duindoorn-inkt); font-weight:700; }
-.gerecht__extra{ font-size:.82rem; font-weight:800; margin-left:.5em; white-space:nowrap; background:var(--munt-zacht); padding:0 .3em; }
-.of{ display:flex; align-items:center; gap:12px; margin:14px 0; color:var(--grijs); }
-.of::after{ content:""; flex:1; border-top:1px dashed var(--lijn); }
-.menu-noten{ margin-top:30px; display:grid; gap:10px; font-size:.92rem; max-width:62ch; }
-.menu-noten p{ padding-left:20px; position:relative; }
-.menu-noten p::before{ content:""; position:absolute; left:0; top:.5em; width:9px; height:9px; background:var(--munt); }
+.papier{ --k:#99C69D; background:var(--k); color:var(--inkt); font-stretch:70%; padding:clamp(22px, 4vw, 54px) clamp(18px, 4.4vw, 64px) clamp(26px, 4vw, 54px);
+  box-shadow:0 1px 0 rgba(11,15,13,.08), 0 24px 60px rgba(11,15,13,.14); max-width:860px; margin-inline:auto; }
+.papier__kop{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+.papier__k{ font-weight:900; font-stretch:62%; font-size:clamp(4.4rem, 10vw, 7rem); line-height:.78; letter-spacing:-.05em; }
+.papier__info{ text-align:right; font-weight:800; font-size:clamp(.66rem, 1.2vw, .8rem); line-height:1.32; letter-spacing:.02em; text-transform:uppercase; }
+.papier__info a{ text-decoration:underline; text-underline-offset:2px; }
+.papier__info small{ display:block; margin-top:2px; font-size:.82em; }
+.papier__titel{ font-weight:900; font-stretch:62%; text-transform:uppercase; font-size:clamp(3rem, 8vw, 5.4rem); line-height:.9; letter-spacing:-.01em; margin:clamp(18px, 3vw, 34px) 0 10px; }
+.prijzen{ display:flex; flex-wrap:wrap; gap:6px 22px; margin-bottom:clamp(20px, 3vw, 32px); }
+.prijs{ display:flex; align-items:baseline; gap:7px; font-weight:800; text-transform:uppercase; }
+.prijs b{ font-weight:900; font-size:1.6rem; line-height:1; font-variant-numeric:tabular-nums; }
+.prijs .label{ font-stretch:70%; font-size:.95rem; letter-spacing:.02em; }
+.gangen{ list-style:none; margin:0; padding:0; display:grid; gap:clamp(16px, 2.4vw, 24px); }
+.gang{ display:grid; grid-template-columns:2.2rem minmax(0,1fr); gap:10px; }
+.gang__nr{ font-weight:900; font-size:.95rem; padding-top:.45em; font-variant-numeric:tabular-nums; }
+.gerecht__hoofd{ font-weight:900; text-transform:uppercase; font-size:clamp(1.45rem, 3vw, 2.05rem); line-height:1; letter-spacing:.005em; }
+.gerecht__rest{ font-weight:600; font-size:clamp(1.1rem, 2vw, 1.3rem); line-height:1.25; margin-top:.15em; }
+.gerecht__rest mark{ background:none; color:inherit; text-decoration:underline; text-decoration-color:var(--duindoorn); text-decoration-thickness:3px; text-underline-offset:3px; }
+.gerecht__extra{ font-weight:900; margin-left:.4em; font-size:.85em; }
+.of{ margin:8px 0; font-weight:800; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; opacity:.6; }
+.menu-noten{ margin-top:clamp(24px, 3.4vw, 36px); padding-top:14px; border-top:2px solid var(--inkt); display:grid; gap:6px; font-weight:600; font-size:1.02rem; line-height:1.35; max-width:60ch; }
 
-/* drank */
-.drank-nav{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:34px; }
-.drank-nav a{ text-decoration:none; border:1.5px solid var(--inkt); padding:7px 10px 6px; transition:background-color .2s; }
-.drank-nav a:hover{ background:var(--munt); }
-.drank-kolommen{ columns:1; column-gap:64px; }
+/* drankkaart op hetzelfde papier: prijs klein links, naam in hoofdletters */
+.papier--drank{ max-width:1100px; }
+.drank-intro{ margin-bottom:18px; }
+.drank-nav{ display:flex; flex-wrap:wrap; gap:6px; }
+.drank-nav a{ text-decoration:none; border:1.5px solid var(--inkt); border-radius:999px; padding:5px 10px 4px; font-stretch:100%; transition:background-color .2s; }
+.drank-nav a:hover{ background:var(--inkt); color:var(--k, #99C69D); }
+.drank-kolommen{ columns:1; column-gap:56px; }
 @media (min-width:900px){ .drank-kolommen{ columns:2; } }
-.drank-groep{ margin:0 0 44px; scroll-margin-top:24px; }
-.drank-groep h3{ font-weight:900; font-stretch:94%; text-transform:uppercase; font-size:1.9rem; line-height:1; margin:0 0 4px; padding-bottom:8px; border-bottom:3px solid var(--inkt); break-after:avoid; }
-.drank-groep h4{ margin:20px 0 2px; break-after:avoid; }
-.drank-groep ul{ list-style:none; margin:0; padding:0; }
-.drank-groep li{ padding:10px 0 9px; border-bottom:1px dotted var(--lijn); break-inside:avoid; }
-.r{ display:flex; align-items:baseline; gap:12px; }
-.r b{ font-weight:700; flex:1 1 auto; min-width:0; }
-.r .p{ font-variant-numeric:tabular-nums; font-weight:800; white-space:nowrap; }
-.r .p i{ font-style:normal; font-weight:500; font-size:.76em; color:var(--grijs); margin-right:.25em; }
-.drank-groep li p{ margin-top:3px; font-size:.85rem; color:var(--grijs); max-width:58ch; }
-.wijn-kop{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 24px; background:var(--munt); padding:14px 18px 12px; margin:14px 0 34px; }
-.wijn-kop p{ font-weight:900; font-stretch:94%; text-transform:uppercase; font-size:clamp(1.8rem, 3.6vw, 2.6rem); line-height:1; }
-.wijn-kop small{ font-size:.88rem; }
+.drank-groep{ margin:0 0 36px; scroll-margin-top:24px; break-inside:avoid-column; }
+.drank-groep h3{ font-weight:900; font-stretch:62%; text-transform:uppercase; font-size:clamp(2.2rem, 4.4vw, 3rem); line-height:.95; margin:0 0 10px; break-after:avoid; }
+.drank-groep h4{ margin:16px 0 4px; break-after:avoid; }
+.drank-groep ul{ list-style:none; margin:0; padding:0; display:grid; gap:9px; }
+.drank-groep li{ display:grid; grid-template-columns:3.2rem minmax(0,1fr); column-gap:6px; break-inside:avoid; }
+.r{ display:contents; }
+.r b{ grid-column:2; grid-row:1; font-weight:900; text-transform:uppercase; font-size:1.12rem; line-height:1.08; }
+.r .p{ grid-column:1; grid-row:1; font-weight:800; font-size:.78rem; padding-top:.3em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r .p i{ display:none; }
+.drank-groep li p{ grid-column:2; font-weight:600; font-size:1rem; line-height:1.25; margin-top:2px; }
+.wijn-kop{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 24px; border-top:2px solid var(--inkt); padding:16px 0 0; margin:6px 0 22px; }
+.wijn-kop p{ font-weight:900; font-stretch:62%; text-transform:uppercase; font-size:clamp(2.6rem, 6vw, 4rem); line-height:.9; }
+.wijn-kop small{ font-weight:700; font-size:.95rem; }
 
-/* ---------- reserveren ---------- */
-.reserveer{ background:var(--munt); color:var(--inkt); padding-block:clamp(76px, 10vw, 150px); position:relative; overflow:clip; --accent-lijn:var(--inkt); }
-.reserveer .oog::before{ background:var(--inkt); }
-.reserveer .groot em{ background:var(--inkt); color:var(--munt); }
-.reserveer__grid{ display:grid; gap:56px; }
-@media (min-width:900px){ .reserveer__grid{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:start; gap:clamp(40px, 6vw, 96px); } }
-.reserveer__links{ display:grid; gap:28px; }
-.reserveer__tekst{ font-size:1.12rem; max-width:44ch; }
-.contactregels{ display:grid; border-top:2px solid var(--inkt); margin:0; }
-.contactregel{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:16px 0; border-bottom:1px solid rgba(11,15,13,.3); }
-.contactregel dt{ width:7em; }
-.contactregel dd{ margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; min-width:0; }
-.contactregel a{ font-weight:900; font-stretch:92%; font-size:clamp(1.4rem, 2.8vw, 2.1rem); line-height:1.1; text-decoration:none; overflow-wrap:anywhere; }
-.contactregel a:hover{ text-decoration:underline wavy var(--inkt) 2px; text-underline-offset:6px; }
-.kopieer{ appearance:none; cursor:pointer; background:transparent; color:inherit; border:1.5px solid var(--inkt); border-radius:0; font-family:var(--f); padding:8px 10px 7px; transition:background-color .2s, color .2s; }
-.kopieer:hover{ background:var(--inkt); color:var(--munt); }
+/* ---------- praktisch ---------- */
+.praktisch{ background:var(--inkt); color:var(--papier); padding-block:clamp(56px, 8vw, 110px); --accent-lijn:var(--munt); }
+.praktisch .oog{ margin:0 0 28px; }
+.prak{ display:grid; gap:40px; }
+@media (min-width:900px){ .prak{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(28px, 4vw, 64px); } }
+.prak__blok{ display:grid; align-content:start; gap:12px; min-width:0; scroll-margin-top:24px; }
+.prak__blok h3{ margin:0; padding-bottom:10px; border-bottom:2px solid var(--papier); }
+.prak__groot{ font-weight:900; font-stretch:80%; text-transform:uppercase; font-size:clamp(1.8rem, 3.4vw, 2.6rem); line-height:1; text-decoration:none; color:var(--munt); overflow-wrap:anywhere; }
+a.prak__groot:hover{ text-decoration:underline; }
+.prak__nu{ display:flex; gap:9px; font-weight:750; font-size:1.1rem; line-height:1.3; }
+.dagen{ list-style:none; margin:0; padding:0; display:grid; }
+.dagen li{ display:grid; grid-template-columns:2.6rem minmax(0,1fr); gap:10px; padding:7px 0 6px; border-bottom:1px solid var(--lijn-licht); font-variant-numeric:tabular-nums; }
+.dagen li.is-dicht span{ opacity:.5; }
+.dagen li.is-vandaag{ background:var(--munt); color:var(--inkt); margin-inline:-8px; padding-inline:8px; border-bottom-color:transparent; }
+.dagen li.is-vandaag span{ opacity:1; }
+.punten{ list-style:none; margin:0; padding:0; display:grid; gap:7px; font-size:.95rem; }
+.punten li{ padding-left:18px; position:relative; }
+.punten li::before{ content:""; position:absolute; left:0; top:.55em; width:8px; height:8px; background:var(--munt); }
+.prak__links{ display:flex; flex-wrap:wrap; gap:8px 18px; font-weight:700; }
 
-.bon{
-  background:var(--papier); color:var(--inkt); padding:26px 26px 50px; position:relative; transform:rotate(1.3deg);
-  -webkit-mask:linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 22px 12px repeat-x;
-          mask:linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 22px 12px repeat-x;
-}
-.bon__kop{ display:flex; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1.5px dashed var(--inkt); }
-.bon h3{ font-weight:900; font-stretch:94%; text-transform:uppercase; font-size:1.8rem; line-height:1; margin:18px 0 8px; }
-.bon ul{ list-style:none; margin:0; padding:0; display:grid; }
-.bon li{ padding:13px 0 13px 22px; border-bottom:1px dotted var(--lijn); position:relative; font-size:.95rem; }
-.bon li:last-child{ border-bottom:0; }
-.bon li::before{ content:""; position:absolute; left:0; top:1.2em; width:9px; height:9px; background:var(--munt); }
-.bon li strong{ display:block; margin-bottom:3px; }
-
-/* ---------- openingsuren ---------- */
-.uren{ padding-block:clamp(76px, 10vw, 150px); }
-.uren__grid{ display:grid; gap:52px; }
-@media (min-width:1000px){ .uren__grid{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(40px, 6vw, 96px); align-items:start; } }
-.uren__links{ display:grid; gap:24px; }
-.uren__nu{ font-weight:800; font-stretch:94%; font-size:clamp(1.5rem, 2.6vw, 2.1rem); line-height:1.12; max-width:22ch; }
-.uren__nu .dot{ display:inline-block; width:13px; height:13px; margin:0 .4em .1em 0; vertical-align:middle; border:2px solid var(--inkt); }
-.uren__tekst{ display:grid; gap:10px; max-width:46ch; }
-.uren__tekst strong{ font-weight:800; }
-.week{ display:grid; gap:7px; font-size:.75rem; }
-.week__rij{ display:grid; grid-template-columns:3rem minmax(0,1fr); align-items:center; }
-.week__balk{ position:relative; height:40px; background-image:linear-gradient(to right, var(--lijn) 1px, transparent 1px); background-size:calc(100% / 13) 100%; border-right:1px solid var(--lijn); }
-.blok{ position:absolute; top:6px; bottom:6px; background:var(--munt-zacht); border:1.5px solid var(--inkt); overflow:hidden; }
-.blok i{ position:absolute; inset:0 auto 0 0; background:var(--munt); border-right:1.5px solid var(--inkt); }
-.blok--lunch{ left:calc(100% / 13 * 1); width:calc(100% / 13 * 3.5); }
-.blok--diner{ left:calc(100% / 13 * 8); width:calc(100% / 13 * 4.75); }
-.blok--lunch i{ width:calc(1.25 / 3.5 * 100%); }
-.blok--lunch.blok--za i{ width:calc(1 / 3.5 * 100%); }
-.blok--diner i{ width:calc(1.25 / 4.75 * 100%); }
-.week__rij.is-dicht .week__balk::before{ content:""; position:absolute; left:calc(100% / 13 * 1); right:0; top:50%; border-top:1.5px dashed var(--grijs); opacity:.5; }
-.week__rij.is-dicht .week__balk::after{ content:"dicht"; position:absolute; left:calc(100% / 13 * 1 + 10px); top:50%; transform:translateY(-50%); background:var(--papier); padding:0 8px; font-weight:650; font-stretch:125%; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--grijs); }
-.week__rij.is-vandaag .week__dag{ background:var(--munt); }
-.week__dag{ justify-self:start; padding:3px 5px 2px; }
-.week__rij.is-vandaag .week__balk{ background-color:rgba(108,186,150,.12); }
-.nu-lijn{ position:absolute; top:-6px; bottom:-6px; width:3px; margin-left:-1px; background:var(--duindoorn); z-index:2; }
-.nu-lijn::before{ content:"nu"; position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-weight:800; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--duindoorn-inkt); }
-.week__as{ display:grid; grid-template-columns:3rem minmax(0,1fr); margin-top:4px; }
-.week__as div{ position:relative; height:18px; }
-.week__as span{ position:absolute; transform:translateX(-50%); font-variant-numeric:tabular-nums; color:var(--grijs); font-size:.68rem; }
-.legende{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:18px; font-size:.8rem; }
-.legende span{ display:inline-flex; align-items:center; gap:8px; }
-.legende i{ width:22px; height:12px; display:inline-block; border:1.5px solid var(--inkt); background:var(--munt-zacht); }
-.legende i.vol{ background:var(--munt); }
-
-/* ---------- adres ---------- */
-.adres{ padding-block:clamp(76px, 10vw, 150px); background:var(--inkt); color:var(--papier); --accent-lijn:var(--munt); }
-.adres__groot{ font-weight:900; font-stretch:80%; text-transform:uppercase; font-size:clamp(1.9rem, 8.2vw, 6.6rem); line-height:.9; letter-spacing:-.005em; margin:22px 0 clamp(40px, 6vw, 72px); overflow-wrap:anywhere; }
-.adres__groot span{ display:block; }
-.adres__groot span + span{ display:inline-block; margin-top:.08em; background:var(--munt); color:var(--inkt); padding:.04em .16em 0; }
-.adres__kol{ display:grid; gap:44px; }
-@media (min-width:900px){ .adres__kol{ grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr); gap:clamp(32px, 4vw, 64px); } }
-.adres__kol h3{ margin:0 0 14px; padding-bottom:10px; border-bottom:2px solid var(--papier); }
-.adres__kol > div{ display:grid; align-content:start; gap:12px; min-width:0; }
-.adres__kol p{ max-width:44ch; }
-.adres__links{ display:flex; flex-wrap:wrap; gap:10px 20px; font-weight:700; }
-.cijfer{ font-weight:900; font-stretch:88%; font-size:3.6rem; line-height:.9; color:var(--munt); }
+/* ---------- foto's ---------- */
+.fotos{ padding-block:clamp(40px, 6vw, 80px); overflow:hidden; }
+.fotos__baan{ display:flex; gap:clamp(18px, 3vw, 40px); overflow-x:auto; scroll-snap-type:x mandatory; padding:12px var(--pad-r) 24px calc(var(--pad) + var(--rail)); scrollbar-width:thin; scrollbar-color:var(--munt) transparent; }
+.fotos .specimen{ flex:0 0 auto; scroll-snap-align:center; }
+.fotos .specimen img{ height:min(52vh, 420px); width:auto; }
+.fotos .specimen--p img{ aspect-ratio:var(--ar); }
+.fotos figcaption{ font-size:.6rem; }
 
 /* ---------- voet ---------- */
-.voet{ background:var(--munt); color:var(--inkt); padding-top:clamp(60px, 8vw, 104px); overflow:hidden; --accent-lijn:var(--inkt); }
-.voet__grid{ display:grid; gap:40px; }
-@media (min-width:900px){ .voet__grid{ grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr); gap:clamp(32px, 4vw, 64px); } }
-.voet__id{ border:2px solid var(--inkt); padding:0 18px 6px; font-size:.86rem; background:var(--papier); }
-.voet__id .etiket__kop{ background:var(--inkt); color:var(--munt); margin:0 -18px 4px; padding:9px 18px 8px; }
-.voet__id dl{ margin:0; }
-.voet__id dl > div{ display:grid; grid-template-columns:minmax(0,8.6em) minmax(0,1fr); gap:12px; padding:7px 0; border-bottom:1px dotted var(--lijn); }
-.voet__id dl > div:last-child{ border-bottom:0; }
-.voet__id dt{ padding-top:.3em; color:var(--grijs); overflow-wrap:anywhere; }
-.voet__id dd{ margin:0; min-width:0; overflow-wrap:anywhere; }
-.voet h3{ margin:0 0 12px; }
-.voet ul{ list-style:none; margin:0; padding:0; display:grid; gap:6px; font-weight:600; }
-.voet ul a{ text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1.5px; }
-.voet ul a:hover{ text-decoration-style:wavy; }
-.colofon{ font-size:.86rem; display:grid; gap:8px; }
-.voet__merk{ font-weight:900; font-stretch:96%; text-transform:uppercase; font-size:clamp(5rem, 21vw, 21rem); line-height:.74; letter-spacing:-.02em; white-space:nowrap; margin:clamp(48px, 6vw, 80px) 0 0; transform:translateY(.1em); user-select:none; }
+.voet{ background:var(--munt); color:var(--inkt); padding-top:34px; overflow:hidden; }
+.voet__rij{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px 28px; font-size:.9rem; font-weight:600; }
+.voet__rij ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; }
+.voet__rij a{ text-underline-offset:3px; }
+.voet__merk{ font-weight:900; font-stretch:96%; text-transform:uppercase; font-size:clamp(4.4rem, 19vw, 19rem); line-height:.74; letter-spacing:-.02em; white-space:nowrap; margin:clamp(28px, 4vw, 54px) 0 0; transform:translateY(.1em); user-select:none; }
 .todo{ background:none; color:inherit; border:1.5px dashed currentColor; padding:0 .35em; font-size:.92em; }
 .todo::before{ content:"invullen · "; font-size:.78em; font-weight:700; letter-spacing:.06em; text-transform:uppercase; opacity:.75; }
 
@@ -446,13 +339,9 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 <nav class="rail" aria-label="Hoofdmenu">
   <a class="rail__logo" href="#huis"><img src="data:image/jpeg;base64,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" width="150" height="150" alt="Kruidtuin, naar boven"></a>
   <div class="rail__nav">
-    <a href="#keuken">Keuken</a>
-    <a href="#beelden">Beelden</a>
-    <a href="#menu">Menu</a>
-    <a href="#drank">Drank</a>
-    <a href="#reserveren">Reserveren</a>
-    <a href="#uren">Uren</a>
-    <a href="#adres">Adres</a>
+    <a href="#menu">Kaart</a>
+    <a href="#praktisch">Praktisch</a>
+    <a href="#fotos">Foto's</a>
   </div>
   <div class="rail__voet">
     <p class="rail__status" data-status-houder><span class="dot"></span><span data-status-kort>Di, wo, vr, za</span></p>
@@ -474,7 +363,6 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
       <div class="hero__beeld">
         <figure class="specimen hero__foto" style="--ar:1500 / 1102" data-label="Nr. 01">
           <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin-7-1500x1102.jpg" width="1500" height="1102" alt="Sfeerbeeld van restaurant Kruidtuin in Gent" fetchpriority="high" decoding="async">
-          <figcaption class="label">Nr. 01 · Kruidtuin, Gent</figcaption>
         </figure>
         <h1 class="hero__badge">Kruidtuin</h1>
         <div class="stempel" aria-hidden="true">
@@ -491,207 +379,106 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
       </div>
 
       <div class="hero__info">
-        <p class="hero__lead">Een lichte keuken met verse producten van lokale kweek. We koken met het seizoen, vlees, vis en veggie, en houden het menu klein. Het wisselt snel.</p>
-
-        <div class="etiket">
-          <p class="etiket__kop label"><span>Herbarium Kruidtuin</span><span>Gent</span></p>
-          <dl>
-            <div><dt class="label">Vindplaats</dt><dd>Kortrijksesteenweg 27, 9000 Gent</dd></div>
-            <div><dt class="label">Telefoon</dt><dd><a href="tel:+3293119989">09 311 99 89</a></dd></div>
-            <div><dt class="label">Vandaag</dt><dd data-status-lang>Open op dinsdag, woensdag, vrijdag en zaterdag.</dd></div>
-            <div><dt class="label">Lunch</dt><dd>3 of 4 gangen, vanaf 49 euro</dd></div>
-            <div><dt class="label">Diner</dt><dd>5 gangen, 79 euro</dd></div>
-          </dl>
-        </div>
-
+        <p class="hero__lead">Lichte seizoenskeuken met verse producten van lokale kweek. Een vast menu, 's middags en 's avonds.</p>
+        <dl class="feiten">
+          <div class="feit feit--nu" data-status-houder><dt class="label">Nu</dt><dd><span class="dot"></span><span data-status-lang>Open op dinsdag, woensdag, vrijdag en zaterdag.</span></dd></div>
+          <div class="feit"><dt class="label">Lunch</dt><dd><b>12:00 – 14:00</b>3 of 4 gangen</dd></div>
+          <div class="feit"><dt class="label">Diner</dt><dd><b>19:00 – 21:30</b>5 gangen</dd></div>
+          <div class="feit"><dt class="label">Open</dt><dd><b>di · wo · vr · za</b>ma, do en zo dicht</dd></div>
+        </dl>
         <div class="hero__acties">
-          <a class="knop" href="#reserveren">Reserveer een tafel <span aria-hidden="true">→</span></a>
-          <small>of bel <a class="lnk" href="tel:+3293119989">09 311 99 89</a></small>
+          <a class="knop" data-reserveer href="tel:+3293119989"><b>Bel om te reserveren</b> <span aria-hidden="true">→</span></a>
+          <a class="lnk hero__kaart" href="#menu">Bekijk de kaart ↓</a>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- ===== KEUKEN ===== -->
-  <section class="keuken" id="keuken" aria-labelledby="keuken-t">
-    <div class="wrap keuken__grid">
-      <div class="keuken__kop">
-        <p class="oog">De keuken</p>
-        <h2 class="groot" id="keuken-t">Wat de bioboeren leveren, bepaalt het <em>menu</em>.</h2>
-      </div>
-      <figure class="specimen keuken__foto" style="--ar:1500 / 1188" data-label="Nr. 02">
-        <img src="https://www.kruidtuingent.be/wp-content/uploads/2020/06/kruidtuin-over-ons-1500x1188.jpg" width="1500" height="1188" alt="Sfeerbeeld uit de keuken van Kruidtuin" loading="lazy" decoding="async">
-        <figcaption class="label">Nr. 02 · Kruidtuin, Gent</figcaption>
-      </figure>
-      <div class="keuken__tekst">
-        <p><b>Keuken.</b> Zowel 's middags als 's avonds werken we met een vast menu. 's Middags drie of vier gangen, 's avonds vijf. We koken volgens seizoen, met verse producten van lokale kweek.</p>
-        <p><b>Wijn.</b> Op de drankkaart staan onze lievelingswijnen, biologisch of natuurlijk, van lekker toegankelijk tot apart en verrassend. Daarnaast apero en digestief, Belgische biertjes en alcoholvrije alternatieven.</p>
-        <p><b>Tuin.</b> Achteraan ligt een prachtige tuin, binnen is het gezellig. Je ontsnapt hier even aan de drukte in en rond de stad.</p>
-        <p><b>Ligging.</b> Op wandelafstand van het centrum, net buiten de lage-emissiezone, met veel parkeerplaats in de buurt.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== BEELDEN ===== -->
-  <section class="strip" id="beelden" aria-labelledby="beelden-t">
-    <div class="strip__plak">
-      <div class="wrap strip__kop">
-        <div>
-          <p class="oog">Beelden</p>
-          <h2 class="groot" id="beelden-t">Uit de tuin, de zaal en de keuken.</h2>
-        </div>
-        <p class="strip__teller" aria-hidden="true"><span data-teller>03</span><small>/ 13</small></p>
-      </div>
-      <div class="strip__baan" tabindex="0" aria-label="Foto's van Kruidtuin, horizontaal scrollen">
-        <figure class="specimen specimen--p" style="--ar:1334 / 2000; --y:0vh" data-label="Nr. 03">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin1-1334x2000.jpg" width="1334" height="2000" alt="Sfeerbeeld Kruidtuin, foto 3" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 03 · Kruidtuin</figcaption>
-        </figure>
-        <figure class="specimen specimen--l" style="--ar:3 / 2; --y:12vh" data-label="Nr. 04">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/09/20240806-PG-HIDK-Kruidtuin-c-Martin-Corlazzoli-COR00937-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 4" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 04 · foto M. Corlazzoli</figcaption>
-        </figure>
-        <figure class="specimen specimen--p" style="--ar:1448 / 2000; --y:4vh" data-label="Nr. 05">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin2-1448x2000.jpg" width="1448" height="2000" alt="Sfeerbeeld Kruidtuin, foto 5" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 05 · Kruidtuin</figcaption>
-        </figure>
-        <figure class="specimen specimen--l" style="--ar:3 / 2; --y:2vh" data-label="Nr. 06">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/09/20240806-PG-HIDK-Kruidtuin-c-Martin-Corlazzoli-COR00945-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 6" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 06 · foto M. Corlazzoli</figcaption>
-        </figure>
-        <figure class="specimen specimen--p" style="--ar:1500 / 1782; --y:10vh" data-label="Nr. 07">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin5-1500x1782.jpg" width="1500" height="1782" alt="Sfeerbeeld Kruidtuin, foto 7" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 07 · Kruidtuin</figcaption>
-        </figure>
-        <figure class="specimen specimen--l" style="--ar:3 / 2; --y:0vh" data-label="Nr. 08">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/09/20240806-PG-HIDK-Kruidtuin-c-Martin-Corlazzoli-COR01082-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 8" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 08 · foto M. Corlazzoli</figcaption>
-        </figure>
-        <figure class="specimen specimen--p" style="--ar:1334 / 2000; --y:6vh" data-label="Nr. 09">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2020/06/sessie-3-05-1-1334x2000.jpg" width="1334" height="2000" alt="Sfeerbeeld Kruidtuin, foto 9" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 09 · Kruidtuin</figcaption>
-        </figure>
-        <figure class="specimen specimen--l" style="--ar:3 / 2; --y:14vh" data-label="Nr. 10">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/09/20240806-PG-HIDK-Kruidtuin-c-Martin-Corlazzoli-COR01239-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 10" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 10 · foto M. Corlazzoli</figcaption>
-        </figure>
-        <figure class="specimen specimen--p" style="--ar:1353 / 2000; --y:1vh" data-label="Nr. 11">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin6-1353x2000.jpg" width="1353" height="2000" alt="Sfeerbeeld Kruidtuin, foto 11" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 11 · Kruidtuin</figcaption>
-        </figure>
-        <figure class="specimen specimen--l" style="--ar:3 / 2; --y:8vh" data-label="Nr. 12">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2020/06/1-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 12" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 12 · Kruidtuin</figcaption>
-        </figure>
-        <figure class="specimen specimen--p" style="--ar:1334 / 2000; --y:3vh" data-label="Nr. 13">
-          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/09/20240806-PG-HIDK-Kruidtuin-c-Martin-Corlazzoli-COR01121-1334x2000.jpg" width="1334" height="2000" alt="Sfeerbeeld Kruidtuin, foto 13" loading="lazy" decoding="async">
-          <figcaption class="label">Nr. 13 · foto M. Corlazzoli</figcaption>
-        </figure>
-      </div>
-      <p class="wrap strip__hint label">Veeg opzij voor meer beelden</p>
-    </div>
-  </section>
-
-  <!-- ===== MENU ===== -->
+  <!-- ===== DE KAART ===== -->
   <section class="kaart" id="menu" aria-labelledby="menu-t">
     <div class="wrap">
       <div class="kaart__kop">
-        <p class="oog">Menu</p>
-        <h2 class="groot" id="menu-t">Vast menu, klein en snel <em>wisselend</em>.</h2>
+        <h2 class="oog" id="menu-t">De kaart</h2>
+        <div class="tabs" role="tablist" aria-label="Kaart">
+          <button class="tab" type="button" role="tab" id="tab-lunch" aria-controls="p-lunch" aria-selected="true" data-hash="lunch">Lunch</button>
+          <button class="tab" type="button" role="tab" id="tab-diner" aria-controls="p-diner" aria-selected="false" tabindex="-1" data-hash="diner">Diner</button>
+          <button class="tab" type="button" role="tab" id="tab-drank" aria-controls="p-drank" aria-selected="false" tabindex="-1" data-hash="drank">Drank</button>
+          <button class="tab" type="button" role="tab" id="tab-opmaat" aria-controls="p-opmaat" aria-selected="false" tabindex="-1" data-hash="opmaat">Op maat ✦</button>
+          <span class="tabs__streep" aria-hidden="true"></span>
+        </div>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Kaart">
-        <button class="tab" type="button" role="tab" id="tab-lunch" aria-controls="p-lunch" aria-selected="true" data-hash="lunch">Lunch</button>
-        <button class="tab" type="button" role="tab" id="tab-diner" aria-controls="p-diner" aria-selected="false" tabindex="-1" data-hash="diner">Diner</button>
-        <button class="tab" type="button" role="tab" id="tab-drank" aria-controls="p-drank" aria-selected="false" tabindex="-1" data-hash="drank">Drank</button>
-        <button class="tab" type="button" role="tab" id="tab-opmaat" aria-controls="p-opmaat" aria-selected="false" tabindex="-1" data-hash="opmaat">Op maat ✦</button>
-        <span class="tabs__streep" aria-hidden="true"></span>
-      </div>
-
-      <!-- TODO: gerechten bijwerken wanneer de kaart wisselt -->
+      <!-- TODO: gerechten bijwerken wanneer de kaart wisselt (nog te bevestigen door de chef: dit is de kaart van oktober) -->
       <div class="paneel" role="tabpanel" id="p-lunch" aria-labelledby="tab-lunch">
-        <div class="menu-blad">
+        <div class="papier">
+          <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br><span>Lunch</span> 12:00 – 14:00<br><span>Diner</span> 19:00 – 21:30<br><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+          <h3 class="papier__titel">Lunch</h3>
           <div class="prijzen">
-            <p class="prijs"><b>49</b><span class="label">euro · drie gangen</span></p>
-            <p class="prijs"><b>65</b><span class="label">euro · vier gangen</span></p>
+            <p class="prijs"><b>49</b><span class="label">3 gangen</span></p>
+            <p class="prijs"><b>65</b><span class="label">4 gangen</span></p>
             <p class="prijs prijs--extra"><b>+14</b><span class="label">kaas én dessert</span></p>
-            <div class="prijzen__noot">
-              <p>We serveren aangepaste wijntjes per gerecht.</p>
-              <p>Op feestdagen serveren we 's middags enkel de viergangenlunch.</p>
-            </div>
           </div>
-          <div>
-            <ol class="gangen">
-              <li class="gang">
-                <span class="gang__nr">1</span>
-                <div class="gerecht" data-tags="weekdieren melk" data-soort="vis"><p class="gerecht__hoofd">Venkel</p><p class="gerecht__rest">karnemelk, zeeuwse mossel, zomerpostelein</p></div>
-              </li>
-              <li class="gang">
-                <span class="gang__nr">2</span>
-                <div>
+          <ol class="gangen">
+            <li class="gang"><span class="gang__nr">1</span>
+              <div class="gerecht" data-tags="weekdieren melk" data-soort="vis"><p class="gerecht__hoofd">Venkel</p><p class="gerecht__rest">karnemelk, zeeuwse mossel, zomerpostelein</p></div></li>
+            <li class="gang"><span class="gang__nr">2</span>
+              <div>
                   <div class="gerecht" data-tags="vis weekdieren schaaldieren" data-soort="vis"><p class="gerecht__hoofd">Heek</p><p class="gerecht__rest">pijlinktvis, kooltjes, groene paprika, bisque</p></div>
-                  <p class="of label">en/of</p>
+                  <p class="of">en/of</p>
                   <div class="gerecht" data-tags="noten melk" data-soort="vlees"><p class="gerecht__hoofd">Rundswang</p><p class="gerecht__rest">girolles, mousseline aardappel, hazelnoot, pompoen</p></div>
-                </div>
-              </li>
-              <li class="gang">
-                <span class="gang__nr">3</span>
-                <div>
+              </div></li>
+            <li class="gang"><span class="gang__nr">3</span>
+              <div>
                   <div class="gerecht" data-tags="melk gluten" data-soort="veg"><p class="gerecht__hoofd">IJs popcorn</p><p class="gerecht__rest">mandarijn, crumble, gezouten karamel</p></div>
-                  <p class="of label">en/of</p>
+                  <p class="of">en/of</p>
                   <div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p class="gerecht__hoofd">Selectie kazen</p><p class="gerecht__rest">chutney en brood <span class="gerecht__extra">+8</span></p></div>
-                </div>
-              </li>
-            </ol>
-            <div class="menu-noten">
-              <p>Vegetariër, of is er iemand zwanger in je gezelschap? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu.</p>
-              <p>Vraag gerust info over voedselallergieën en -intoleranties.</p>
-              <p>Vegan en lactosevrij kunnen we niet aanbieden. We doen ons best voor aanpassingen, zolang die niet te ingrijpend zijn voor het menu of voor de signatuur van de keuken.</p>
-            </div>
+              </div></li>
+          </ol>
+          <div class="menu-noten">
+            <p>Vegetariër of zwanger? Zeg het bij je reservatie, dan maken we een aangepast menu. Vegan en lactosevrij kunnen we niet aanbieden.</p>
+            <p>Vraag gerust naar de allergenen. Op feestdagen 's middags enkel de viergangenlunch.</p>
           </div>
         </div>
       </div>
 
       <div class="paneel" role="tabpanel" id="p-diner" aria-labelledby="tab-diner" hidden>
-        <div class="menu-blad">
+        <div class="papier">
+          <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br><span>Lunch</span> 12:00 – 14:00<br><span>Diner</span> 19:00 – 21:30<br><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+          <h3 class="papier__titel">Diner</h3>
           <div class="prijzen">
-            <p class="prijs"><b>79</b><span class="label">euro · vijf gangen</span></p>
+            <p class="prijs"><b>79</b><span class="label">5 gangen</span></p>
             <p class="prijs prijs--extra"><b>+14</b><span class="label">kaas én dessert</span></p>
-            <div class="prijzen__noot">
-              <p>We kunnen wijnsuggesties serveren per gerecht.</p>
-              <p>Je komt binnen tussen 19:00 en 20:15.</p>
-            </div>
           </div>
-          <div>
-            <ol class="gangen">
-              <li class="gang"><span class="gang__nr">1</span>
-                <div class="gerecht" data-tags="weekdieren melk" data-soort="vis"><p class="gerecht__hoofd">Zeeuwse mossel</p><p class="gerecht__rest">venkel, karnemelk, zomerpostelein</p></div></li>
-              <li class="gang"><span class="gang__nr">2</span>
-                <div class="gerecht" data-tags="rund rauw" data-soort="vlees"><p class="gerecht__hoofd">Tartaar van runderbavette</p><p class="gerecht__rest"><mark>duindoornbes</mark>, wortel, zonnebloempit</p></div></li>
-              <li class="gang"><span class="gang__nr">3</span>
-                <div class="gerecht" data-tags="vis weekdieren schaaldieren" data-soort="vis"><p class="gerecht__hoofd">Heek</p><p class="gerecht__rest">pijlinktvis, kooltjes, groene paprika, bisque</p></div></li>
-              <li class="gang"><span class="gang__nr">4</span>
-                <div class="gerecht" data-tags="noten melk" data-soort="vlees"><p class="gerecht__hoofd">Rundswang</p><p class="gerecht__rest">girolles, mousseline aardappel, hazelnoot, pompoen</p></div></li>
-              <li class="gang"><span class="gang__nr">5</span>
-                <div>
+          <ol class="gangen">
+            <li class="gang"><span class="gang__nr">1</span>
+              <div class="gerecht" data-tags="weekdieren melk" data-soort="vis"><p class="gerecht__hoofd">Zeeuwse mossel</p><p class="gerecht__rest">venkel, karnemelk, zomerpostelein</p></div></li>
+            <li class="gang"><span class="gang__nr">2</span>
+              <div class="gerecht" data-tags="rund rauw" data-soort="vlees"><p class="gerecht__hoofd">Tartaar van runderbavette</p><p class="gerecht__rest"><mark>duindoornbes</mark>, wortel, zonnebloempit</p></div></li>
+            <li class="gang"><span class="gang__nr">3</span>
+              <div class="gerecht" data-tags="vis weekdieren schaaldieren" data-soort="vis"><p class="gerecht__hoofd">Heek</p><p class="gerecht__rest">pijlinktvis, kooltjes, groene paprika, bisque</p></div></li>
+            <li class="gang"><span class="gang__nr">4</span>
+              <div class="gerecht" data-tags="noten melk" data-soort="vlees"><p class="gerecht__hoofd">Rundswang</p><p class="gerecht__rest">girolles, mousseline aardappel, hazelnoot, pompoen</p></div></li>
+            <li class="gang"><span class="gang__nr">5</span>
+              <div>
                   <div class="gerecht" data-tags="melk gluten" data-soort="veg"><p class="gerecht__hoofd">IJs popcorn</p><p class="gerecht__rest">mandarijn, crumble, gezouten karamel</p></div>
-                  <p class="of label">en/of</p>
+                  <p class="of">en/of</p>
                   <div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p class="gerecht__hoofd">Selectie kazen</p><p class="gerecht__rest">chutney, brood <span class="gerecht__extra">+8</span></p></div>
-                </div></li>
-            </ol>
-            <div class="menu-noten">
-              <p>Vegetariër, of is er iemand zwanger in je gezelschap? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu.</p>
-              <p>Vraag gerust info over voedselallergieën en -intoleranties.</p>
-              <p>Ons menu wisselt snel, volgens het aanbod van onze leveranciers en bioboeren.</p>
-            </div>
+              </div></li>
+          </ol>
+          <div class="menu-noten">
+            <p>Vegetariër of zwanger? Zeg het bij je reservatie, dan maken we een aangepast menu. Vegan en lactosevrij kunnen we niet aanbieden.</p>
+            <p>Vraag gerust naar de allergenen en onze wijnsuggesties per gerecht.</p>
           </div>
         </div>
       </div>
 
       <div class="paneel" role="tabpanel" id="p-drank" aria-labelledby="tab-drank" hidden>
+        <div class="papier papier--drank">
+          <div class="papier__kop"><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br>09 311 99 89</p></div>
+          <h3 class="papier__titel">Drank</h3>
         <div class="drank-intro">
           <nav class="drank-nav label" aria-label="Drankkaart">
-            <a href="#d-aperitief">Aperitief</a><a href="#d-zonder">Zonder alcohol</a><a href="#d-bier">Bier</a><a href="#d-fris">Fris</a><a href="#d-schuim">Schuim</a><a href="#d-rose">Rosé</a><a href="#d-wit">Wit</a><a href="#d-rood">Rood</a><a href="#d-kelder">Kelderresten</a>
+            <a href="#d-aperitief">Aperitief</a><a href="#d-zonder">Non-alcoholisch</a><a href="#d-bier">Bier</a><a href="#d-fris">Fris</a><a href="#d-schuim">Schuim</a><a href="#d-rose">Rosé</a><a href="#d-wit">Wit</a><a href="#d-rood">Rood</a><a href="#d-kelder">Kelderresten</a>
           </nav>
         </div>
 
@@ -701,14 +488,14 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
             <ul>
               <li><div class="r"><b>Champagne Gilbert Leseurre, extra brut, Pinot noir</b><span class="p"><i>glas</i>15 · <i>fles</i>75</span></div><p>Weelderige champagne met toetsen van peer, heerlijk mineraal met een lange afdronk.</p></li>
               <li><div class="r"><b>Domaine David Régnier, Crémant de Loire</b><span class="p"><i>glas</i>10 · <i>fles</i>50</span></div><p>Chenin, Cabernet, Grolleau, Chardonnay. Frisse, licht parelende crémant, 3 jaar sur lattes, lage dosage. Toetsen van peer en witte bloemen.</p></li>
-              <li><div class="r"><b>Limoncello Spritz</b><span class="p">14,5</span></div><p>Limoncello van The Drunken Horse met bubbels. Een aanrader.</p></li>
+              <li><div class="r"><b>Cherry Spritz</b><span class="p">14,5</span></div><p>Huisgemaakte cocktail van zomerkersen, vodka en bubbels. Een aanrader.</p></li>
               <li><div class="r"><b>Picon Vin Blanc</b><span class="p">10</span></div></li>
               <li><div class="r"><b>Pastis Duval</b><span class="p">10</span></div></li>
               <li><div class="r"><b>Negroni</b><span class="p">14</span></div></li>
               <li><div class="r"><b>Witte vermouth</b><span class="p">9,5</span></div></li>
               <li><div class="r"><b>Rode vermouth</b><span class="p">9,5</span></div></li>
               <li><div class="r"><b>Virgini</b><span class="p">9,5</span></div></li>
-              <li><div class="r"><b>Sacred English Amber Vermouth</b><span class="p">11</span></div></li>
+              <li><div class="r"><b>Sacred English Amber Vermouth</b><span class="p">12</span></div></li>
               <li><div class="r"><b>Cynar</b><span class="p">9,5</span></div></li>
               <li><div class="r"><b>Sherry Fino Gran Barquero</b><span class="p">9,5</span></div></li>
               <li><div class="r"><b>Porto wit, Graham's Extra Dry</b><span class="p">9,5</span></div></li>
@@ -716,21 +503,20 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
               <li><div class="r"><b>Gin Sea</b><span class="p">12</span></div></li>
               <li><div class="r"><b>Gin The Drunken Horse</b><span class="p">12</span></div></li>
               <li><div class="r"><b>Tonic</b><span class="p">+3</span></div></li>
-              <li><div class="r"><b>Absolut Vodka</b><span class="p">10</span></div></li>
+              <li><div class="r"><b>Absolut Vodka</b><span class="p">11</span></div></li>
               <li><div class="r"><b>Grey Goose Vodka</b><span class="p">13</span></div></li>
-              <li><div class="r"><b>Ron Brugal Añejo</b><span class="p">10</span></div></li>
+              <li><div class="r"><b>Ron Brugal Añejo</b><span class="p">11</span></div></li>
               <li><div class="r"><b>Fris erbij (cola, tonic, ...)</b><span class="p">+3</span></div></li>
             </ul>
           </section>
 
           <section class="drank-groep" id="d-zonder">
-            <h3>Zonder alcohol</h3>
+            <h3>Non-alcoholisch</h3>
             <ul>
               <li><div class="r"><b>NONA June</b><span class="p">10</span></div><p>Belgische alcoholvrije gin.</p></li>
               <li><div class="r"><b>Opius Albedo</b><span class="p">10</span></div><p>Alcoholvrije pastis met een afdronk van kruidnagel en kardemom.</p></li>
               <li><div class="r"><b>Tonic</b><span class="p">3</span></div></li>
-              <li><div class="r"><b>Oranj</b><span class="p">9</span></div><p>Fris aperitief op basis van gefermenteerd ananassap en gember.</p></li>
-              <li><div class="r"><b>Zester</b><span class="p">6,5</span></div><p>Waterkefir van kweepeer.</p></li>
+              <li><div class="r"><b>Oranj</b><span class="p">9</span></div><p>Heerlijk fris aperitief op basis van gefermenteerd ananassap en gember.</p></li>
               <li><div class="r"><b>Bron kombucha</b><span class="p">8,5</span></div><p>Tamarinde, Vent du Sud of Bois de Bourgogne.</p></li>
             </ul>
           </section>
@@ -846,6 +632,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
             </ul>
           </section>
         </div>
+        </div>
       </div>
       <div class="paneel" role="tabpanel" id="p-opmaat" aria-labelledby="tab-opmaat" hidden data-ai="uit">
         <div class="om">
@@ -877,143 +664,93 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
     </div>
   </section>
 
-  <!-- ===== RESERVEREN ===== -->
-  <section class="reserveer" id="reserveren" aria-labelledby="res-t">
-    <div class="wrap reserveer__grid">
-      <div class="reserveer__links">
-        <p class="oog">Reserveren</p>
-        <h2 class="groot" id="res-t">Een tafel <em>vastleggen</em>.</h2>
-        <p class="reserveer__tekst">Online reserveren gaat het snelst. Met zeven of meer? Bel of mail ons, dan bekijken we samen wat kan.</p>
-        <!-- De knop wordt "Reserveer online" zodra GUESTPLAN_LINK bovenaan het script is ingevuld. Tot dan belt hij. -->
-        <div><a class="knop" data-reserveer href="tel:+3293119989"><b>Bel om te reserveren</b> <span aria-hidden="true">→</span></a></div>
-        <dl class="contactregels">
-          <div class="contactregel"><dt class="label">Telefoon</dt><dd><a href="tel:+3293119989">09 311 99 89</a><button class="kopieer label" type="button" data-kopieer="09 311 99 89">Kopieer</button></dd></div>
-          <div class="contactregel"><dt class="label">E-mail</dt><dd><a href="mailto:info@kruidtuingent.be">info@kruidtuingent.be</a><button class="kopieer label" type="button" data-kopieer="info@kruidtuingent.be">Kopieer</button></dd></div>
-        </dl>
-      </div>
-
-      <div class="bon">
-        <p class="bon__kop label"><span>Kruidtuin</span><span>Huisregels</span></p>
-        <h3>Goed om te weten</h3>
-        <ul>
-          <li><strong class="label">Toch niet komen?</strong>Of kom je met minder personen dan voorzien? Geef ons zo snel mogelijk een seintje. Anders zijn we genoodzaakt een lunch of menu aan te rekenen.</li>
-          <li><strong class="label">Grote tafels</strong>Op dinsdag en woensdag maken we het restaurant privé voor jullie vanaf 20 personen. Op vrijdag en zaterdag enkel voor de lunch.</li>
-          <li><strong class="label">Dieet</strong>Vegetariër of zwanger? Zeg het bij je reservatie. Vegan en lactosevrije menu's bieden we niet aan.</li>
-          <li><strong class="label">Betalen</strong>Contactloos, ook met Apple Pay.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== UREN ===== -->
-  <section class="uren" id="uren" aria-labelledby="uren-t">
-    <div class="wrap uren__grid">
-      <div class="uren__links">
-        <p class="oog">Openingsuren</p>
-        <h2 class="groot groot--m" id="uren-t">Dinsdag tot zaterdag. Donderdag <em>dicht</em>.</h2>
-        <p class="uren__nu" data-status-houder><span class="dot"></span><span data-status-lang>Open op dinsdag, woensdag, vrijdag en zaterdag.</span></p>
-        <div class="uren__tekst">
-          <p><strong>Lunch</strong> van 12:00 tot 15:30. Je komt binnen tussen 12:00 en 13:15, op zaterdag tot 13:00.</p>
-          <p><strong>Diner</strong> van 19:00 tot 23:45. Je komt binnen tussen 19:00 en 20:15.</p>
-          <p><strong>Dicht</strong> op maandag, donderdag en zondag.</p>
-        </div>
-      </div>
-
-      <div>
-        <div class="week" aria-hidden="true">
-          <div class="week__rij is-dicht" data-dag="1"><span class="week__dag label">ma</span><div class="week__balk"></div></div>
-          <div class="week__rij" data-dag="2"><span class="week__dag label">di</span><div class="week__balk"><span class="blok blok--lunch"><i></i></span><span class="blok blok--diner"><i></i></span></div></div>
-          <div class="week__rij" data-dag="3"><span class="week__dag label">wo</span><div class="week__balk"><span class="blok blok--lunch"><i></i></span><span class="blok blok--diner"><i></i></span></div></div>
-          <div class="week__rij is-dicht" data-dag="4"><span class="week__dag label">do</span><div class="week__balk"></div></div>
-          <div class="week__rij" data-dag="5"><span class="week__dag label">vr</span><div class="week__balk"><span class="blok blok--lunch"><i></i></span><span class="blok blok--diner"><i></i></span></div></div>
-          <div class="week__rij" data-dag="6"><span class="week__dag label">za</span><div class="week__balk"><span class="blok blok--lunch blok--za"><i></i></span><span class="blok blok--diner"><i></i></span></div></div>
-          <div class="week__rij is-dicht" data-dag="0"><span class="week__dag label">zo</span><div class="week__balk"></div></div>
-          <div class="week__as"><span></span><div>
-            <span style="left:calc(100% / 13 * 1)">12</span><span style="left:calc(100% / 13 * 3)">14</span><span style="left:calc(100% / 13 * 5)">16</span><span style="left:calc(100% / 13 * 7)">18</span><span style="left:calc(100% / 13 * 9)">20</span><span style="left:calc(100% / 13 * 11)">22</span><span style="left:100%">24</span>
-          </div></div>
-        </div>
-        <div class="legende">
-          <span><i class="vol"></i>binnenkomen</span>
-          <span><i></i>open</span>
-          <span>Op feestdagen 's middags enkel de viergangenlunch.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ADRES ===== -->
-  <section class="adres" id="adres" aria-labelledby="adres-t">
+  <!-- ===== PRAKTISCH ===== -->
+  <section class="praktisch" id="praktisch" aria-labelledby="prak-t">
     <div class="wrap">
-      <p class="oog" id="adres-t">Bereikbaar</p>
-      <p class="adres__groot"><span>Kortrijksesteenweg 27</span><span>9000 Gent</span></p>
-      <div class="adres__kol">
-        <div>
-          <h3 class="label">Hoe geraak je er</h3>
-          <p>Makkelijk met de fiets, de auto of de tram. We liggen net buiten de lage-emissiezone (LEZ) van Gent.</p>
-          <p>Veel parkeergelegenheid in de buurt. Parkeerzone geel: betalend van 9:00 tot 19:00, maximaal 5 uur.</p>
-          <p class="adres__links">
-            <a class="lnk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kortrijksesteenweg%2027%2C%209000%20Gent" target="_blank" rel="noopener">Route via Google Maps ↗</a>
+      <h2 class="oog" id="prak-t">Praktisch</h2>
+      <div class="prak">
+        <div class="prak__blok" id="uren">
+          <h3 class="label">Openingsuren</h3>
+          <p class="prak__nu" data-status-houder><span class="dot"></span><span data-status-lang>Open op dinsdag, woensdag, vrijdag en zaterdag.</span></p>
+          <ul class="dagen">
+            <li data-dag="1"><b>Ma</b><span>dicht</span></li>
+            <li data-dag="2"><b>Di</b><span>12:00 – 14:00 · 19:00 – 21:30</span></li>
+            <li data-dag="3"><b>Wo</b><span>12:00 – 14:00 · 19:00 – 21:30</span></li>
+            <li data-dag="4"><b>Do</b><span>dicht</span></li>
+            <li data-dag="5"><b>Vr</b><span>12:00 – 14:00 · 19:00 – 21:30</span></li>
+            <li data-dag="6"><b>Za</b><span>12:00 – 14:00 · 19:00 – 21:30</span></li>
+            <li data-dag="0"><b>Zo</b><span>dicht</span></li>
+          </ul>
+        </div>
+        <div class="prak__blok" id="reserveren">
+          <h3 class="label">Reserveren</h3>
+          <a class="prak__groot" href="tel:+3293119989">09 311 99 89</a>
+          <a class="lnk" href="mailto:info@kruidtuingent.be">info@kruidtuingent.be</a>
+          <ul class="punten">
+            <li>Vanaf 7 personen: bel of mail.</li>
+            <li>Toch niet of met minder? Verwittig ons op tijd, anders rekenen we het menu aan.</li>
+            <li>Privé vanaf 20 personen: di en wo, op vr en za enkel 's middags.</li>
+          </ul>
+        </div>
+        <div class="prak__blok" id="adres">
+          <h3 class="label">Adres</h3>
+          <p class="prak__groot">Kortrijksesteenweg 27<br>9000 Gent</p>
+          <ul class="punten">
+            <li>Net buiten de lage-emissiezone.</li>
+            <li>Parkeren in de buurt: zone geel, betalend van 9:00 tot 19:00.</li>
+            <li>Betalen: contactloos, ook Apple Pay.</li>
+          </ul>
+          <p class="prak__links">
+            <a class="lnk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kortrijksesteenweg%2027%2C%209000%20Gent" target="_blank" rel="noopener">Google Maps ↗</a>
             <a class="lnk" href="https://maps.apple.com/?daddr=Kortrijksesteenweg%2027%2C%209000%20Gent" target="_blank" rel="noopener">Apple Kaarten ↗</a>
           </p>
         </div>
-        <div>
-          <h3 class="label">Contact</h3>
-          <p><a class="lnk" href="tel:+3293119989">09 311 99 89</a><br><a class="lnk" href="mailto:info@kruidtuingent.be">info@kruidtuingent.be</a></p>
-          <p>Vanaf 7 personen reserveer je telefonisch of per mail.</p>
-          <p class="adres__links">
-            <a class="lnk" href="https://www.instagram.com/kruidtuin_gent/" target="_blank" rel="noopener">Instagram ↗</a>
-            <a class="lnk" href="https://www.facebook.com/Kruidtuingent" target="_blank" rel="noopener">Facebook ↗</a>
-          </p>
-        </div>
-        <div>
-          <h3 class="label">Gasten zeggen</h3>
-          <p class="cijfer">4,6</p>
-          <p>op 5, uit 67 beoordelingen op Tripadvisor (stand oktober 2026).</p>
-        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== FOTO'S ===== -->
+  <section class="fotos" id="fotos" aria-label="Foto's">
+    <div class="fotos__baan" tabindex="0" aria-label="Foto's van Kruidtuin, opzij vegen">
+        <figure class="specimen specimen--p" style="--ar:1334 / 2000" data-label="Nr. 03">
+          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin1-1334x2000.jpg" width="1334" height="2000" alt="Sfeerbeeld Kruidtuin, foto 3" loading="lazy" decoding="async">
+          <figcaption class="label">Nr. 03 · Kruidtuin</figcaption>
+        </figure>
+        <figure class="specimen specimen--l" style="--ar:3 / 2" data-label="Nr. 04">
+          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/09/20240806-PG-HIDK-Kruidtuin-c-Martin-Corlazzoli-COR00937-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 4" loading="lazy" decoding="async">
+          <figcaption class="label">Nr. 04 · foto M. Corlazzoli</figcaption>
+        </figure>
+        <figure class="specimen specimen--p" style="--ar:1448 / 2000" data-label="Nr. 05">
+          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/04/Kruidtuin2-1448x2000.jpg" width="1448" height="2000" alt="Sfeerbeeld Kruidtuin, foto 5" loading="lazy" decoding="async">
+          <figcaption class="label">Nr. 05 · Kruidtuin</figcaption>
+        </figure>
+        <figure class="specimen specimen--l" style="--ar:3 / 2" data-label="Nr. 06">
+          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/09/20240806-PG-HIDK-Kruidtuin-c-Martin-Corlazzoli-COR00945-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 6" loading="lazy" decoding="async">
+          <figcaption class="label">Nr. 06 · foto M. Corlazzoli</figcaption>
+        </figure>
+        <figure class="specimen specimen--l" style="--ar:3 / 2" data-label="Nr. 08">
+          <img src="https://www.kruidtuingent.be/wp-content/uploads/2024/09/20240806-PG-HIDK-Kruidtuin-c-Martin-Corlazzoli-COR01082-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 8" loading="lazy" decoding="async">
+          <figcaption class="label">Nr. 08 · foto M. Corlazzoli</figcaption>
+        </figure>
+        <figure class="specimen specimen--l" style="--ar:3 / 2" data-label="Nr. 12">
+          <img src="https://www.kruidtuingent.be/wp-content/uploads/2020/06/1-1500x1000.jpg" width="1500" height="1000" alt="Sfeerbeeld Kruidtuin, foto 12" loading="lazy" decoding="async">
+          <figcaption class="label">Nr. 12 · Kruidtuin</figcaption>
+        </figure>
     </div>
   </section>
 </main>
 
 <!-- ===== VOET ===== -->
 <footer class="voet">
-  <div class="wrap">
-    <div class="voet__grid">
-      <div class="voet__id">
-        <p class="etiket__kop label"><span>Wettelijke gegevens</span><span>Boek XII WER</span></p>
-        <dl>
-          <div><dt class="label">Uitbater</dt><dd><mark class="todo">naam en rechtsvorm</mark></dd></div>
-          <div><dt class="label">Zetel</dt><dd><mark class="todo">adres maatschappelijke zetel</mark></dd></div>
-          <div><dt class="label">Restaurant</dt><dd>Kortrijksesteenweg 27, 9000 Gent</dd></div>
-          <div><dt class="label">Contact</dt><dd>info@kruidtuingent.be · 09 311 99 89</dd></div>
-          <div><dt class="label">KBO-nr.</dt><dd><mark class="todo">BE 0xxx.xxx.xxx</mark></dd></div>
-          <div><dt class="label">Btw</dt><dd><mark class="todo">btw-nummer</mark></dd></div>
-          <div><dt class="label">RPR</dt><dd><mark class="todo">RPR Gent, afdeling Gent</mark></dd></div>
-          <div><dt class="label">Prijzen</dt><dd>In euro, btw inbegrepen.</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3 class="label">Juridisch</h3>
-        <ul>
-          <li><a href="#juridisch" data-venster="juridisch">Juridische info</a></li>
-          <li><a href="#privacy" data-venster="privacy">Privacyverklaring</a></li>
-          <li><a href="#cookies" data-venster="cookies">Cookies</a></li>
-        </ul>
-        <h3 class="label" style="margin-top:26px">Volg ons</h3>
-        <ul>
-          <li><a href="https://www.instagram.com/kruidtuin_gent/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/Kruidtuingent" target="_blank" rel="noopener">Facebook</a></li>
-        </ul>
-      </div>
-      <div class="colofon">
-        <h3 class="label">Colofon</h3>
-        <p>Munt en zwart komen uit het logo van Kruidtuin. Het oranje accent is de duindoornbes uit de tartaar.</p>
-        <p>Letter: Archivo, op onze eigen server.</p>
-        <p>Foto's: Martin Corlazzoli (nrs. 04, 06, 08, 10, 13) en Kruidtuin.</p>
-        <p>Website: <mark class="todo">naam webbouwer</mark></p>
-        <p>© 2026 Kruidtuin</p>
-      </div>
-    </div>
+  <div class="wrap voet__rij">
+    <p>© 2026 Kruidtuin · Kortrijksesteenweg 27, 9000 Gent · <a href="tel:+3293119989">09 311 99 89</a></p>
+    <ul>
+      <li><a href="https://www.instagram.com/kruidtuin_gent/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/Kruidtuingent" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="#juridisch" data-venster="juridisch">Juridische info</a></li>
+      <li><a href="#privacy" data-venster="privacy">Privacy</a></li>
+      <li><a href="#cookies" data-venster="cookies">Cookies</a></li>
+    </ul>
   </div>
   <p class="voet__merk" aria-hidden="true">Kruidtuin</p>
 </footer>
@@ -1022,19 +759,17 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 <nav class="dock" aria-label="Snelmenu">
   <button type="button" class="dock__inhoud" aria-expanded="false" aria-controls="inhoud">Inhoud</button>
   <a href="tel:+3293119989">Bel</a>
-  <a class="dock__res" href="#reserveren">Reserveer</a>
+  <a class="dock__res" href="#menu">De kaart</a>
 </nav>
 
 <div class="inhoud" id="inhoud" aria-label="Inhoud" role="dialog" aria-modal="true">
   <div class="inhoud__kop label"><img src="data:image/jpeg;base64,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" width="150" height="150" alt="Kruidtuin"><button type="button" class="label" data-sluit-inhoud>Sluit</button></div>
   <nav>
-    <a href="#keuken">De keuken</a>
-    <a href="#beelden">Beelden</a>
-    <a href="#menu">Menu</a>
+    <a href="#lunch">Lunch</a>
+    <a href="#diner">Diner</a>
     <a href="#drank">Drank</a>
-    <a href="#reserveren">Reserveren</a>
-    <a href="#uren">Openingsuren</a>
-    <a href="#adres">Bereikbaar</a>
+    <a href="#praktisch">Praktisch</a>
+    <a href="#fotos">Foto's</a>
   </nav>
   <div class="inhoud__voet">
     <p>Kortrijksesteenweg 27, 9000 Gent</p>
@@ -1124,8 +859,8 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   /* ---------- 1. openingsuren en live status (tijd in Gent) ---------- */
   const OPEN_DAGEN = { 2: 1, 3: 1, 5: 1, 6: 1 };          // 0 = zondag
   const DAGNAAM = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
-  const LUNCH = { van: 720, binnenTot: 795, binnenTotZa: 780, tot: 930 };
-  const DINER = { van: 1140, binnenTot: 1215, tot: 1425 };
+  const LUNCH = { van: 720, tot: 840 };    // zoals op de kaart: 12:00 - 14:00
+  const DINER = { van: 1140, tot: 1290 };  // 19:00 - 21:30
 
   function nuInGent() {
     try {
@@ -1151,32 +886,23 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   function bepaalStatus() {
     const { dag, min } = nuInGent();
     if (OPEN_DAGEN[dag]) {
-      const binnenTot = dag === 6 ? LUNCH.binnenTotZa : LUNCH.binnenTot;
-      if (min < LUNCH.van) return { open: false, kort: "Vandaag open", lang: "Vandaag open. Lunch vanaf 12:00, diner vanaf 19:00." };
-      if (min < binnenTot) return { open: true, kort: "Nu open", lang: "Nu open voor de lunch. Binnenkomen kan tot " + uu(binnenTot) + "." };
-      if (min < LUNCH.tot) return { open: true, kort: "Lunch bezig", lang: "De lunch is bezig. Vanavond diner vanaf 19:00." };
-      if (min < DINER.van) return { open: false, kort: "Vanavond open", lang: "Vanavond open. Binnenkomen tussen 19:00 en 20:15." };
-      if (min < DINER.binnenTot) return { open: true, kort: "Nu open", lang: "Nu open voor het diner. Binnenkomen kan tot 20:15." };
-      if (min < DINER.tot) return { open: true, kort: "Diner bezig", lang: "Het diner is bezig. Weer open " + volgende(dag) + " vanaf 12:00." };
-      return { open: false, kort: "Nu dicht", lang: "Voor vandaag gesloten. Weer open " + volgende(dag) + " vanaf 12:00." };
+      if (min < LUNCH.van) return { open: false, kort: "Vandaag open", lang: "Vandaag open: lunch vanaf 12:00, diner vanaf 19:00." };
+      if (min < LUNCH.tot) return { open: true, kort: "Nu open", lang: "Nu open voor de lunch, tot 14:00." };
+      if (min < DINER.van) return { open: false, kort: "Vanavond open", lang: "Vanavond open, van 19:00 tot 21:30." };
+      if (min < DINER.tot) return { open: true, kort: "Nu open", lang: "Nu open voor het diner, tot 21:30." };
+      return { open: false, kort: "Nu dicht", lang: "Voor vandaag gesloten. Weer open " + volgende(dag) + " om 12:00." };
     }
-    return { open: false, kort: "Vandaag dicht", lang: "Vandaag dicht. Weer open " + volgende(dag) + " vanaf 12:00." };
+    return { open: false, kort: "Vandaag dicht", lang: "Vandaag dicht. Weer open " + volgende(dag) + " om 12:00." };
   }
   function toonStatus() {
     const s = bepaalStatus();
     $$("[data-status-kort]").forEach(el => { el.textContent = s.kort; });
     $$("[data-status-lang]").forEach(el => { el.textContent = s.lang; });
     $$("[data-status-houder]").forEach(el => el.classList.toggle("is-open", s.open));
-
-    const { dag, min } = nuInGent();
-    $$(".week__rij").forEach(rij => {
-      const vandaag = Number(rij.dataset.dag) === dag;
-      rij.classList.toggle("is-vandaag", vandaag);
-      let lijn = $(".nu-lijn", rij);
-      if (vandaag && min >= 660) {
-        if (!lijn) { lijn = document.createElement("span"); lijn.className = "nu-lijn"; $(".week__balk", rij).appendChild(lijn); }
-        lijn.style.left = Math.min(100, (min - 660) / 780 * 100) + "%";
-      } else if (lijn) { lijn.remove(); }
+    const { dag } = nuInGent();
+    $$(".dagen li").forEach(li => {
+      li.classList.toggle("is-vandaag", Number(li.dataset.dag) === dag);
+      li.classList.toggle("is-dicht", !OPEN_DAGEN[Number(li.dataset.dag)]);
     });
   }
   toonStatus();
@@ -1254,57 +980,8 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   addEventListener("hashchange", volgHash);
   volgHash();
 
-  /* ---------- 5. beelden: horizontale strook die meeschuift ---------- */
-  const strip = $(".strip"), plak = $(".strip__plak"), baan = $(".strip__baan"), teller = $("[data-teller]");
-  const specimens = baan ? $$(".specimen", baan) : [];
-  const breed = matchMedia("(min-width: 900px)");
-  let afstand = 0, gekoppeld = false, wacht = false;
-
-  function updateTeller() {
-    if (!teller || !specimens.length) return;
-    const midden = innerWidth / 2;
-    let beste = specimens[0], d = Infinity;
-    specimens.forEach(s => {
-      const r = s.getBoundingClientRect();
-      const x = Math.abs(r.left + r.width / 2 - midden);
-      if (x < d) { d = x; beste = s; }
-    });
-    const nr = (beste.dataset.label || "").replace(/\D/g, "");
-    if (nr && teller.textContent !== nr) teller.textContent = nr;
-  }
-  function schuif() {
-    wacht = false;
-    if (gekoppeld) {
-      const r = strip.getBoundingClientRect();
-      const totaal = strip.offsetHeight - innerHeight;
-      const p = totaal > 0 ? Math.min(1, Math.max(0, -r.top / totaal)) : 0;
-      baan.style.transform = "translate3d(" + (-p * afstand).toFixed(1) + "px,0,0)";
-    }
-    updateTeller();
-  }
-  function plan() { if (!wacht) { wacht = true; requestAnimationFrame(schuif); } }
-  function meet() {
-    if (!strip) return;
-    gekoppeld = breed.matches && !minderBeweging.matches;
-    strip.classList.toggle("is-gekoppeld", gekoppeld);
-    if (!gekoppeld) { strip.style.removeProperty("--strip-h"); baan.style.transform = ""; updateTeller(); return; }
-    baan.style.transform = "";
-    afstand = Math.max(0, baan.scrollWidth - plak.clientWidth);
-    strip.style.setProperty("--strip-h", (innerHeight + afstand) + "px");
-    schuif();
-  }
-  if (strip && baan) {
-    addEventListener("scroll", plan, { passive: true });
-    baan.addEventListener("scroll", plan, { passive: true });
-    addEventListener("resize", meet);
-    addEventListener("load", meet);
-    if (breed.addEventListener) { breed.addEventListener("change", meet); minderBeweging.addEventListener("change", meet); }
-    $$("img", baan).forEach(img => img.addEventListener("load", meet, { once: true }));
-    meet();
-  }
-
   /* ---------- 6. actieve sectie in de zijbalk ---------- */
-  const railLinks = $$(".rail__nav a").filter(a => a.getAttribute("href") !== "#drank");
+  const railLinks = $$(".rail__nav a");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(items => {
       items.forEach(it => {

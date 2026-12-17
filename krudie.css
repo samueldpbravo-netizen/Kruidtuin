@@ -90,28 +90,31 @@ button, .snel, .blad__greep, .kop, .slim{ -webkit-user-select:none; user-select:
 .podium__boven{ margin:0; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--munt-diep); }
 .podium__titel{ margin:2px 0 0; font-size:1.55rem; font-weight:800; font-stretch:92%; letter-spacing:-.01em; line-height:1.1; }
 .wensen{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-.wensen span{ padding:5px 10px; border-radius:999px; background:var(--munt-zacht); color:var(--munt-diep); font-size:.8rem; font-weight:650; }
+.wensen button{ border:0; padding:6px 11px; border-radius:999px; background:var(--inkt); color:var(--papier); font-size:.8rem; font-weight:650; }
+.wensen button:active{ transform:scale(.95); }
 
-.kaart{ background:var(--wit); border:1px solid var(--lijn); border-radius:var(--r); overflow:hidden; }
-.kaart__kop{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 12px 10px 16px; }
-.kaart__kop b{ font-size:1rem; font-weight:750; }
-.seg{ display:inline-flex; background:var(--papier); border:1px solid var(--lijn); border-radius:999px; padding:3px; }
-.seg button{ border:0; background:transparent; border-radius:999px; padding:6px 12px; font-size:.82rem; font-weight:650; color:var(--grijs); transition:background .2s, color .2s; }
-.seg button[aria-pressed="true"]{ background:var(--inkt); color:var(--papier); }
-.kaart__prijs{ padding:0 16px 8px; margin:0; font-size:.8rem; color:var(--grijs); }
-.kaart ol{ list-style:none; margin:0; padding:0 8px 8px; }
-.kaart li{ display:grid; grid-template-columns:28px 1fr; gap:10px; padding:10px 8px; border-top:1px solid var(--lijn); }
-.kaart li:first-child{ border-top:0; }
-.nr{ width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:var(--munt-zacht); color:var(--munt-diep); font-size:.78rem; font-weight:750; }
-.gerecht{ display:grid; gap:3px; }
-.gerecht + .gerecht{ margin-top:8px; }
-.gerecht__r{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
-.gerecht b{ font-weight:650; font-size:.95rem; line-height:1.25; }
-.gerecht small{ color:var(--grijs); font-size:.8rem; line-height:1.3; }
-.st{ flex:none; padding:3px 8px; border-radius:999px; font-size:.7rem; font-weight:700; white-space:nowrap; }
-.st--past{ background:var(--munt); color:var(--inkt); }
-.st--aanpassen{ background:var(--munt-zacht); color:var(--munt-diep); }
-.st--vragen{ background:var(--duindoorn-zacht); color:var(--duindoorn-inkt); }
+/* de kaart: zoals de gedrukte menukaart van Kruidtuin (muntgroen papier, smalle hoofdletters) */
+.kaart{ --papier-k:#99C69D; background:var(--papier-k); color:var(--inkt); border-radius:6px; padding:16px 16px 14px; box-shadow:0 1px 0 rgba(11,15,13,.06), 0 14px 30px rgba(11,15,13,.13); font-stretch:72%; }
+.kaart__kop{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.kaart__k{ font-weight:900; font-stretch:62%; font-size:3.6rem; line-height:.8; letter-spacing:-.04em; }
+.kaart__info{ margin:0; text-align:right; font-weight:800; font-size:.64rem; line-height:1.3; letter-spacing:.02em; text-transform:uppercase; }
+.kaart__titels{ display:flex; gap:16px; margin:16px 0 4px; }
+.kaart__titel{ border:0; background:none; padding:0; font-weight:900; font-stretch:62%; font-size:2.3rem; line-height:1; text-transform:uppercase; letter-spacing:-.005em; opacity:.32; transition:opacity .2s; }
+.kaart__titel[aria-pressed="true"]{ opacity:1; }
+.kaart__wens{ margin:6px 0 2px; display:inline-block; background:var(--inkt); color:var(--papier-k); padding:3px 8px 2px; font-weight:800; font-size:.74rem; letter-spacing:.03em; text-transform:uppercase; }
+.kaart ol{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:14px; }
+.kaart li{ display:grid; grid-template-columns:20px 1fr; gap:6px; }
+.nr{ font-weight:900; font-size:.8rem; padding-top:.3em; }
+.gerecht{ display:grid; gap:1px; transition:opacity .3s; }
+.gerecht b{ font-weight:900; font-size:1.22rem; line-height:1.05; text-transform:uppercase; letter-spacing:.005em; }
+.gerecht small{ font-weight:600; font-size:1rem; line-height:1.25; }
+.kaart__of{ margin:4px 0; font-weight:800; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; opacity:.6; }
+.tag{ justify-self:start; margin-top:4px; padding:2px 7px 1px; border-radius:3px; font-weight:800; font-size:.72rem; letter-spacing:.02em; text-transform:uppercase; font-stretch:80%; }
+.tag--past{ background:var(--inkt); color:var(--papier-k); }
+.tag--aan{ background:rgba(255,255,255,.55); color:var(--inkt); }
+.tag--vraag{ background:var(--duindoorn); color:var(--inkt); }
+.gerecht.is-vragen b, .gerecht.is-vragen small{ opacity:.45; }
+.gerecht.is-vragen b{ text-decoration:line-through; text-decoration-thickness:2px; }
 .kaart.is-nieuw, .dranken.is-nieuw{ animation:nieuw .6s var(--ease); }
 @keyframes nieuw{ from{ opacity:0; transform:translateY(12px); } }
 
@@ -152,7 +155,7 @@ body.is-binnen .blad{ transform:none; transition:transform .7s var(--ease) .15s,
 .snel button{ flex:none; border:1px solid var(--lijn-2); background:var(--wit); border-radius:999px; padding:7px 12px; font-size:.82rem; font-weight:600; white-space:nowrap; transition:background .15s; }
 .snel button:active{ background:var(--munt-zacht); }
 .berichten{ list-style:none; margin:0; padding:6px 14px 8px; flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--lijn); }
-.msg{ max-width:84%; padding:9px 13px; border-radius:18px; font-size:.93rem; line-height:1.4; animation:msg .3s var(--ease); overflow-wrap:anywhere; }
+.msg{ white-space:pre-line; max-width:84%; padding:9px 13px; border-radius:18px; font-size:.93rem; line-height:1.4; animation:msg .3s var(--ease); overflow-wrap:anywhere; }
 .msg--gast{ align-self:flex-end; background:var(--inkt); color:var(--papier); border-bottom-right-radius:6px; }
 .msg--krudie{ align-self:flex-start; background:var(--munt-zacht); border-bottom-left-radius:6px; }
 .msg--meld{ background:var(--duindoorn-zacht); color:var(--duindoorn-inkt); }

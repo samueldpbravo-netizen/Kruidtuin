@@ -38,6 +38,34 @@
 
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
+  /* ---------- spreektaal en tikfouten: "wa is er vo veggi" = "wat is er voor veggie" ---------- */
+  const SPREEK = {
+    wa: "wat", wadde: "wat", wat: "wat", wach: "wat", vo: "voor", voe: "voor", vr: "voor", veur: "voor", vor: "voor", vour: "voor",
+    ge: "je", gij: "jij", gy: "jij", ni: "niet", nie: "niet", nt: "niet", da: "dat", dak: "dat ik", wak: "wat ik",
+    kben: "ik ben", kzijn: "ik ben", kzyn: "ik ben", kheb: "ik heb", keet: "ik eet", kmag: "ik mag", kwil: "ik wil", kdrink: "ik drink", kmoet: "ik moet", kan: "kan",
+    hebde: "heb je", hedde: "heb je", hebbe: "hebben", zijde: "ben je", zedde: "ben je", ist: "is het", isda: "is dat", isdat: "is dat",
+    iet: "iets", ff: "even", efkes: "even", eki: "even", gn: "geen", gene: "geen", gee: "geen", zonde: "zonder", zndr: "zonder", mt: "met", wn: "wijn", wyn: "wijn",
+    veggi: "veggie", vegi: "veggie", vegie: "veggie", veggy: "veggie", vega: "veggie", veg: "veggie", veggies: "veggie", vegetarier: "vegetarisch", vegetariers: "vegetarisch",
+    vegetaris: "vegetarisch", vegatarisch: "vegetarisch", vegeterisch: "vegetarisch", vegetarish: "vegetarisch", vegetarian: "vegetarian",
+    pls: "please", plz: "please", aub: "", svp: "", ajb: ""
+  };
+  const WOORDEN = ["vegetarisch", "veggie", "vegan", "zwanger", "glutenvrij", "gluten", "lactosevrij", "lactose", "allergisch", "allergie", "noten",
+    "schaaldieren", "garnalen", "mosselen", "dessert", "voorgerecht", "hoofdgerecht", "alcohol", "alcoholvrij", "kindermenu", "openingsuren", "champagne", "vegetarian", "pregnant", "allergic"];
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    const v = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { let vorig = v[0]; v[0] = i; for (let j = 1; j <= b.length; j++) { const x = v[j]; v[j] = Math.min(v[j] + 1, v[j - 1] + 1, vorig + (a[i - 1] === b[j - 1] ? 0 : 1)); vorig = x; } }
+    return v[b.length];
+  }
+  function spreek(tekst) {
+    return norm(tekst).replace(/[a-z0-9]+/g, w => {
+      if (Object.prototype.hasOwnProperty.call(SPREEK, w)) return SPREEK[w];
+      if (w.length < 5 || WOORDEN.includes(w)) return w;
+      const raak = WOORDEN.find(k => lev(w, k) <= (k.length >= 8 ? 2 : 1));
+      return raak || w;
+    }).replace(/\s+/g, " ").trim();
+  }
+
   /* ---------- 1. de kaart uit de pagina lezen ---------- */
   function leesKaart(doc) {
     const kaart = { gerechten: [], dranken: [], menus: [] };
@@ -82,7 +110,7 @@
 
   /* ---------- 2. snelle herkenning met trefwoorden (werkt overal, zonder AI) ---------- */
   function trefwoorden(vraag) {
-    const t = " " + norm(vraag) + " ";
+    const t = " " + spreek(vraag) + " ";
     const w = leegWens();
     const has = re => re.test(t);
     if (has(/vegetari|veggie|\bveggy\b|geen vlees en geen vis|vegetarian|vegetarien/)) w.dieet.push("vegetarisch");
@@ -182,7 +210,7 @@
       reserveer: "Reserveer en meld je wensen",
       noot: "Allergenen hier zijn vermoedelijk en enkel een hulp. Vraag het altijd na bij het personeel.",
       niets: "Typ wat je wil: een dieet, een allergie, geen alcohol, een wijn onder een prijs...",
-      antw: { reserveren: "Reserveren kan online of via 09 311 99 89.", uren: "Open op dinsdag, woensdag, vrijdag en zaterdag. Lunch van 12:00 tot 15:30 (binnenkomen tussen 12:00 en 13:15, op zaterdag tot 13:00). Diner van 19:00 tot 23:45 (binnenkomen tussen 19:00 en 20:15). Maandag, donderdag en zondag dicht.", adres: "Kortrijksesteenweg 27, 9000 Gent. Op wandelafstand van het centrum, net buiten de lage-emissiezone.", parking: "Er is veel parkeerplaats in de buurt, en je zit net buiten de lage-emissiezone.", tuin: "Achteraan ligt een tuin, binnen is het gezellig.", kinderen: "Vraag het even bij je reservatie: de keuken werkt met een vast menu.", prijs: "Lunch: 49 euro voor drie gangen, 65 euro voor vier. Diner: 79 euro voor vijf gangen. Kaas én dessert: +14 euro.", groep: "Op dinsdag en woensdag maakt Kruidtuin het restaurant privé vanaf 20 personen. Op vrijdag en zaterdag enkel voor de lunch. Bel even om het te regelen.", contact: "Bel 09 311 99 89 of mail info@kruidtuingent.be." }
+      antw: { reserveren: "Reserveren kan online of via 09 311 99 89.", uren: "Open op dinsdag, woensdag, vrijdag en zaterdag. Lunch van 12:00 tot 14:00, diner van 19:00 tot 21:30. Maandag, donderdag en zondag dicht.", adres: "Kortrijksesteenweg 27, 9000 Gent. Op wandelafstand van het centrum, net buiten de lage-emissiezone.", parking: "Er is veel parkeerplaats in de buurt, en je zit net buiten de lage-emissiezone.", tuin: "Achteraan ligt een tuin, binnen is het gezellig.", kinderen: "Vraag het even bij je reservatie: de keuken werkt met een vast menu.", prijs: "Lunch: 49 euro voor drie gangen, 65 euro voor vier. Diner: 79 euro voor vijf gangen. Kaas én dessert: +14 euro.", groep: "Op dinsdag en woensdag maakt Kruidtuin het restaurant privé vanaf 20 personen. Op vrijdag en zaterdag enkel voor de lunch. Bel even om het te regelen.", contact: "Bel 09 311 99 89 of mail info@kruidtuingent.be." }
     },
     en: {
       past: "Fits", aanpassen: "Adapted when you book", vragen: "Ask the staff",
@@ -197,7 +225,7 @@
       reserveer: "Book and mention your wishes",
       noot: "Allergens shown are an estimate only. Always check with the staff.",
       niets: "Type what you want: a diet, an allergy, no alcohol, a wine under a price...",
-      antw: { reserveren: "Book online or call 09 311 99 89.", uren: "Open Tuesday, Wednesday, Friday and Saturday. Lunch 12:00–15:30 (arrive between 12:00 and 13:15, Saturday until 13:00). Dinner 19:00–23:45 (arrive between 19:00 and 20:15). Closed Monday, Thursday and Sunday.", adres: "Kortrijksesteenweg 27, 9000 Ghent. Walking distance from the centre, just outside the low-emission zone.", parking: "Plenty of parking nearby, just outside the low-emission zone.", tuin: "There is a garden at the back, and it's cosy inside.", kinderen: "Ask when you book: the kitchen works with a set menu.", prijs: "Lunch: €49 for three courses, €65 for four. Dinner: €79 for five courses. Cheese and dessert: +€14.", groep: "On Tuesday and Wednesday Kruidtuin goes private from 20 guests. On Friday and Saturday for lunch only. Call to arrange it.", contact: "Call 09 311 99 89 or email info@kruidtuingent.be." }
+      antw: { reserveren: "Book online or call 09 311 99 89.", uren: "Open Tuesday, Wednesday, Friday and Saturday. Lunch 12:00–14:00, dinner 19:00–21:30. Closed Monday, Thursday and Sunday.", adres: "Kortrijksesteenweg 27, 9000 Ghent. Walking distance from the centre, just outside the low-emission zone.", parking: "Plenty of parking nearby, just outside the low-emission zone.", tuin: "There is a garden at the back, and it's cosy inside.", kinderen: "Ask when you book: the kitchen works with a set menu.", prijs: "Lunch: €49 for three courses, €65 for four. Dinner: €79 for five courses. Cheese and dessert: +€14.", groep: "On Tuesday and Wednesday Kruidtuin goes private from 20 guests. On Friday and Saturday for lunch only. Call to arrange it.", contact: "Call 09 311 99 89 or email info@kruidtuingent.be." }
     }
   };
   const CHIP = {
@@ -323,6 +351,6 @@
     { role: "assistant", content: JSON.stringify({ dieet: ["zwanger"], vermijd: ["noten"], alcohol: "onbekend", drank: ["wit"], max_prijs: 55, moment: [], koppel: ["vis"], smaak: [], vraag: [], taal: "nl" }) }
   ];
 
-  const api = { ALLERGENEN, DIEETEN, DRANKSOORTEN, SMAAK_KEYS, SCHEMA, SYSTEEM, VOORBEELD, leesKaart, trefwoorden, sanitize, samen, opMaat, isLeeg, chips, norm };
+  const api = { ALLERGENEN, DIEETEN, DRANKSOORTEN, SMAAK_KEYS, SCHEMA, SYSTEEM, VOORBEELD, leesKaart, trefwoorden, sanitize, samen, opMaat, isLeeg, chips, norm, spreek };
   if (typeof module === "object" && module.exports) module.exports = api; else root.KruidtuinMenu = api;
 })(typeof window !== "undefined" ? window : globalThis);

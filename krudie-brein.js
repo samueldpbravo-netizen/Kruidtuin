@@ -8,8 +8,8 @@
 
   /* ---------- feiten van het restaurant (zelfde als de website) ---------- */
   const OPEN = { 2: 1, 3: 1, 5: 1, 6: 1 }; // 0 = zondag
-  const LUNCH = { van: 720, binnenTot: 795, binnenTotZa: 780, tot: 930 };
-  const DINER = { van: 1140, binnenTot: 1215, tot: 1425 };
+  const LUNCH = { van: 720, tot: 840 };   // zoals op de kaart: lunch 12:00 - 14:00
+  const DINER = { van: 1140, tot: 1290 };  // diner 19:00 - 21:30
   const DAG = { nl: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
   const MAAND = { nl: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"], en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] };
   const ALLERGEEN = {
@@ -94,14 +94,14 @@
       dag: (n) => `Vandaag is het ${DAG.nl[n.dag]} ${n.d} ${MAAND.nl[n.m]} ${n.j}.`,
       vandaagNaam: ["vandaag", "morgen", "overmorgen"],
       dichtOp: (wanneer, volg) => `${wanneer} zijn we dicht. ${volg}`,
-      volgende: (naam) => `We zijn weer open op ${naam}: lunch van 12:00 tot 15:30 en diner van 19:00 tot 23:45.`,
-      openOp: (wanneer, za) => `${wanneer} zijn we open: lunch van 12:00 tot 15:30 (binnenkomen tot ${za ? "13:00" : "13:15"}) en diner van 19:00 tot 23:45 (binnenkomen tot 20:15).`,
+      volgende: (naam) => `We zijn weer open op ${naam}: lunch van 12:00 tot 14:00 en diner van 19:00 tot 21:30.`,
+      openOp: (wanneer, za) => `${wanneer} zijn we open: lunch van 12:00 tot 14:00 en diner van 19:00 tot 21:30.`,
       voorLunch: m => `Over ${m} gaat de lunch open.`,
       lunchNu: (eind) => `Nu is het lunchtijd, de keuken loopt tot ${eind}.`,
       tussen: m => `De lunch is voorbij; het diner begint over ${m}, om 19:00.`,
-      dinerNu: () => `Nu is het dinertijd, open tot 23:45.`,
+      dinerNu: () => `Nu is het dinertijd, tot 21:30.`,
       naDiner: () => `Voor vandaag is de keuken dicht.`,
-      week: "We zijn open op dinsdag, woensdag, vrijdag en zaterdag. Lunch van 12:00 tot 15:30 (binnenkomen tot 13:15, op zaterdag tot 13:00), diner van 19:00 tot 23:45 (binnenkomen tot 20:15). Maandag, donderdag en zondag zijn we dicht.",
+      week: "We zijn open op dinsdag, woensdag, vrijdag en zaterdag. Lunch van 12:00 tot 14:00, diner van 19:00 tot 21:30. Maandag, donderdag en zondag zijn we dicht.",
       feest: "Op feestdagen is er 's middags enkel de viergangenlunch.",
       kinderen: () => kies(["Een apart kindermenu staat niet op de kaart: de keuken werkt met een vast menu. Vraag het gerust aan het personeel, zij kijken samen met de keuken wat er kan voor de kleintjes.", "Er is geen kindermenu op de kaart, want Kruidtuin kookt een vast menu. Vraag het even aan het personeel: zij overleggen met de keuken wat er voor je kind kan."]),
       reserveren: "Je bent er al, dus je tafel is geregeld 😊 Wil je een volgende keer terugkomen? Vraag het aan het personeel of bel 09 311 99 89.",
@@ -136,14 +136,14 @@
       dag: (n) => `Today is ${DAG.en[n.dag]}, ${MAAND.en[n.m]} ${n.d}, ${n.j}.`,
       vandaagNaam: ["today", "tomorrow", "the day after tomorrow"],
       dichtOp: (wanneer, volg) => `${wanneer} we're closed. ${volg}`,
-      volgende: (naam) => `We're open again on ${naam}: lunch 12:00–15:30 and dinner 19:00–23:45.`,
-      openOp: (wanneer, za) => `${wanneer} we're open: lunch 12:00–15:30 (arrive by ${za ? "13:00" : "13:15"}) and dinner 19:00–23:45 (arrive by 20:15).`,
+      volgende: (naam) => `We're open again on ${naam}: lunch 12:00–14:00 and dinner 19:00–21:30.`,
+      openOp: (wanneer, za) => `${wanneer} we're open: lunch 12:00–14:00 and dinner 19:00–21:30.`,
       voorLunch: m => `Lunch opens in ${m}.`,
       lunchNu: (eind) => `It's lunchtime now, the kitchen runs until ${eind}.`,
       tussen: m => `Lunch is over; dinner starts in ${m}, at 19:00.`,
       dinerNu: () => `It's dinner time now, open until 23:45.`,
       naDiner: () => `The kitchen is closed for today.`,
-      week: "We're open Tuesday, Wednesday, Friday and Saturday. Lunch 12:00–15:30 (arrive by 13:15, Saturday by 13:00), dinner 19:00–23:45 (arrive by 20:15). Closed Monday, Thursday and Sunday.",
+      week: "We're open Tuesday, Wednesday, Friday and Saturday. Lunch 12:00–14:00, dinner 19:00–21:30. Closed Monday, Thursday and Sunday.",
       feest: "On public holidays there's only the four-course lunch at noon.",
       kinderen: "There's no separate kids' menu: the kitchen works with a set menu. Just ask the staff, they'll check with the kitchen what's possible for little ones.",
       reserveren: "You're already here, so your table is sorted 😊 Want to come back another time? Ask the staff or call 09 311 99 89.",
