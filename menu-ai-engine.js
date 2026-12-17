@@ -146,8 +146,8 @@
     if (pr) { const v = Number(pr[1] || pr[2]); if (v > 0 && v < 1000) w.max_prijs = v; }
     if (has(/lunch|middag|\bnoon\b|dejeuner|'s middags/)) w.moment.push("lunch");
     if (has(/diner|dinner|avond|vanavond|'s avonds|\bsoir|souper/)) w.moment.push("diner");
-    if (has(/bij (de |het )?(heek|vis|mossel|zeevruchten)|with (the )?fish|met vis/)) w.koppel.push("vis");
-    if (has(/bij (de |het )?(rund|rundswang|vlees|tartaar|steak)|with (the )?(meat|beef)/)) w.koppel.push("vlees");
+    if (has(/bij (de |het )?(wijting|vlaswijting|coquille|vis|mossel|zeevruchten)|with (the )?fish|met vis/)) w.koppel.push("vis");
+    if (has(/bij (de |het )?(rund|parelhoen|kip|gevogelte|vlees|tartaar|steak)|with (the )?(meat|beef)/)) w.koppel.push("vlees");
     if (has(/bij (het )?dessert|with dessert/)) w.koppel.push("dessert");
     if (has(/bij (de )?kaas|with (the )?cheese/)) w.koppel.push("kaas");
     SMAAK_KEYS.forEach(k => {
