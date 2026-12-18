@@ -465,7 +465,7 @@ a.tab--krudie:hover{ background:var(--munt); }
   .papier--drank .drank-groep li p{ font-size:.95em; } .papier--drank .r .p{ font-size:.9em; }
   .kaart__onder{ font-size:1rem; }
   .punten{ font-size:1rem; }
-  .voet__rij{ font-size:1rem; }
+  .voet__rij{ font-size:.92rem; }
 }
 /* openingsuren: lunch en diner in twee kolommen */
 .dagen__kop{ border-bottom:0 !important; padding-bottom:0 !important; }
@@ -477,6 +477,37 @@ html{ background:var(--munt); }
 @media (max-width:999px){ body{ padding-bottom:0 !important; } .voet{ padding-bottom:calc(58px + env(safe-area-inset-bottom, 0px)); } }
 .voet__merk{ line-height:.86 !important; transform:none !important; padding-bottom:.06em; font-size:clamp(3.2rem, 16.4vw, 19rem) !important; }
 .papier--menu .prijs b{ white-space:nowrap; }
+/* ademruimte: meer marge, meer lucht tussen de blokken, rustiger tekst (Samuel 18 dec: "alles is te vol") */
+:root{ --pad:max(24px, env(safe-area-inset-left, 0px)); --pad-r:max(24px, env(safe-area-inset-right, 0px)); }
+@media (min-width:700px){ :root{ --pad:max(48px, env(safe-area-inset-left, 0px)); --pad-r:max(48px, env(safe-area-inset-right, 0px)); } }
+html{ scroll-behavior:auto; }
+body{ line-height:1.6; }
+.hero{ padding-bottom:clamp(96px, 11vw, 150px); }
+.hero__grid{ row-gap:40px; }
+.hero__beeld{ margin-bottom:clamp(44px, 6vw, 80px); }
+.hero__info{ gap:36px; }
+.hero__lead{ line-height:1.6; }
+.feit{ padding:15px 0 14px; gap:16px; }
+.kaart{ padding-block:clamp(96px, 11vw, 150px); }
+.kaart__kop{ margin-bottom:32px; }
+.praktisch{ padding-block:clamp(104px, 12vw, 160px); }
+.prak{ gap:88px; }
+@media (min-width:900px){ .prak{ gap:clamp(48px, 6vw, 104px); } }
+.prak__blok{ gap:22px; }
+.prak__blok h3{ padding-bottom:16px; }
+.prak__groot{ font-weight:700; font-stretch:100%; text-transform:none; letter-spacing:0; font-size:1.3rem; line-height:1.4; color:var(--papier); }
+a.prak__groot{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; text-decoration-color:var(--munt); }
+a.prak__groot:hover{ color:var(--munt); }
+.prak__nu{ font-size:1.05rem; line-height:1.45; }
+.punten{ gap:16px; line-height:1.55; }
+.prak__links{ gap:14px 32px; margin-top:6px; }
+.pijl{ width:.62em; height:.62em; display:inline-block; margin-left:.35em; vertical-align:.08em; }
+.fotos{ padding-block:clamp(88px, 10vw, 140px); }
+.fotos__baan{ scroll-snap-type:x proximity; }
+@media (max-width:999px){ .fotos .specimen img{ height:min(34vh, 270px); } .fotos__baan{ gap:28px; } }
+.voet__rij{ gap:18px 28px; }
+@media (max-width:999px){ .voet{ padding-top:72px; } }
+.fotos figcaption{ white-space:nowrap; max-width:none; }
 </style>
 <link rel="stylesheet" href="menu-ai.css">
 <script>
@@ -637,8 +668,8 @@ html{ background:var(--munt); }
             <li>Betalen: contactloos, ook Apple Pay.</li>
           </ul>
           <p class="prak__links">
-            <a class="lnk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kortrijksesteenweg%2027%2C%209000%20Gent" target="_blank" rel="noopener">Google Maps ↗</a>
-            <a class="lnk" href="https://maps.apple.com/?daddr=Kortrijksesteenweg%2027%2C%209000%20Gent" target="_blank" rel="noopener">Apple Kaarten ↗</a>
+            <a class="lnk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kortrijksesteenweg%2027%2C%209000%20Gent" target="_blank" rel="noopener">Google Maps<svg class="pijl" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="lnk" href="https://maps.apple.com/?daddr=Kortrijksesteenweg%2027%2C%209000%20Gent" target="_blank" rel="noopener">Apple Kaarten<svg class="pijl" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </p>
         </div>
       </div>

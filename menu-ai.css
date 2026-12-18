@@ -78,3 +78,10 @@
 @media (max-width:999px){ .krudie-knop{ bottom:calc(58px + 12px + env(safe-area-inset-bottom, 0px)); right:12px; } }
 @media (max-width:599px){ .krudie-knop span{ display:none; } .krudie-knop{ padding:6px; } }
 @media (prefers-reduced-motion:reduce){ .krudie-knop, .krudie-knop img{ animation:none; } }
+
+/* Krudie-knop: rustige ronde knop zonder harde schaduw (Samuel 18 dec) */
+.krudie-knop{ height:56px; padding:0 20px 0 8px; gap:10px; border:1px solid rgba(11,15,13,.08); border-radius:999px; background:#fff; color:var(--inkt); box-shadow:0 8px 24px rgba(11,15,13,.18); }
+.krudie-knop img{ width:40px; height:40px; object-fit:contain; animation:none; }
+.krudie-knop b{ color:var(--inkt); }
+.krudie-knop:hover{ transform:translateY(-2px); background:#fff; color:var(--inkt); box-shadow:0 12px 28px rgba(11,15,13,.24); }
+@media (max-width:599px){ .krudie-knop{ width:56px; padding:0; justify-content:center; } }
