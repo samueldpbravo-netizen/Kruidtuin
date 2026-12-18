@@ -71,7 +71,7 @@ body:not(.is-intro) .intro.is-klaar{ display:none; }
 .app{ position:relative; height:100dvh; display:flex; flex-direction:column; background:var(--papier); }
 body.is-intro .app{ visibility:hidden; }
 body.is-intro.is-binnen .app{ visibility:visible; }
-.demo-band{ margin:0; padding:4px 12px; padding-top:max(4px, env(safe-area-inset-top)); background:var(--duindoorn-zacht); color:var(--duindoorn-inkt); text-align:center;
+.demo-band{ margin:0; padding:4px 12px; padding-top:max(4px, env(safe-area-inset-top)); background:var(--inkt); color:rgba(245,247,243,.72); text-align:center;
   font-weight:650; font-stretch:125%; font-size:.58rem; letter-spacing:.08em; text-transform:uppercase; }
 
 .kop{ flex:0 0 var(--kop); display:flex; align-items:center; gap:10px; padding:0 14px; }
@@ -181,8 +181,11 @@ body.is-binnen:not(.is-intro) .kop__av.is-geland{ animation:land .5s var(--veer)
 .drank li.is-erbij .drank__naam{ font-weight:700; color:var(--grijs); }
 .erbij{ display:inline-block; margin-right:.5em; padding:.2em .45em .1em; background:var(--munt-zacht); color:var(--inkt); font-weight:700; font-stretch:120%; font-size:.6em; letter-spacing:.08em; text-transform:uppercase; vertical-align:.15em; }
 .kaart.meet, .kaart.meet *{ transition:none !important; }
-.uitleg{ margin:.7em 0 0; padding:.55em .7em .5em; background:var(--munt-licht); border-left:3px solid var(--munt); font-weight:500; font-size:.74em; line-height:1.4; }
-.uitleg b{ font-weight:800; }
+.uitleg{ margin:.7em 0 0; padding:.6em .75em .55em; background:var(--munt-licht); border-left:3px solid var(--munt); font-size:.8em; line-height:1.35; }
+.uitleg__kop{ margin:0 0 .35em; font-weight:650; font-stretch:125%; font-size:.72em; letter-spacing:.1em; text-transform:uppercase; color:var(--munt-diep); }
+.uitleg ul{ list-style:none; margin:0; padding:0; display:grid; gap:.3em; }
+.uitleg li{ display:grid; grid-template-columns:7.6em minmax(0,1fr); gap:.6em; align-items:baseline; }
+.uitleg li b{ font-weight:850; white-space:nowrap; }
 .drank__meer{ display:block; font-weight:650; font-stretch:120%; font-size:.72em; letter-spacing:.08em; text-transform:uppercase; color:var(--munt-diep); }
 .drank__uitleg{ display:block; margin-top:.35em; font-size:1.02em; line-height:1.4; }
 .drank__oms{ grid-column:1 / -1; display:grid; grid-template-rows:0fr; transition:grid-template-rows .48s var(--ease); }

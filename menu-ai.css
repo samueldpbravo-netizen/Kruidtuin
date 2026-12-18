@@ -1,5 +1,5 @@
 /* Tab "Op maat" in de huisstijl van Kruidtuin (munt, inkt, duindoorn, papier, Archivo). */
-.demo-band{ background:var(--duindoorn); color:var(--inkt); text-align:center; font-weight:750; font-size:.78rem; letter-spacing:.04em; padding:7px 16px; position:relative; z-index:150; }
+.demo-band{ background:var(--inkt); color:rgba(245,247,243,.72); text-align:center; font-weight:750; font-size:.78rem; letter-spacing:.04em; padding:7px 16px; position:relative; z-index:150; }
 
 .om{ display:grid; gap:40px; }
 @media (min-width:900px){ .om{ grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(36px, 6vw, 96px); align-items:start; } .om__links{ position:sticky; top:28px; } }

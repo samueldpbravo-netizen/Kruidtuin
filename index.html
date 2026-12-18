@@ -254,6 +254,7 @@ main, .voet{ margin-left:var(--rail); }
 a.prak__groot:hover{ text-decoration:underline; }
 .prak__nu{ display:flex; gap:9px; font-weight:750; font-size:1.1rem; line-height:1.3; }
 .dagen{ list-style:none; margin:0; padding:0; display:grid; }
+.dagen li i{ font-style:normal; }
 .dagen li{ display:grid; grid-template-columns:2.6rem minmax(0,1fr); gap:10px; padding:7px 0 6px; border-bottom:1px solid var(--lijn-licht); font-variant-numeric:tabular-nums; }
 .dagen li.is-dicht span{ opacity:.5; }
 .dagen li.is-vandaag{ background:var(--munt); color:var(--inkt); margin-inline:-8px; padding-inline:8px; border-bottom-color:transparent; }
@@ -440,8 +441,11 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 .tabs{ position:relative; }
 .tab{ position:relative; z-index:1; transition:color .3s, background-color .2s; }
 .tab[aria-selected="true"]{ background:transparent !important; color:var(--papier) !important; }
-.menu-uitleg{ margin:0 0 .8em; padding:.6em .8em .55em; background:#E3F1E9; border-left:3px solid var(--munt); font-weight:500; font-size:.72em; line-height:1.45; max-width:62ch; }
-.menu-uitleg b{ font-weight:800; }
+.menu-uitleg{ margin:.2em 0 .8em; padding:.65em .85em .6em; background:#E3F1E9; border-left:3px solid var(--munt); line-height:1.35; max-width:40em; }
+.menu-uitleg__kop{ margin:0 0 .4em; font-weight:650; font-stretch:125%; font-size:.75em; letter-spacing:.1em; text-transform:uppercase; color:#3F8A66; }
+.menu-uitleg ul{ list-style:none; margin:0; padding:0; display:grid; gap:.3em; }
+.menu-uitleg li{ display:grid; grid-template-columns:7.6em minmax(0,1fr); gap:.6em; align-items:baseline; font-weight:500; }
+.menu-uitleg li b{ font-weight:850; white-space:nowrap; }
 a.tab--krudie{ display:flex; align-items:center; justify-content:center; text-decoration:none; line-height:normal; }
 a.tab--krudie:hover{ background:var(--munt); }
 .tabs__duim{ position:absolute; z-index:0; top:0; left:0; height:100%; border-radius:999px; background:var(--inkt); transition:transform .42s cubic-bezier(.2,.8,.2,1), width .42s cubic-bezier(.2,.8,.2,1); pointer-events:none; }
@@ -451,6 +455,29 @@ a.tab--krudie:hover{ background:var(--munt); }
 .tab{ text-align:center; }
 @media (max-width:699px){ .kaart__kop .tabs{ width:100%; } .tab{ padding:9px 2px 8px; font-size:.8rem; } }
 /* ===== EINDE ECHTE KAART ===== */
+/* gsm: de kaart groeit mee met de inhoud (geen kleine letters om alles op één scherm te krijgen) */
+@media (max-width:999px){
+  .papier{ height:auto !important; font-size:calc(13.5px * var(--s)); }
+  .menu-uitleg{ font-size:1.12em; }
+  .papier__voet{ font-size:.95em; font-weight:600; }
+  .papier--menu .prijs .label{ font-size:.82em; }
+  .papier__info{ font-size:.68em; }
+  .menu-noot{ font-size:.95em; } .menu-allergie{ font-size:.9em; }
+  .papier--drank .drank-groep li p{ font-size:.95em; } .papier--drank .r .p{ font-size:.9em; }
+  .kaart__onder{ font-size:1rem; }
+  .punten{ font-size:1rem; }
+  .voet__rij{ font-size:1rem; }
+}
+/* openingsuren: lunch en diner in twee kolommen */
+.dagen__kop{ border-bottom:0 !important; padding-bottom:0 !important; }
+.dagen__kop span{ font-weight:650; font-stretch:125%; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; opacity:.7 !important; }
+.dagen li > span{ display:grid; grid-template-columns:repeat(2, minmax(0, max-content)); column-gap:1.6em; }
+.dagen li.is-dicht > span{ display:block; }
+/* voet: het groen loopt door tot onderaan, het woord Kruidtuin staat er helemaal op */
+html{ background:var(--munt); }
+@media (max-width:999px){ body{ padding-bottom:0 !important; } .voet{ padding-bottom:calc(58px + env(safe-area-inset-bottom, 0px)); } }
+.voet__merk{ line-height:.86 !important; transform:none !important; padding-bottom:.06em; font-size:clamp(3.2rem, 16.4vw, 19rem) !important; }
+.papier--menu .prijs b{ white-space:nowrap; }
 </style>
 <link rel="stylesheet" href="menu-ai.css">
 <script>
@@ -538,14 +565,14 @@ a.tab--krudie:hover{ background:var(--munt); }
       <div class="paneel" role="tabpanel" id="p-lunch" aria-labelledby="tab-lunch">
         <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Lunch</h3><p class="papier__info"><span class="papier__uren"><span><b>Lunch</b> 12:00 – 14:00</span><span><b>Diner</b> 19:00 – 21:30</span></span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
           <ol class="gangen"><li class="gang"><span class="gang__nr">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span><span class="gerecht__komma">, </span><span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr">2</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span><span class="gerecht__komma">, </span><span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr">3</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span><span class="gerecht__komma">, </span><span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">chutney en brood</span> <span class="gerecht__extra">+€8,0</span></p></div></div></li></ol>
-          <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>€49,0</b><span class="label">drie gangen</span></p><p class="prijs"><b>€65,0</b><span class="label">vier gangen</span></p><p class="prijs prijs--extra"><b>+€14,0</b><span class="label">supplement voor kaas én dessert</span></p></div><p class="menu-uitleg"><b>Hoe werkt het?</b> Kies per gang één gerecht: dan zijn het 3 gangen. Neem je bij gang 2 allebei, dan zijn het 4 gangen. Kaas in plaats van ijs: + €8. Kaas én ijs: + €14.</p><p class="menu-noot">Wij serveren aangepaste wijntjes per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en -intoleranties</p></div>
+          <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>€49,0</b><span class="label">drie gangen</span></p><p class="prijs"><b>€65,0</b><span class="label">vier gangen</span></p><p class="prijs prijs--extra"><b>+€14,0</b><span class="label">supplement voor kaas én dessert</span></p></div><div class="menu-uitleg"><p class="menu-uitleg__kop">Hoe werkt het?</p><ul><li><b>3 gangen · €49</b><span>Bij elke gang kies je één gerecht.</span></li><li><b>4 gangen · €65</b><span>Bij gang 2 krijg je de vis én het vlees.</span></li><li><b>Dessert</b><span>IJs, of kaas (+ €8), of allebei (+ €14).</span></li></ul></div><p class="menu-noot">Wij serveren aangepaste wijntjes per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en -intoleranties</p></div>
         </div>
         <p class="kaart__onder">Vegetariër of zwanger? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu. Lactosevrije en vegan menu's bieden we niet aan.</p>
       </div>
       <div class="paneel" role="tabpanel" id="p-diner" aria-labelledby="tab-diner" hidden>
         <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Diner</h3><p class="papier__info"><span class="papier__uren"><span><b>Lunch</b> 12:00 – 14:00</span><span><b>Diner</b> 19:00 – 21:30</span></span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
           <ol class="gangen"><li class="gang"><span class="gang__nr">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span><span class="gerecht__komma">, </span><span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr">2</span><div><div class="gerecht" data-tags="rund rauw" data-soort="vlees"><p><span class="gerecht__hoofd">Tartaar van rundsbavette</span><span class="gerecht__komma">, </span><span class="gerecht__rest">duindoornbes, wortel, zonnebloempit</span></p></div></div></li><li class="gang"><span class="gang__nr">3</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span><span class="gerecht__komma">, </span><span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div></div></li><li class="gang"><span class="gang__nr">4</span><div><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr">5</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span><span class="gerecht__komma">, </span><span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">chutney, brood</span> <span class="gerecht__extra">+€8,0</span></p></div></div></li></ol>
-          <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>€79,0</b><span class="label">vijf gangen</span></p><p class="prijs prijs--extra"><b>+€14,0</b><span class="label">supplement voor kaas én dessert</span></p></div><p class="menu-uitleg"><b>Hoe werkt het?</b> Je krijgt alle 5 gangen. Bij gang 5 kies je ijs of kaas (kaas: + €8). Kaas én ijs: + €14.</p><p class="menu-noot">Wij kunnen wijnsuggesties serveren per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en -intoleranties</p></div>
+          <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>€79,0</b><span class="label">vijf gangen</span></p><p class="prijs prijs--extra"><b>+€14,0</b><span class="label">supplement voor kaas én dessert</span></p></div><div class="menu-uitleg"><p class="menu-uitleg__kop">Hoe werkt het?</p><ul><li><b>5 gangen · €79</b><span>Je krijgt alles, je hoeft niets te kiezen.</span></li><li><b>Dessert</b><span>IJs, of kaas (+ €8), of allebei (+ €14).</span></li></ul></div><p class="menu-noot">Wij kunnen wijnsuggesties serveren per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en -intoleranties</p></div>
         </div>
         <p class="kaart__onder">Vegetariër of zwanger? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu. Lactosevrije en vegan menu's bieden we niet aan.</p>
       </div>
@@ -582,12 +609,13 @@ a.tab--krudie:hover{ background:var(--munt); }
           <h3 class="label">Openingsuren</h3>
           <p class="prak__nu" data-status-houder><span class="dot"></span><span data-status-lang>Open op dinsdag, woensdag, vrijdag en zaterdag.</span></p>
           <ul class="dagen">
+            <li class="dagen__kop" aria-hidden="true"><b></b><span><i>Lunch</i><i>Diner</i></span></li>
             <li data-dag="1"><b>Ma</b><span>dicht</span></li>
-            <li data-dag="2"><b>Di</b><span>12:00 – 14:00 · 19:00 – 21:30</span></li>
-            <li data-dag="3"><b>Wo</b><span>12:00 – 14:00 · 19:00 – 21:30</span></li>
+            <li data-dag="2"><b>Di</b><span><i>12:00 – 14:00</i><i>19:00 – 21:30</i></span></li>
+            <li data-dag="3"><b>Wo</b><span><i>12:00 – 14:00</i><i>19:00 – 21:30</i></span></li>
             <li data-dag="4"><b>Do</b><span>dicht</span></li>
-            <li data-dag="5"><b>Vr</b><span>12:00 – 14:00 · 19:00 – 21:30</span></li>
-            <li data-dag="6"><b>Za</b><span>12:00 – 14:00 · 19:00 – 21:30</span></li>
+            <li data-dag="5"><b>Vr</b><span><i>12:00 – 14:00</i><i>19:00 – 21:30</i></span></li>
+            <li data-dag="6"><b>Za</b><span><i>12:00 – 14:00</i><i>19:00 – 21:30</i></span></li>
             <li data-dag="0"><b>Zo</b><span>dicht</span></li>
           </ul>
         </div>
@@ -596,9 +624,10 @@ a.tab--krudie:hover{ background:var(--munt); }
           <a class="prak__groot" href="tel:+3293119989">09 311 99 89</a>
           <a class="lnk" href="mailto:info@kruidtuingent.be">info@kruidtuingent.be</a>
           <ul class="punten">
-            <li>Vanaf 7 personen: bel of mail.</li>
-            <li>Toch niet of met minder? Verwittig ons op tijd, anders rekenen we het menu aan.</li>
-            <li>Privé vanaf 20 personen: di en wo, op vr en za enkel 's middags.</li>
+            <li><b>1 tot 6 personen:</b> reserveer door te bellen.</li>
+            <li><b>7 personen of meer:</b> bel of mail, dan regelen we het samen.</li>
+            <li><b>Kan je toch niet komen, of met minder?</b> Laat het ons op tijd weten, anders rekenen we het menu aan.</li>
+            <li><b>Het hele restaurant voor jullie</b> kan vanaf 20 personen: op di en wo, op vr en za enkel 's middags.</li>
           </ul>
         </div>
         <div class="prak__blok" id="adres">
@@ -809,7 +838,7 @@ a.tab--krudie:hover{ background:var(--munt); }
     $$("[data-status-lang]").forEach(el => { el.textContent = s.lang; });
     $$("[data-status-houder]").forEach(el => el.classList.toggle("is-open", s.open));
     const { dag } = nuInGent();
-    $$(".dagen li").forEach(li => {
+    $$(".dagen li[data-dag]").forEach(li => {
       li.classList.toggle("is-vandaag", Number(li.dataset.dag) === dag);
       li.classList.toggle("is-dicht", !OPEN_DAGEN[Number(li.dataset.dag)]);
     });

@@ -42,8 +42,8 @@
       intro: "Hallo! Ik ben Krudie, de AI-hulp van Kruidtuin.",
       welkom: ["Hallo! Ik ben Krudie 🌿 Ik ben geen mens, maar een AI: een computerhulp die de kaart kent.", "Typ hieronder je vraag of tik op een knop. Bijvoorbeeld: \"Ik eet geen vis\". Dan pas ik de kaart aan."],
       hoe: "Hoe werkt het?",
-      uitleg: { lunch: "Kies per gang één gerecht: dan zijn het 3 gangen. Neem je bij gang 2 allebei, dan zijn het 4 gangen. Kaas in plaats van ijs: + €8. Kaas én ijs: + €14.",
-        diner: "Je krijgt alle 5 gangen. Bij gang 5 kies je ijs of kaas (kaas: + €8). Kaas én ijs: + €14." },
+      uitleg: { lunch: [["3 gangen · €49", "Bij elke gang kies je één gerecht."], ["4 gangen · €65", "Bij gang 2 krijg je de vis én het vlees."], ["Dessert", "IJs, of kaas (+ €8), of allebei (+ €14)."]],
+        diner: [["5 gangen · €79", "Je krijgt alles, je hoeft niets te kiezen."], ["Dessert", "IJs, of kaas (+ €8), of allebei (+ €14)."]] },
       terug: "Welkom terug! Wat wil je nog weten?",
       denkt: "denkt na…", status: "AI-hulp van Kruidtuin", statusSlim: "✦ Slimme modus aan",
       titel: "Wat eten we vandaag?", titelOpMaat: "Jouw kaart op maat", kaartNu: "De kaart", kaartJij: "Jouw kaart",
@@ -72,8 +72,8 @@
       intro: "Hi! I'm Krudie, Kruidtuin's AI helper.",
       welkom: ["Hi! I'm Krudie 🌿 I'm not a person but an AI: a computer helper that knows the menu.", "Type your question below or tap a button. For example: \"I don't eat fish\". Then I'll adapt the menu."],
       hoe: "How does it work?",
-      uitleg: { lunch: "Pick one dish per course: that's 3 courses. Take both at course 2 and it's 4 courses. Cheese instead of ice cream: + €8. Cheese and ice cream: + €14.",
-        diner: "You get all 5 courses. At course 5 you pick ice cream or cheese (cheese: + €8). Cheese and ice cream: + €14." },
+      uitleg: { lunch: [["3 courses · €49", "Pick one dish per course."], ["4 courses · €65", "At course 2 you get both the fish and the meat."], ["Dessert", "Ice cream, or cheese (+ €8), or both (+ €14)."]],
+        diner: [["5 courses · €79", "You get everything, no need to choose."], ["Dessert", "Ice cream, or cheese (+ €8), or both (+ €14)."]] },
       terug: "Welcome back! What else would you like to know?",
       denkt: "thinking…", status: "Kruidtuin's AI helper", statusSlim: "✦ Smart mode on",
       titel: "What are we eating today?", titelOpMaat: "Your menu, tailored", kaartNu: "The menu", kaartJij: "Your menu",
@@ -315,7 +315,8 @@
       const r = el("p", "prijs"); const bed = el("span", null, x.extra ? "+ " : ""); bed.append(el("i", "eur", "€"), x.bedrag.toFixed(1).replace(".", ",")); r.append(bed, el("b", null, x.label)); voet.append(r);
     });
     sec.append(voet);
-    const uitleg = t().uitleg[m.moment]; if (uitleg) { const u = el("p", "uitleg"); u.append(el("b", null, t().hoe), " " + uitleg); sec.append(u); }
+    const uitleg = t().uitleg[m.moment];
+    if (uitleg) { const u = el("div", "uitleg"); u.append(el("p", "uitleg__kop", t().hoe)); const ul = el("ul"); uitleg.forEach(([k, v]) => { const li = el("li"); li.append(el("b", null, k), el("span", null, v)); ul.append(li); }); u.append(ul); sec.append(u); }
     if (metStatus) sec.append(el("p", "kaart__noot", t().noot));
   }
 

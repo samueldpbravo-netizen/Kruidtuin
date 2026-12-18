@@ -52,7 +52,7 @@
     { id: "adres", re: /\b(adres|waar (zijn|ligt|zit) (jullie|het restaurant|kruidtuin)|route|address|where are you|where is (it|the restaurant)|bus|tram|trein|station)\b/ },
     { id: "parking", re: /\b(parkeer\w*|parking|auto parkeren|car park)\b/ },
     { id: "tuin", re: /\b(tuin|terras|buiten (zitten|eten)|garden|terrace|outside)\b/ },
-    { id: "groep", re: /\b(groep|groot gezelschap|feest|verjaardag|bedrijfsfeest|privatiseren|privé|prive|group|party|private|birthday)\b/ },
+    { id: "groep", re: /\b(groep|groot gezelschap|bedrijfsfeest|privatiseren|privé|prive|group|private|met (zijn|ons) (\d+|tien|twaalf|twintig))\b/ },
     { id: "contact", re: /\b(telefoon|telefoonnummer|nummer|mail|e ?mail|contact|phone|call|email)\b/ },
     { id: "toilet", re: /\b(wc|toilet\w*|plee|restroom|bathroom|lavabo|sanitair)\b/ },
     { id: "wifi", re: /\b(wifi|wi fi|internet|wachtwoord|password|netwerk)\b/ },
@@ -66,7 +66,27 @@
     { id: "weer", re: /\b(het weer|wat voor weer|regent|regen|zonnig|weather|rain|raining)\b/ },
     { id: "chef", re: /\b(chef|kok|koks|wie kookt|keukenteam|cook)\b/ },
     { id: "leeftijd", re: /\b(hoe oud ben|how old are you)\b/ },
-    { id: "verhaal", re: /\b(over kruidtuin|wat is kruidtuin|vertel (iets )?over|concept|seizoen\w*|lokaal|local|about the restaurant)\b/ }
+    { id: "verhaal", re: /\b(over kruidtuin|wat is kruidtuin|vertel (iets )?over (kruidtuin|het restaurant|jullie)|concept|seizoen\w*|lokaal|local|about the restaurant)\b/ },
+    { id: "pairing", re: /\b(wijnarrangement|wijnpairing|pairing|wijn per gerecht|wijntjes per gerecht|wijnen per gerecht|aangepaste wijn\w*|wijnsuggestie\w*|wine pairing|matching wines?)\b/ },
+    { id: "duur", re: /\b(hoe ?lang (duurt|zit|zitten|eten|ben je bezig)|duurt (het|de lunch|het diner|het menu|dat) lang|how long (does|will|is|do))\b/ },
+    { id: "hond", re: /\b(hond|honden|hondje|dog|dogs|huisdier\w*)\b/ },
+    { id: "toegang", re: /\b(rolstoel\w*|toegankelijk\w*|trappen|trap|lift|mindervalide|rollator|wheelchair|accessible|stairs)\b/ },
+    { id: "bon", re: /\b(cadeaubon\w*|waardebon\w*|geschenkbon\w*|cadeau ?kaart|gift ?cards?|vouchers?)\b/ },
+    { id: "afhalen", re: /\b(afhalen|afhaal|meenemen|take ?away|takeaway|leveren|levering|delivery|thuis ?bezorg\w*|doggy ?bag)\b/ },
+    { id: "kleding", re: /\b(dresscode|dress code|kledij|wat (moet|zal) ik aan(doen|trekken)?|aankleden|what (to|should i) wear)\b/ },
+    { id: "roken", re: /\b(roken|sigaret\w*|vapen|smoke|smoking)\b/ },
+    { id: "bestellen", re: /\b(bestellen|bestelling|ik wil (graag )?(het|de|een) (menu|lunch|diner)|can i order|place an order|to order)\b/ },
+    { id: "aanrader", re: /\b(wat raad (je|jij) (mij )?aan|aanrader\w*|aanraden|wat is (het )?lekker(st)?|wat moet ik nemen|wat zou (je|jij) nemen|specialiteit\w*|recommend\w*|what should i (take|order|get|have)|best dish)\b/ },
+    { id: "honger", re: /\b(porties?|grote honger|veel honger|genoeg (eten|te eten)|word ik (genoeg )?vol|genoeg vol|zat worden|is het veel|portions?|very hungry|enough food)\b/ },
+    { id: "vieren", re: /\b(verjaardag|jarig|verjaart|feestje|jubileum|iets te vieren|vieren|feest|party|taart|kaarsje|anniversary|birthday|celebrat\w*)\b/ },
+    { id: "fooi", re: /\b(fooi|drinkgeld|tipping|do (i|we|you) tip|tip the)\b/ },
+    { id: "klacht", re: /\b(duurt (zo )?lang|lang wachten|wachten al|komt niet|nog niet gekregen|klacht|klagen|vergeten|complain\w*|still waiting|taking (so )?long)\b/ },
+    { id: "herkomst", re: /\b(waar komt|herkomst|afkomstig|bio|biologisch|organic|where (does|do) .* come from)\b/ },
+    { id: "taal", re: /\b(spreek (je|jij)|welke talen|in het (engels|frans)|french|do you speak|parlez|spreek je engels)\b/ },
+    { id: "privacy", re: /\b(onthoud (je|jij)|bewaar (je|jij)|privacy|mijn gegevens|luister (je|jij) mee|do you (store|save|remember|keep))\b/ },
+    { id: "spullen", re: /\b(jas|jassen|vestiaire|garderobe|oplader|opladen|stopcontact|batterij|charger|coat|cloakroom|kinderwagen|buggy)\b/ },
+    { id: "plaats", re: /\b(nog plaats|vrije tafel|plaats vrij|is het vol|volzet|walk ?in|zonder reservatie|binnenlopen|table (free|available))\b/ },
+    { id: "uitlegVraag", re: /^(uitleg|meer uitleg|leg (eens |het |dat )?uit|wat bedoel (je|jij)( daarmee)?|ik snap (het|dat) niet|ik begrijp (het|dat) niet|explain|what do you mean|i don'?t understand)\??$/ }
   ];
   const GANG = [
     { id: "voorgerecht", re: /\b(voorgerecht|voorgerechten|eerste gang|starter|appetizer|entree)\b/ },
@@ -84,6 +104,63 @@
     for (let i = 0; i < 7; i++) if (DAGWOORD[i].some(w => new RegExp("\\b" + w + "s?\\b").test(z))) return { dag: i, plus: (i - n.dag + 7) % 7, genoemd: true };
     for (const w of WANNEER) if (w.re.test(z)) return { dag: (n.dag + w.plus) % 7, plus: w.plus, genoemd: true };
     return null;
+  }
+
+  /* ---------- woorden van de kaart uitgelegd (algemene kennis, geen beloftes over het restaurant) ---------- */
+  const WOORD = [
+    [["bearnaise"], "Béarnaise", "een warme saus van eidooier en boter, met dragon en sjalot.", "a warm sauce of egg yolk and butter, with tarragon and shallot."],
+    [["frangipane"], "Frangipane", "een zachte amandelcrème, gebakken als vulling.", "a soft almond cream, baked as a filling."],
+    [["viltwier"], "Viltwier", "een zacht groen zeewier met een frisse, zilte smaak.", "a soft green seaweed with a fresh, briny taste."],
+    [["knolselder"], "Knolselder", "de knol van de selder: zacht en een beetje nootachtig.", "celeriac: the root of celery, soft and slightly nutty."],
+    [["pommes anna"], "Pommes Anna", "dunne plakjes aardappel in laagjes met boter, krokant gebakken.", "thin slices of potato layered with butter and baked until crisp."],
+    [["coquille", "coquilles", "sint jakobsschelp", "scallop"], "Coquille", "een sint-jakobsschelp: zachte, licht zoete schelpvrucht.", "a scallop: a soft, slightly sweet shellfish."],
+    [["vlaswijting", "pollak"], "Vlaswijting", "een witte zeevis met stevig, mager vlees.", "pollack, a white sea fish with firm, lean flesh."],
+    [["parelhoen", "guinea fowl"], "Parelhoen", "gevogelte, zoals kip maar met meer smaak.", "guinea fowl: poultry like chicken, with more flavour."],
+    [["tartaar", "tartare"], "Tartaar", "fijngesneden rauw vlees, koud geserveerd.", "finely chopped raw meat, served cold."],
+    [["bavette", "rundsbavette"], "Bavette", "een smaakvol, mals stuk rundvlees uit de buik.", "a flavourful, tender cut of beef from the belly (flank)."],
+    [["duindoornbes", "duindoorn", "duindoornbessen"], "Duindoornbes", "kleine oranje bessen, fris en zuur.", "sea buckthorn: small orange berries, fresh and sour."],
+    [["cox appel", "cox"], "Cox appel", "een zoetzure appelsoort.", "a sweet-sour apple variety."],
+    [["veenbes", "veenbessen", "cranberry"], "Veenbes", "een cranberry: een kleine rode, zure bes.", "a cranberry: a small red, sour berry."],
+    [["chutney"], "Chutney", "een zoetzure confituur van fruit of groenten met kruiden, lekker bij kaas.", "a sweet-sour jam of fruit or vegetables with spices, lovely with cheese."],
+    [["witlof", "witloof"], "Witlof", "witloof: een licht bittere Belgische groente.", "Belgian endive: a slightly bitter vegetable."],
+    [["rozemarijn"], "Rozemarijn", "een kruid met een frisse, harsige geur; hier in het ijs.", "rosemary, a herb with a fresh, piney scent; here in the ice cream."],
+    [["cremant"], "Crémant", "een Franse bubbelwijn, gemaakt zoals champagne maar van buiten de Champagnestreek.", "a French sparkling wine, made like champagne but from outside the Champagne region."],
+    [["sur lattes"], "Sur lattes", "de tijd dat een bubbelwijn liggend op de gist rijpt. Hoe langer, hoe fijner de bubbels.", "the time a sparkling wine ages lying on its yeast. The longer, the finer the bubbles."],
+    [["dosage"], "Dosage", "het beetje suiker dat op het einde in een bubbelwijn gaat. Lage dosage = droger.", "the bit of sugar added at the end to a sparkling wine. Low dosage = drier."],
+    [["brut nature", "zero dosage"], "Brut nature", "bubbels zonder toegevoegde suiker: heel droog.", "bubbles with no added sugar: very dry."],
+    [["extra brut"], "Extra brut", "bubbels met heel weinig suiker: droger dan brut.", "bubbles with very little sugar: drier than brut."],
+    [["brut"], "Brut", "droge bubbels.", "dry bubbles."],
+    [["pet nat", "petillant naturel"], "Pet nat", "een natuurlijk licht bruisende wijn, vaak een beetje troebel.", "a naturally lightly sparkling wine, often a bit cloudy."],
+    [["vermout", "vermouth"], "Vermout", "een wijn met kruiden, een beetje sterker, gedronken als aperitief.", "a wine with herbs, a bit stronger, drunk as an aperitif."],
+    [["porto", "port"], "Porto", "een versterkte wijn uit Portugal. Tawny is rood en zacht-zoet, wit is droger.", "a fortified wine from Portugal. Tawny is red and mellow-sweet, white is drier."],
+    [["sherry", "fino"], "Sherry fino", "een droge, lichte versterkte wijn uit Spanje.", "a dry, light fortified wine from Spain."],
+    [["cynar"], "Cynar", "een bittere Italiaanse likeur met artisjok.", "a bitter Italian liqueur made with artichoke."],
+    [["pastis"], "Pastis", "een anijsdrank uit Zuid-Frankrijk, je drinkt hem met water.", "an aniseed drink from the south of France, drunk with water."],
+    [["picon"], "Picon vin blanc", "witte wijn met Picon, een bittere sinaasappellikeur.", "white wine with Picon, a bitter orange liqueur."],
+    [["negroni"], "Negroni", "een cocktail van gin, rode vermout en Campari: bitter en sterk.", "a cocktail of gin, red vermouth and Campari: bitter and strong."],
+    [["spritz", "cherry spritz"], "Cherry Spritz", "de huisgemaakte cocktail van Kruidtuin: zomerkersen, vodka en bubbels.", "Kruidtuin's homemade cocktail: summer cherries, vodka and bubbles."],
+    [["kombucha"], "Kombucha", "gefermenteerde thee: licht bruisend, fris-zuur en zonder alcohol.", "fermented tea: lightly fizzy, fresh and sour, alcohol-free."],
+    [["natuurwijn", "natuurwijnen", "natuurrose", "natural wine"], "Natuurwijn", "wijn gemaakt met zo weinig mogelijk toevoegingen.", "wine made with as few additions as possible."],
+    [["amfoor", "amphora"], "Amfoor", "een grote kruik van klei waarin de wijn rijpt.", "a large clay jar in which the wine ages."],
+    [["tannine", "tannines", "tannins"], "Tannine", "het droge, stroeve gevoel van rode wijn op je tong.", "the dry, grippy feeling red wine leaves on your tongue."],
+    [["mineraal", "mineraliteit", "minerale"], "Mineraal", "een frisse, een beetje 'steenachtige' smaak in wijn.", "a fresh, slightly 'stony' taste in wine."],
+    [["geuze"], "Geuze", "een Belgisch zuur bier, een mengsel van jonge en oude lambiek.", "a sour Belgian beer, a blend of young and old lambic."],
+    [["sangiovese"], "Sangiovese", "de druif van de Chianti: rood fruit en frisse zuren.", "the Chianti grape: red fruit and fresh acidity."],
+    [["gamay"], "Gamay", "de druif van de Beaujolais: licht, sappig en fruitig.", "the Beaujolais grape: light, juicy and fruity."],
+    [["chenin"], "Chenin", "een witte druif uit de Loire: fris, met appel en honing.", "a white Loire grape: fresh, with apple and honey."],
+    [["pinot noir"], "Pinot noir", "een rode druif voor lichte, elegante wijn.", "a red grape for light, elegant wine."],
+    [["chardonnay"], "Chardonnay", "een witte druif, van fris tot vol en romig.", "a white grape, from fresh to full and creamy."],
+    [["grenache"], "Grenache", "een rode druif uit het zuiden: zacht en fruitig.", "a red grape from the south: soft and fruity."],
+    [["en of", "and or"], "En/of", "je mag één van de twee kiezen, of allebei nemen.", "you may choose one of the two, or take both."],
+    [["supplement"], "Supplement", "wat je extra betaalt bovenop de menuprijs.", "what you pay extra on top of the menu price."],
+    [["gang", "gangen"], "Een gang", "één gerecht in een menu. Na elke gang komt de volgende.", "one dish in a menu, served one after another."]
+  ];
+  const eu = p => String(p).replace(".", ",");
+  function zoekWoorden(z) {
+    const gevonden = [];
+    WOORD.forEach(w => { if (w[0].some(k => new RegExp("\\b" + k + "\\b").test(z))) gevonden.push(w); });
+    // "extra brut" en "brut nature" zijn meer specifiek dan "brut"
+    return gevonden.filter(w => !(w[1] === "Brut" && gevonden.some(x => x[1] === "Extra brut" || x[1] === "Brut nature")) && !(w[1] === "Een gang" && gevonden.length > 1)).slice(0, 2);
   }
 
   /* ---------- zinnen ---------- */
@@ -105,7 +182,7 @@
       feest: "Op feestdagen is er 's middags enkel de viergangenlunch.",
       kinderen: () => kies(["Een apart kindermenu staat niet op de kaart: de keuken werkt met een vast menu. Vraag het gerust aan het personeel, zij kijken samen met de keuken wat er kan voor de kleintjes.", "Er is geen kindermenu op de kaart, want Kruidtuin kookt een vast menu. Vraag het even aan het personeel: zij overleggen met de keuken wat er voor je kind kan."]),
       reserveren: "Je bent er al, dus je tafel is geregeld 😊 Wil je een volgende keer terugkomen? Vraag het aan het personeel of bel 09 311 99 89.",
-      prijs: "Lunch: drie gangen 49, vier gangen 65. Diner: vijf gangen 79. Kaas en dessert samen: +14. Alles staat onderaan de kaart.",
+      prijs: "Lunch: 3 gangen €49, 4 gangen €65. Diner: 5 gangen €79. Kaas in plaats van ijs: + €8, kaas én ijs: + €14.",
       adres: "Je zit bij Kruidtuin, Kortrijksesteenweg 27, 9000 Gent. Op wandelafstand van het centrum, net buiten de lage-emissiezone.",
       parking: "In de buurt is veel parkeerplaats, en je staat net buiten de lage-emissiezone.",
       tuin: "Achteraan ligt een tuin. Vraag het personeel of er buiten plaats is.",
@@ -113,13 +190,12 @@
       contact: "Bel 09 311 99 89 of mail info@kruidtuingent.be.",
       toilet: "Dat zegt het personeel je in één seconde, vraag het gerust 😊",
       wifi: "Voor de wifi vraag je het best even aan het personeel.",
-      betalen: "Afrekenen doe je bij het personeel. Vraag hen gerust welke betaalmanieren kunnen.",
+      betalen: "Afrekenen doe je bij het personeel. Betalen kan contactloos, ook met Apple Pay.",
       ober: "Steek gerust even je hand op, het personeel komt meteen naar je toe.",
-      werking: { lunch: "Bij de lunch kies je per gang één gerecht: dat is het menu van 3 gangen (€49). Staat er \"en/of\", dan mag je ook allebei nemen: neem je bij gang 2 de vis én het vlees, dan heb je 4 gangen (€65). Kaas in plaats van ijs kost € 8 extra, kaas én ijs € 14 extra.",
-        diner: "Bij het diner krijg je alle 5 gangen (€79), je hoeft niets te kiezen. Enkel bij de laatste gang kies je ijs of kaas: kaas kost € 8 extra, kaas én ijs samen € 14 extra." },
+      werking: { lunch: "Lunch: je kiest zelf. 3 gangen (€49): bij elke gang één gerecht. 4 gangen (€65): bij gang 2 krijg je de vis én het vlees. Dessert: ijs, of kaas (+ €8), of allebei (+ €14).", diner: "Diner: je krijgt alle 5 gangen (€79) en hoeft niets te kiezen. Dessert: ijs, of kaas (+ €8), of allebei (+ €14)." },
       wie: "Ik ben Krudie, de AI-hulp van Kruidtuin 🌿 Ik ben geen mens: ik ken de kaart, de dranken en het restaurant, en ik draai gewoon op je eigen gsm. Voor alles wat ik niet weet, is het personeel er.",
       naam: "Ik heet Krudie, naar de kruidentuin 🌿",
-      kan: "Ik pas de kaart aan aan je dieet of allergie, zoek een drank die past, vertel wat er in een gerecht zit, en weet hoe laat het is en wanneer we open zijn. Probeer maar: \"Ik eet geen vis\" of \"Wat is het dessert?\"",
+      kan: "Ik pas de kaart aan aan je dieet of allergie, leg uit hoe het menu werkt en wat een woord op de kaart betekent, zoek een drank die past en ken de uren en prijzen. Probeer maar: \"Ik eet geen vis\", \"Wat is béarnaise?\" of \"Hoe werkt het menu?\"",
       hoegaat: () => kies(["Heel goed, dank je! Mijn blaadjes staan recht 🌿 En met jou? Waarmee kan ik helpen?", "Prima, dank je! Klaar om je te helpen met de kaart."]),
       grap: () => kies(["Waarom is basilicum nooit gestrest? Omdat het altijd thijm heeft. 🌿", "Wat zegt de ene kruid tegen de andere? \"Ik peter-selie altijd om jou!\" 🌱", "Ik zou een grap over sla maken, maar die is een beetje te slap. 🥬"]),
       weer: "Naar buiten kijken kan ik niet, maar binnen is het altijd goed weer 😊",
@@ -131,6 +207,30 @@
       bevat: a => `Bevat vermoedelijk: ${a}.`,
       gang: (wat, mo, lijst) => `${wat} bij ${mo === "lunch" ? "de lunch" : "het diner"}: ${lijst}.`,
       gangNamen: { voorgerecht: "Het voorgerecht", hoofdgerecht: "Het hoofdgerecht", dessert: "Het dessert", kaas: "De kaas" },
+      pairing: "Ja: bij de lunch serveren we aangepaste wijntjes per gerecht, bij het diner wijnsuggesties per gerecht. Vraag het personeel naar de prijs.",
+      duur: "Een exacte tijd staat niet op de kaart. Moet je op een bepaald uur weg? Zeg het aan het personeel, dan houdt de keuken er rekening mee.",
+      hond: "Of je hond mee mag, vraag je het best even aan het personeel.",
+      toegang: "Dat vraag je het best even aan het personeel of via 09 311 99 89: zij helpen je graag binnen en aan tafel.",
+      bon: "Voor een cadeaubon vraag je het personeel, of bel 09 311 99 89.",
+      afhalen: "Kruidtuin kookt om hier te eten: afhalen of leveren staat niet op de kaart. Wil je iets meenemen van je bord? Vraag het gerust aan het personeel.",
+      kleding: "Op de site staat geen dresscode. Twijfel je? Bel even 09 311 99 89.",
+      roken: "Binnen roken mag niet in Belgische restaurants. Vraag het personeel waar je buiten even kan.",
+      bestellen: "Bestellen doe je bij het personeel. Ik help je wel kiezen: vraag me wat er in een gerecht zit of welke wijn past.",
+      aanrader: "Proef je graag alles? Neem bij de lunch 4 gangen: dan krijg je de vis én het parelhoen. Op de drankkaart staat de Cherry Spritz als aanrader: huisgemaakt met kersen, vodka en bubbels.",
+      honger: "Het is een menu van kleinere gerechten na elkaar. Met grote honger neem je bij de lunch 4 gangen, of het diner van 5 gangen.",
+      vieren: "Iets te vieren? Leuk! Zeg het aan het personeel, dan kijken zij wat er kan.",
+      fooi: "Fooi is in België niet verplicht. Was het lekker, dan wordt een klein extraatje altijd gewaardeerd.",
+      klacht: "Vervelend! Zeg het meteen aan het personeel, zij lossen het graag voor je op.",
+      herkomst: "De keuken werkt met verse producten van lokale kweek, volgens het seizoen. Wil je weten waar iets precies vandaan komt? Vraag het personeel.",
+      taal: "Ik spreek Nederlands en Engels. Schrijf gewoon in een van de twee.",
+      privacy: "Ik onthoud je wensen alleen tijdens dit gesprek, op je eigen gsm. Ik stuur niets door en ik ken je naam niet.",
+      spullen: "Vraag het even aan het personeel, zij helpen je graag.",
+      plaats: "Of er nu nog een tafel vrij is, weet het personeel. Een volgende keer kan je reserveren via 09 311 99 89.",
+      uitlegVraag: "Waarover wil je uitleg? Typ bijvoorbeeld: \"Hoe werkt het menu?\", \"Wat is béarnaise?\" of \"Wat is een crémant?\"",
+      term: (woord, uitleg) => `${woord}: ${uitleg}`,
+      geenKoffie: "Koffie of thee staat niet op de drankkaart van de site. Vraag het gerust aan het personeel.",
+      geenWater: "Water staat niet op de drankkaart van de site. Vraag het personeel naar plat of bruisend water.",
+      drankGevonden: l => `Op de drankkaart: ${l}.`,
       lunch: "lunch", diner: "diner", of: " of ", geenKaas: "Kaas staat nu niet apart op de kaart. Vraag het gerust aan het personeel."
     },
     en: {
@@ -149,7 +249,7 @@
       feest: "On public holidays there's only the four-course lunch at noon.",
       kinderen: "There's no separate kids' menu: the kitchen works with a set menu. Just ask the staff, they'll check with the kitchen what's possible for little ones.",
       reserveren: "You're already here, so your table is sorted 😊 Want to come back another time? Ask the staff or call 09 311 99 89.",
-      prijs: "Lunch: three courses 49, four courses 65. Dinner: five courses 79. Cheese and dessert: +14. It's all at the bottom of the menu.",
+      prijs: "Lunch: 3 courses €49, 4 courses €65. Dinner: 5 courses €79. Cheese instead of ice cream: + €8, cheese and ice cream: + €14.",
       adres: "You're at Kruidtuin, Kortrijksesteenweg 27, 9000 Ghent. Walking distance from the centre, just outside the low-emission zone.",
       parking: "There's plenty of parking nearby, just outside the low-emission zone.",
       tuin: "There's a garden at the back. Ask the staff if there's room outside.",
@@ -157,10 +257,9 @@
       contact: "Call 09 311 99 89 or email info@kruidtuingent.be.",
       toilet: "The staff will point you there in a second, just ask 😊",
       wifi: "For the wifi, best ask the staff.",
-      betalen: "You pay with the staff. Ask them which payment methods work.",
+      betalen: "You pay with the staff. Contactless works, Apple Pay too.",
       ober: "Just raise your hand, the staff will come right over.",
-      werking: { lunch: "At lunch you pick one dish per course: that's the 3-course menu (€49). Where it says \"and/or\", you may take both: fish and meat at course 2 makes 4 courses (€65). Cheese instead of ice cream is € 8 extra, cheese and ice cream € 14 extra.",
-        diner: "At dinner you get all 5 courses (€79), no need to choose. Only at the last course you pick ice cream or cheese: cheese is € 8 extra, cheese and ice cream together € 14 extra." },
+      werking: { lunch: "Lunch: you choose. 3 courses (€49): one dish per course. 4 courses (€65): at course 2 you get both the fish and the meat. Dessert: ice cream, or cheese (+ €8), or both (+ €14).", diner: "Dinner: you get all 5 courses (€79), no need to choose. Dessert: ice cream, or cheese (+ €8), or both (+ €14)." },
       wie: "I'm Krudie, Kruidtuin's AI helper 🌿 I'm not a person: I know the menu, the drinks and the restaurant, and I run right on your own phone. For anything I don't know, the staff are here.",
       naam: "My name is Krudie, after the herb garden 🌿",
       kan: "I adapt the menu to your diet or allergy, find a drink that fits, tell you what's in a dish, and know the time and when we're open. Try: \"I don't eat fish\" or \"What's for dessert?\"",
@@ -175,6 +274,30 @@
       bevat: a => `Probably contains: ${a}.`,
       gang: (wat, mo, lijst) => `${wat} at ${mo}: ${lijst}.`,
       gangNamen: { voorgerecht: "The starter", hoofdgerecht: "The main course", dessert: "Dessert", kaas: "Cheese" },
+      pairing: "Yes: at lunch we serve matching wines per dish, at dinner wine suggestions per dish. Ask the staff about the price.",
+      duur: "There's no exact time on the menu. Need to leave at a certain time? Tell the staff and the kitchen will keep it in mind.",
+      hond: "Whether your dog can come in, best ask the staff.",
+      toegang: "Best ask the staff or call 09 311 99 89: they'll gladly help you in and to your table.",
+      bon: "For a gift voucher, ask the staff or call 09 311 99 89.",
+      afhalen: "Kruidtuin cooks to eat here: takeaway or delivery isn't on the menu. Want to take something from your plate home? Just ask the staff.",
+      kleding: "The website mentions no dress code. Not sure? Call 09 311 99 89.",
+      roken: "Smoking indoors isn't allowed in Belgian restaurants. Ask the staff where you can step outside.",
+      bestellen: "You order with the staff. I can help you choose: ask me what's in a dish or which wine fits.",
+      aanrader: "Want to taste everything? Take 4 courses at lunch: you get both the fish and the guinea fowl. On the drinks list the Cherry Spritz is marked as a favourite: homemade with cherries, vodka and bubbles.",
+      honger: "It's a menu of smaller dishes one after another. Very hungry? Take 4 courses at lunch, or the 5-course dinner.",
+      vieren: "Something to celebrate? Lovely! Tell the staff and they'll see what's possible.",
+      fooi: "Tipping isn't required in Belgium. If you enjoyed it, a little extra is always appreciated.",
+      klacht: "Sorry about that! Tell the staff right away, they'll gladly sort it out.",
+      herkomst: "The kitchen uses fresh produce from local growers, following the seasons. Want to know where something comes from exactly? Ask the staff.",
+      taal: "I speak Dutch and English. Just write in either.",
+      privacy: "I only remember your wishes during this chat, on your own phone. I don't send anything on and I don't know your name.",
+      spullen: "Just ask the staff, they'll gladly help.",
+      plaats: "Whether a table is free right now, the staff will know. Next time you can book at 09 311 99 89.",
+      uitlegVraag: "What would you like explained? Try: \"How does the menu work?\", \"What is béarnaise?\" or \"What is crémant?\"",
+      term: (woord, uitleg) => `${woord}: ${uitleg}`,
+      geenKoffie: "Coffee or tea isn't on the website's drinks list. Just ask the staff.",
+      geenWater: "Water isn't on the website's drinks list. Ask the staff for still or sparkling water.",
+      drankGevonden: l => `On the drinks list: ${l}.`,
       lunch: "lunch", diner: "dinner", of: " or ", geenKaas: "Cheese isn't on the menu separately right now. Just ask the staff."
     }
   };
@@ -246,9 +369,18 @@
     if (ids.includes("weer") && ids.includes("hoegaat")) ids.splice(ids.indexOf("hoegaat"), 1);
     // hoe het menu werkt: alles kiezen of één per gang? wat betekent +8 en +14?
     const overMenu = /\b(menu|menus|gang|gangen|lunch|diner|dinner|gerecht\w*|en of|courses?|course|kaart|keuzes?)\b/.test(z);
-    const werking = /\b(hoe werkt (het|dat|dit|de kaart|het menu|de lunch|het diner)|how does (it|this|the menu|lunch|dinner) work|supplement|kaas en (dessert|ijs)|cheese and (dessert|ice cream)|wat betekent|what does .* mean)\b/.test(z)
+    let werking = /\b(hoe werkt (het|dat|dit|de kaart|het menu|de lunch|het diner)|how does (it|this|the menu|lunch|dinner) work|supplement|kaas en (dessert|ijs)|cheese and (dessert|ice cream)|wat betekent|what does .* mean)\b/.test(z)
       || (overMenu && /\b(alle|allemaal|alles|keuze\w*|kiezen|kies|samenstel\w*|samengesteld|moet ik|mag ik|moeten we|mogen we|allebei|beide|alle 3|alle drie|of is (het|dat)|choose|choice|both|all of|pick|do i have to|can i have)\b/.test(z));
+    // een woord van de kaart uitleggen: "wat is béarnaise", "wat betekent sur lattes", of enkel het woord
+    const vraagtUitleg = /\b(wat is|wat zijn|wat betekent|betekenis|wat wil zeggen|wat bedoel\w*|leg uit|leg \w+ uit|uitleg|uitleggen|what is|what are|what does|meaning|explain)\b/.test(z);
+    const MENUWOORD = ["En/of", "Supplement", "Een gang"];
+    let ws0 = (vraagtUitleg || woorden.length <= 3) ? zoekWoorden(z) : [];
+    if (!vraagtUitleg) ws0 = ws0.filter(w => !MENUWOORD.includes(w[1]));
+    if (ws0.some(w => !MENUWOORD.includes(w[1]))) { werking = false; ws0 = ws0.filter(w => !MENUWOORD.includes(w[1])); }
+    else if (werking) ws0 = [];
+    if (ids.includes("aanrader") && /\b(wijn\w*|drank\w*|drink\w*|wine|bier|beer|cocktail\w*|aperitief)\b/.test(z)) ids.splice(ids.indexOf("aanrader"), 1);
     if (werking) { ids.splice(0, ids.length, ...ids.filter(i => i !== "prijs" && i !== "kan")); ids.unshift("werking"); }
+    if (ids.includes("plaats")) ids.splice(0, ids.length, ...ids.filter(i => i !== "reserveren"));
     const uit = [];
     ids.forEach(id => {
       if (id === "tijd") uit.push(t.tijd(n));
@@ -264,6 +396,25 @@
     const moment = /\b(lunch|middag|noon)\b/.test(z) ? "lunch" : /\b(diner|dinner|avond|vanavond|tonight)\b/.test(z) ? "diner" : standaardMoment(n);
     const gang = GANG.find(g => g.re.test(z));
     const wilWeten = /\b(wat is|wat zit|wat zijn|wat eten|wat hebben|wat krijg|hoe is|vertel|bevat|zit er|ingredient|allergeen|allergenen|what is|whats|what's|tell me|contains|in the|what do you|is er)\b/.test(z) || /\?$/.test(String(tekst).trim());
+    // een woord van de kaart uitleggen: "wat is béarnaise", "wat betekent sur lattes", of enkel het woord
+    if (ws0.length && !ids.includes("uitlegVraag")) {
+      const ws = ws0;
+      if (ws.length) { ws.forEach(w => uit.unshift(t.term(w[1], taal === "en" ? w[3] : w[2]))); ids.push("woord"); }
+    }
+    // koffie, thee, water: staat het op de drankkaart?
+    if (/\b(koffie|thee|espresso|cappuccino|latte|coffee|tea)\b/.test(z) && !werking) {
+      const d = (kaart.dranken || []).filter(x => /koffie|thee|espresso|cappuccino|coffee|tea\b/i.test(x.naam)).slice(0, 4);
+      uit.push(d.length ? t.drankGevonden(d.map(x => x.naam + " €" + eu(x.prijs)).join(", ")) : t.geenKoffie); ids.push("koffie");
+    } else if (/\b(water|plat water|bruiswater|spuitwater|kraantjeswater)\b/.test(z) && !werking) {
+      const d = (kaart.dranken || []).filter(x => /\bwater\b/i.test(x.naam)).slice(0, 3);
+      uit.push(d.length ? t.drankGevonden(d.map(x => x.naam + " €" + eu(x.prijs)).join(", ")) : t.geenWater); ids.push("water");
+    }
+    // een drank op naam ("hebben jullie Negroni?", "hoeveel kost de Grey Goose")
+    if (!o.geenGerecht && !werking && !ids.includes("koffie") && !ids.includes("water")) {
+      const generiek = ["domaine", "chateau", "wijn", "wine", "rood", "wit", "rose", "glas", "fles", "gin", "vodka", "tonic", "porto", "champagne", "vermouth", "witte", "rode", "reserve", "extra", "sherry", "fino"];
+      const raak = (kaart.dranken || []).filter(d => norm(d.naam.split(/,\s+/)[0]).split(" ").filter(w => w.length >= 5 && !generiek.includes(w)).some(w => woorden.includes(w)));
+      if (raak.length && raak.length <= 3) { uit.push(t.drankGevonden(raak.map(d => d.naam.split(/,\s+/)[0] + (d.glas != null ? " (glas €" + eu(d.glas) + ", fles €" + eu(d.prijs) + ")" : " €" + eu(d.prijs)) + (d.oms ? ": " + d.oms : "")).join(" · "))); ids.push("drank"); }
+    }
     if (werking) { if (ids.length) ctx.vorige = ids[0]; return { ids, antwoorden: uit, moment: standaardMoment(n), nu: n }; }
     if (gang && !ids.length) { const a = gangAntwoord(gang.id, t, taal, kaart, moment); if (a) { uit.push(a); ids.push("gang"); } }
     if (!o.geenGerecht && (!ids.length || wilWeten)) {
