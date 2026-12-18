@@ -229,3 +229,33 @@ body.is-weg .weg{ transform:none; border-radius:0; transition:transform .55s var
 .kaart__drank .nr{ font-size:.62em; padding-top:.45em; }
 .kaart__drank .gerecht b{ font-size:1em; }
 .kaart__drank .gerecht small{ font-size:.82em; font-stretch:78%; }
+
+/* ===== de kaart in de huisstijl van de site: papier, inkt, munt, wijde labels, dunne lijnen ===== */
+.kaart{ background:#FBFCFA !important; border-radius:0 !important; border-top:3px solid var(--inkt); font-stretch:100% !important;
+  box-shadow:0 1px 0 var(--lijn), 0 14px 30px rgba(11,15,13,.10) !important; }
+.kaart__kop{ padding-bottom:.6em; border-bottom:2px solid var(--inkt); }
+.kaart__k{ display:grid; place-items:center; width:1.5em; height:1.5em; background:var(--munt); font-size:2.2em !important; font-stretch:62%; line-height:1; }
+.kaart__info{ font-weight:650 !important; font-stretch:125%; letter-spacing:.09em; color:var(--grijs); font-size:.5em !important; line-height:1.5 !important; }
+.kaart__titel{ font-stretch:105% !important; font-size:1.15em !important; opacity:1 !important; color:var(--grijs); padding:.1em .25em 0 !important; }
+.kaart__titel[aria-pressed="true"]{ background:var(--munt); color:var(--inkt); }
+.kaart__gangen{ padding:.2em 0 !important; gap:0 !important; }
+.kaart__gangen li{ text-align:left !important; padding:.6em 0 .55em; border-bottom:1px solid var(--lijn); }
+.kaart__gangen .gerecht{ justify-items:start !important; }
+.kaart__gangen .gerecht b{ font-stretch:92%; font-size:1.05em !important; text-transform:none !important; font-weight:800 !important; line-height:1.2 !important; }
+.kaart__gangen .gerecht b::first-line{ text-transform:none; }
+.kaart__gangen .tag{ justify-self:start !important; }
+.kaart__gangen .kaart__of{ display:inline-block; font-size:.55em !important; font-weight:650 !important; font-stretch:125%; letter-spacing:.1em; background:var(--munt-zacht, #BFE0CE); padding:.2em .5em .1em; margin:.35em 0 !important; }
+.kaart__voet{ display:flex !important; flex-wrap:wrap; gap:.2em 1.2em !important; padding-top:.5em; }
+.kaart__prijs{ display:flex !important; align-items:baseline; gap:.35em; }
+.kaart__prijs span{ font-size:1.1em !important; font-weight:900 !important; font-stretch:90%; padding:0 !important; }
+.kaart__prijs b{ font-size:.5em !important; font-weight:650 !important; font-stretch:125%; letter-spacing:.1em; color:var(--grijs); }
+.kaart__groepen{ display:flex; flex-wrap:wrap; gap:.3em; margin:.6em 0 .2em; flex:none; }
+.kaart__groep{ border:1.5px solid var(--inkt); background:transparent; border-radius:999px; padding:.25em .7em .2em; font:inherit; font-weight:750; font-size:.62em; text-transform:uppercase; letter-spacing:.04em; color:var(--inkt); cursor:pointer; }
+.kaart__groep[aria-pressed="true"]{ background:var(--inkt); color:#FBFCFA; }
+.kaart__drank{ margin-top:.3em !important; gap:0 !important; }
+.kaart__drank li{ display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; gap:.8em !important; align-items:baseline; padding:.3em 0 .25em; border-bottom:1px solid rgba(11,15,13,.08); }
+.kaart__drank .nr{ font-size:.82em !important; font-weight:850; padding:0 !important; }
+.kaart__drank .gerecht b{ font-size:.86em !important; text-transform:none !important; font-weight:750 !important; font-stretch:92%; }
+.kaart__drank .gerecht small{ font-size:.72em !important; color:var(--grijs); font-stretch:100% !important; }
+.kaart__noot{ color:var(--grijs); font-weight:600 !important; }
+.kaart__titels{ align-items:flex-start; }

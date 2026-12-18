@@ -162,7 +162,7 @@
   }
 
   /* ---------- podium: wensen, kaart, dranken ---------- */
-  const podiumStaat = { chips: [], menu: null, moment: B ? B.standaardMoment(B.nu()) : "diner", dranken: [], tafelgenoot: false, geenDrank: false };
+  const podiumStaat = { chips: [], menu: null, moment: B ? B.standaardMoment(B.nu()) : "diner", dranken: [], tafelgenoot: false, geenDrank: false, drankGroep: null };
   const st = s => el("span", "st st--" + s, s === "past" ? t().past : s === "aanpassen" ? t().aanpassen : t().vragen);
   function neutraleKaart() {
     return ["lunch", "diner"].map(m => { const g = {}; kaart.gerechten.filter(x => x.moment === m).forEach(x => (g[x.gang] = g[x.gang] || []).push(x)); return { moment: m, gangen: Object.keys(g).sort((a, b) => a - b).map(k => ({ nr: Number(k), opties: g[k] })) }; });
@@ -173,7 +173,7 @@
     const metStatus = !!podiumStaat.menu;
     const menus = (podiumStaat.menu || neutraleKaart()).filter(m => m.gangen.length);
     if (!menus.length) return;
-    const metDrank = podiumStaat.dranken.length > 0;
+    const metDrank = kaart.dranken.length > 0; // de drank staat altijd op de kaart
     if (!(metDrank && podiumStaat.moment === "drank") && !menus.some(m => m.moment === podiumStaat.moment)) podiumStaat.moment = menus[0].moment;
     sec.classList.toggle("is-op-maat", metStatus);
     // kop zoals de gedrukte kaart: grote K links, adres en uren rechts
@@ -193,14 +193,26 @@
       b.addEventListener("click", () => { podiumStaat.moment = "drank"; tekenKaart(false); }); titelRij.append(b);
     }
     if (podiumStaat.moment === "drank" && metDrank) {
+      // groepen zoals op de drankkaart; "Voor jou" = wat Krudie voorstelde
+      const GROEPEN = [["aperitief", "Aperitief"], ["zonder", taal === "en" ? "No alcohol" : "Zonder alcohol"], ["bier", taal === "en" ? "Beer" : "Bier"], ["fris", taal === "en" ? "Soft drinks" : "Fris"], ["schuim", taal === "en" ? "Bubbles" : "Schuim"], ["rose", "Rosé"], ["wit", taal === "en" ? "White" : "Wit"], ["rood", taal === "en" ? "Red" : "Rood"]];
+      const voorJou = podiumStaat.dranken.length > 0;
+      const groep = podiumStaat.drankGroep || (voorJou ? "voor" : "aperitief");
+      const rij = el("div", "kaart__groepen");
+      (voorJou ? [["voor", taal === "en" ? "For you" : "Voor jou"]] : []).concat(GROEPEN).forEach(([id, naam]) => {
+        const b = el("button", "kaart__groep", naam); b.type = "button"; b.setAttribute("aria-pressed", String(id === groep));
+        b.addEventListener("click", () => { podiumStaat.drankGroep = id; tekenKaart(false); }); rij.append(b);
+      });
+      sec.append(rij);
+      const lijst = groep === "voor" ? podiumStaat.dranken.slice(0, 4) : kaart.dranken.filter(d => d.groep === groep);
+      const kort = lijst.length > 12;
       const ul = el("ol", "kaart__drank");
-      podiumStaat.dranken.slice(0, 4).forEach(d => {
-        const li = el("li"); li.append(el("span", "nr", (d.glas != null ? d.glas + "/" + d.prijs : String(d.prijs)).replace(/\./g, ",")));
-        const kol = el("div", "gerecht"); kol.append(el("b", null, d.naam)); if (d.oms) kol.append(el("small", null, d.oms.split(/(?<=[.!])\s/)[0]));
-        li.append(kol); ul.append(li);
+      lijst.forEach(d => {
+        const li = el("li"); const prijs = el("span", "nr", (d.glas != null ? d.glas + "/" + d.prijs : String(d.prijs)).replace(/\./g, ","));
+        const kol = el("div", "gerecht"); kol.append(el("b", null, d.naam)); if (d.oms && !kort) kol.append(el("small", null, d.oms.split(/(?<=[.!])\s/)[0]));
+        li.append(kol, prijs); ul.append(li);
       });
       sec.append(ul);
-      if (podiumStaat.tafelgenoot) sec.append(el("p", "kaart__noot", t().tafelgenoot));
+      if (podiumStaat.tafelgenoot && groep === "voor") sec.append(el("p", "kaart__noot", t().tafelgenoot));
       if (nieuw) { sec.classList.remove("is-nieuw"); void sec.offsetWidth; sec.classList.add("is-nieuw"); }
       pas(); return;
     }
@@ -361,7 +373,7 @@
       }
       if (geheugen) podiumStaat.chips = res.chips.filter(c => ["dieet", "vermijd", "alcohol"].includes(c.veld));
       if (etenWens && res.menu.length) { podiumStaat.menu = res.menu; if (w.moment.length === 1) podiumStaat.moment = w.moment[0]; }
-      if (drankWens) { podiumStaat.dranken = res.dranken; podiumStaat.tafelgenoot = tafelgenoot && res.dranken.length > 0; if (!etenWens && res.dranken.length) podiumStaat.moment = "drank"; }
+      if (drankWens) { podiumStaat.drankGroep = null; podiumStaat.dranken = res.dranken; podiumStaat.tafelgenoot = tafelgenoot && res.dranken.length > 0; if (!etenWens && res.dranken.length) podiumStaat.moment = "drank"; }
       if (etenWens && podiumStaat.moment === "drank") podiumStaat.moment = w.moment.length === 1 ? w.moment[0] : B.standaardMoment(B.nu());
       tekenPodium(true); toonPodium();
       // enkel de meldingen over wat de gast NU zegt (niet elke keer opnieuw "vegetarisch kan")

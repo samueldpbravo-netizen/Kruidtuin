@@ -353,58 +353,73 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 .bladen__knop:hover{ background:var(--inkt); color:var(--papier); }
 .kaart{ padding-block:clamp(28px, 5vw, 70px); }
 /* ===== ECHTE KAART ===== */
-/* De kaart zoals de echte gedrukte Kruidtuin-kaart: munt papier, titel links, K in het midden, adres en uren rechts,
-   gerechten gecentreerd in hoofdletters, prijzen klein links onderaan, drank in twee kolommen met prijs links. */
+/* De kaart in de huisstijl van de site: papier, inkt, muntgroene blokken, labels met wijde letters, dunne lijnen.
+   Inhoud en opbouw blijven die van de echte Kruidtuin-kaart. */
 .vh{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.papier{ --kk:#99C69D; background:var(--kk); color:#0B0F0D; font-family:var(--f); padding:calc(26px * var(--s) + 4px) calc(30px * var(--s) + 6px) calc(22px * var(--s) + 4px); }
-.papier__kop{ display:grid; grid-template-columns:1fr auto 1fr; align-items:start; gap:1em; }
+.papier{ position:relative; background:#FBFCFA; color:var(--inkt); font-family:var(--f); font-stretch:100%;
+  border-top:3px solid var(--inkt); box-shadow:0 1px 0 var(--lijn), 0 18px 40px rgba(11,15,13,.10);
+  padding:calc(24px * var(--s) + 6px) calc(28px * var(--s) + 8px) calc(20px * var(--s) + 6px); }
+.papier__kop{ display:grid; grid-template-columns:1fr auto 1fr; align-items:start; gap:1em; padding-bottom:.9em; border-bottom:2px solid var(--inkt); }
 .papier__kop > :first-child{ align-self:end; }
-.papier__titel{ margin:0; font-weight:900; font-stretch:62%; text-transform:uppercase; font-size:2.1em; line-height:1; letter-spacing:.005em; }
-.papier__k{ font-weight:900; font-stretch:62%; font-size:5.4em; line-height:.78; letter-spacing:-.05em; justify-self:center; }
-.papier__info{ justify-self:end; text-align:right; font-weight:800; font-stretch:70%; text-transform:uppercase; font-size:.68em; line-height:1.22; letter-spacing:.01em; }
-.papier__info a{ text-decoration:underline; text-underline-offset:1px; }
-.papier__uren{ display:block; margin-top:.8em; }
+.papier__titel{ justify-self:start; margin:0; background:var(--munt); padding:.12em .3em .02em; font-weight:900; font-stretch:112%;
+  text-transform:uppercase; font-size:2.3em; line-height:1; letter-spacing:-.01em; }
+.papier__k{ justify-self:center; display:grid; place-items:center; width:1.55em; height:1.55em; background:var(--munt); color:var(--inkt);
+  font-weight:900; font-stretch:62%; font-size:2.6em; line-height:1; letter-spacing:-.04em; }
+.papier__info{ justify-self:end; text-align:right; margin:0; font-weight:650; font-stretch:125%; text-transform:uppercase;
+  font-size:.56em; line-height:1.5; letter-spacing:.09em; color:var(--grijs); }
+.papier__info a{ color:var(--inkt); text-decoration:underline; text-underline-offset:2px; }
+.papier__uren{ display:block; margin-top:.6em; color:var(--inkt); }
 .papier__uren b{ font-weight:800; }
-.papier__info small{ display:block; font-size:.78em; }
-/* gerechten */
-.papier--menu .gangen{ list-style:none; margin:auto 0; padding:1.4em 0; display:grid; gap:1.55em; counter-reset:none; }
-.papier--menu .gang{ display:block; text-align:center; }
-.papier--menu .gerecht p{ margin:0; font-weight:850; font-stretch:68%; text-transform:uppercase; font-size:1.95em; line-height:1.06; letter-spacing:.012em; }
-.papier--menu .gerecht__hoofd, .papier--menu .gerecht__rest{ font:inherit; }
-.papier--menu .gerecht__extra{ font:inherit; }
-.papier--menu .of{ color:inherit; opacity:1; margin:0; font-weight:850; font-stretch:68%; text-transform:uppercase; font-size:1.95em; line-height:1.06; }
-.papier--menu mark{ background:none; color:inherit; }
-.papier__voet{ display:grid; gap:.25em; }
-.papier--menu .prijzen{ display:grid; gap:.05em; margin:0; }
-.papier--menu .prijs{ display:grid; grid-template-columns:2.6em 1fr; align-items:baseline; margin:0; }
-.papier--menu .prijs b{ font-size:.72em; font-weight:800; text-align:right; padding-right:.5em; }
-.papier--menu .prijs .label{ font-size:1.02em; font-weight:850; font-stretch:68%; text-transform:uppercase; letter-spacing:.01em; }
-.menu-noot{ margin:1.1em 0 0 2.6em; font-weight:850; font-stretch:68%; text-transform:uppercase; font-size:1.02em; }
-.menu-allergie{ margin:1.2em 0 0; font-weight:850; font-stretch:68%; text-transform:uppercase; font-size:.68em; }
-.kaart__onder{ max-width:min(860px, calc((100svh - 170px) * .78)); margin:12px auto 0; font-size:.9rem; font-weight:600; color:var(--grijs); }
-/* drank */
-.papier--drank .drank-kolommen{ columns:2 !important; column-gap:2.4em; margin-top:.4em; flex:1 1 auto; }
-.papier--drank .drank-groep{ margin:0 0 1.6em; break-inside:auto; }
+.papier__info small{ display:block; font-size:.9em; }
+/* gerechten: rijen zoals de uren-tabel, nummer als label links */
+.papier--menu .gangen{ list-style:none; margin:auto 0; padding:.4em 0; display:block; }
+.papier--menu .gang{ display:grid; grid-template-columns:2.4em minmax(0,1fr); gap:.6em; padding:.85em 0 .8em; border-bottom:1px solid var(--lijn); }
+.papier--menu .gang__nr{ position:static !important; width:auto; height:auto; clip:auto; overflow:visible;
+  font-weight:650; font-stretch:125%; font-size:.66em; letter-spacing:.1em; color:var(--grijs); padding-top:.75em; }
+.papier--menu .gang__nr::before{ content:"0"; }
+.papier--menu .gerecht p{ margin:0; font-size:1.05em; line-height:1.3; color:var(--grijs); }
+.papier--menu .gerecht__hoofd{ display:block; font-weight:850; font-stretch:92%; text-transform:uppercase; font-size:1.42em; line-height:1.05; color:var(--inkt); letter-spacing:.005em; }
+.papier--menu .gerecht__extra{ font-weight:800; color:var(--inkt); }
+.papier--menu .gerecht p > :first-child + *::before{ content:""; }
+.papier--menu .of{ display:inline-block; margin:.45em 0; padding:.2em .5em .1em; background:var(--munt-zacht);
+  font-weight:650; font-stretch:125%; font-size:.6em; letter-spacing:.1em; text-transform:uppercase; color:var(--inkt); }
+.papier--menu mark{ background:none; color:inherit; border-bottom:2px solid var(--duindoorn); }
+.papier__voet{ display:grid; gap:.3em; padding-top:.9em; }
+.papier--menu .prijzen{ display:flex; flex-wrap:wrap; gap:.4em 1.6em; margin:0; }
+.papier--menu .prijs{ display:flex; align-items:baseline; gap:.45em; margin:0; }
+.papier--menu .prijs b{ font-weight:900; font-stretch:90%; font-size:1.7em; font-variant-numeric:tabular-nums; }
+.papier--menu .prijs .label{ font-weight:650; font-stretch:125%; font-size:.62em; letter-spacing:.1em; text-transform:uppercase; color:var(--grijs); }
+.menu-noot{ margin:.5em 0 0; font-weight:650; font-size:.85em; }
+.menu-allergie{ margin:.15em 0 0; font-size:.8em; color:var(--grijs); }
+.kaart__onder{ max-width:min(860px, calc((100svh - 170px) * .78)); margin:14px auto 0; font-size:.9rem; font-weight:600; color:var(--grijs); }
+/* drank: twee kolommen, naam links, prijs rechts, beschrijving in grijs */
+.papier--drank .drank-kolommen{ columns:2 !important; column-gap:2.2em; column-rule:1px solid var(--lijn); margin-top:1em; flex:1 1 auto; }
+.papier--drank .drank-groep{ margin:0 0 1.4em; break-inside:auto; }
 .papier--drank .drank-groep + .drank-groep{ break-before:column; }
-.papier--drank .drank-groep h3{ font-weight:900; font-stretch:62%; text-transform:uppercase; font-size:2.6em; line-height:1; margin:0 0 .15em; }
-.papier--drank .drank-groep + .drank-groep h3{ margin-top:1.4em; }
-.glfl{ display:flex; gap:1.1em; margin:0 0 .1em -.9em; font-weight:800; font-size:.62em; text-transform:uppercase; }
+.papier--drank .drank-groep h3{ display:flex; align-items:center; gap:.4em; font-weight:900; font-stretch:105%; text-transform:uppercase;
+  font-size:1.55em; line-height:1; margin:0 0 .5em; padding-bottom:.35em; border-bottom:2px solid var(--inkt); }
+.papier--drank .drank-groep h3::before{ content:""; width:.45em; height:.45em; background:var(--munt); flex:none; }
+.papier--drank .drank-groep + .drank-groep h3{ margin-top:0; }
+.glfl{ display:flex; justify-content:flex-end; gap:.6em; margin:-.3em 0 .2em; font-weight:650; font-stretch:125%; font-size:.55em; letter-spacing:.1em; color:var(--grijs); }
 .papier--drank .drank-groep ul{ list-style:none; margin:0; padding:0; display:block; }
-.papier--drank .drank-groep li{ display:grid; grid-template-columns:3.3em minmax(0,1fr); column-gap:.2em; margin:0 0 .12em; break-inside:avoid; }
-.papier--drank .drank-groep--wijn li{ margin-bottom:.9em; }
-.papier--drank .drank-groep li.na-wit{ margin-top:1.1em; }
-.papier--drank .r{ display:contents; }
-.papier--drank .r b{ grid-column:2; grid-row:1; font-weight:850; font-stretch:68%; text-transform:uppercase; font-size:1.12em; line-height:1.12; letter-spacing:.01em; }
-.papier--drank .r b small{ font-size:.55em; vertical-align:super; }
-.papier--drank .r .p{ grid-column:1; grid-row:1; font-weight:800; font-size:.68em; padding-top:.4em; white-space:nowrap; }
-.papier--drank .drank-groep li p{ grid-column:2; margin:0; font-weight:600; font-stretch:78%; font-size:1em; line-height:1.2; }
-.drank-slot{ margin:1em 0 0 -3.3em; font-weight:850; font-stretch:68%; text-transform:uppercase; font-size:1.05em; line-height:1.15; break-inside:avoid; }
+.papier--drank .drank-groep li{ display:block; padding:.22em 0 .2em; border-bottom:1px solid rgba(11,15,13,.08); break-inside:avoid; }
+.papier--drank .drank-groep--wijn li{ padding:.45em 0 .4em; }
+.papier--drank .drank-groep li.na-wit{ margin-top:.7em; }
+.papier--drank .r{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.8em; align-items:baseline; }
+.papier--drank .r b{ font-weight:750; font-stretch:92%; font-size:.98em; line-height:1.2; }
+.papier--drank .r b small{ font-weight:600; font-size:.78em; color:var(--grijs); }
+.papier--drank .r .p{ font-weight:850; font-stretch:90%; font-size:.98em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.papier--drank .drank-groep li p{ margin:.1em 0 0; font-weight:500; font-size:.82em; line-height:1.3; color:var(--grijs); }
+.drank-slot{ margin:.8em 0 0; font-weight:650; font-stretch:125%; text-transform:uppercase; letter-spacing:.08em; font-size:.62em; break-inside:avoid; }
 .papier--een .drank-groep{ margin:0; }
-.papier--drank .papier__nr{ margin:auto 0 0; }
-/* op de gsm: elke kolom wordt een eigen vast blad (gesplitst in JS), dus één kolom per blad */
+.papier--drank .papier__nr{ margin:auto 0 0; padding-top:.6em; font-weight:650; font-stretch:125%; font-size:.6em; letter-spacing:.1em; color:var(--grijs); }
 .papier--drank.is-kolom .drank-kolommen{ columns:1 !important; }
-.papier--drank.is-kolom .drank-groep h3{ margin-top:0 !important; }
 .papier--drank.is-kolom .drank-slot{ margin-left:0; }
+@media (max-width:699px){ .papier{ padding-inline:18px; } .papier__titel{ font-size:1.8em; } }
+.papier--menu .gerecht__komma{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.papier--drank .r b{ grid-column:1 !important; grid-row:1 !important; justify-self:start; text-align:left; text-transform:none; }
+.papier--drank .r .p{ grid-column:2 !important; grid-row:1 !important; padding:0 !important; text-align:right; }
+.papier--drank .drank-groep li{ grid-template-columns:none !important; }
 /* ===== EINDE ECHTE KAART ===== */
 </style>
 <link rel="stylesheet" href="menu-ai.css">
@@ -492,14 +507,14 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 
       <div class="paneel" role="tabpanel" id="p-lunch" aria-labelledby="tab-lunch">
         <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Lunch</h3><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
-          <ol class="gangen"><li class="gang"><span class="gang__nr vh">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span>, <span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr vh">2</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span>, <span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span>, <span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr vh">3</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span>, <span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span>, <span class="gerecht__rest">chutney en brood</span> <span class="gerecht__extra">+8,0</span></p></div></div></li></ol>
+          <ol class="gangen"><li class="gang"><span class="gang__nr">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span><span class="gerecht__komma">, </span><span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr">2</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span><span class="gerecht__komma">, </span><span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr">3</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span><span class="gerecht__komma">, </span><span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">chutney en brood</span> <span class="gerecht__extra">+8,0</span></p></div></div></li></ol>
           <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>49,0</b><span class="label">drie gangen</span></p><p class="prijs"><b>65,0</b><span class="label">vier gangen</span></p><p class="prijs prijs--extra"><b>+14,0</b><span class="label">kaas en dessert</span></p></div><p class="menu-noot">Wij serveren aangepaste wijntjes per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en -intoleranties</p></div>
         </div>
         <p class="kaart__onder">Vegetariër of zwanger? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu. Lactosevrije en vegan menu's bieden we niet aan.</p>
       </div>
       <div class="paneel" role="tabpanel" id="p-diner" aria-labelledby="tab-diner" hidden>
         <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Diner</h3><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
-          <ol class="gangen"><li class="gang"><span class="gang__nr vh">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span>, <span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr vh">2</span><div><div class="gerecht" data-tags="rund rauw" data-soort="vlees"><p><span class="gerecht__hoofd">Tartaar van rundsbavette</span>, <span class="gerecht__rest">duindoornbes, wortel, zonnebloempit</span></p></div></div></li><li class="gang"><span class="gang__nr vh">3</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span>, <span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div></div></li><li class="gang"><span class="gang__nr vh">4</span><div><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span>, <span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr vh">5</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span>, <span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span>, <span class="gerecht__rest">chutney, brood</span> <span class="gerecht__extra">+8,0</span></p></div></div></li></ol>
+          <ol class="gangen"><li class="gang"><span class="gang__nr">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span><span class="gerecht__komma">, </span><span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr">2</span><div><div class="gerecht" data-tags="rund rauw" data-soort="vlees"><p><span class="gerecht__hoofd">Tartaar van rundsbavette</span><span class="gerecht__komma">, </span><span class="gerecht__rest">duindoornbes, wortel, zonnebloempit</span></p></div></div></li><li class="gang"><span class="gang__nr">3</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span><span class="gerecht__komma">, </span><span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div></div></li><li class="gang"><span class="gang__nr">4</span><div><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr">5</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span><span class="gerecht__komma">, </span><span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">chutney, brood</span> <span class="gerecht__extra">+8,0</span></p></div></div></li></ol>
           <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>79,0</b><span class="label">vijf gangen</span></p><p class="prijs prijs--extra"><b>+14,0</b><span class="label">kaas en dessert</span></p></div><p class="menu-noot">Wij kunnen wijnsuggesties serveren per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en -intoleranties</p></div>
         </div>
         <p class="kaart__onder">Vegetariër of zwanger? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu. Lactosevrije en vegan menu's bieden we niet aan.</p>
@@ -836,22 +851,29 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   /* ---------- 2b. de kaart is vast: elk blad past op het scherm, de letters schalen mee ---------- */
   // op de gsm: elke kolom van een drankblad wordt een eigen vast blad (zoals de kaart omslaan)
   if (matchMedia("(max-width: 699px)").matches) {
+    // elke groep op een eigen blad; lange groepen (wijn, aperitief) in twee helften
     $$(".papier--drank").forEach(blad => {
-      const kol = $(".drank-kolommen", blad), secs = $$(".drank-groep", kol);
-      let tweede;
-      if (secs.length > 1) tweede = secs[1];
-      else {
-        const lis = $$("li", secs[0]); const helft = lis.slice(Math.ceil(lis.length / 2));
-        tweede = document.createElement("section"); tweede.className = secs[0].className;
-        const h = document.createElement("h3"); h.textContent = $("h3", secs[0]).textContent; tweede.append(h);
-        const ul = document.createElement("ul"); helft.forEach(li => ul.append(li)); tweede.append(ul);
-        const slot = $(".drank-slot", secs[0]); if (slot) tweede.append(slot);
-      }
-      const kopie = blad.cloneNode(false); kopie.classList.add("is-kolom"); blad.classList.add("is-kolom");
-      kopie.append($(".papier__kop", blad).cloneNode(true));
-      const k2 = document.createElement("div"); k2.className = "drank-kolommen"; k2.append(tweede); kopie.append(k2);
-      kopie.append($(".papier__nr", blad).cloneNode(true));
-      blad.after(kopie);
+      const kop = $(".papier__kop", blad), delen = [];
+      $$(".drank-groep", blad).forEach(sec => {
+        const lis = $$("li", sec), lang = sec.classList.contains("drank-groep--wijn") ? lis.length > 4 : lis.length > 12;
+        delen.push(sec);
+        if (lang) {
+          const tweede = document.createElement("section"); tweede.className = sec.className;
+          const h = document.createElement("h3"); h.textContent = $("h3", sec).textContent; tweede.append(h);
+          const ul = document.createElement("ul"); lis.slice(Math.ceil(lis.length / 2)).forEach(li => ul.append(li)); tweede.append(ul);
+          const slot = $(".drank-slot", sec); if (slot) tweede.append(slot);
+          delen.push(tweede);
+        }
+      });
+      let vorige = blad;
+      delen.forEach((deel, i) => {
+        if (i === 0) { blad.classList.add("is-kolom"); const kol = $(".drank-kolommen", blad); kol.replaceChildren(deel); return; }
+        const nieuw = blad.cloneNode(false); nieuw.classList.add("is-kolom");
+        nieuw.append(kop.cloneNode(true));
+        const kol = document.createElement("div"); kol.className = "drank-kolommen"; kol.append(deel); nieuw.append(kol);
+        nieuw.append($(".papier__nr", blad).cloneNode(true));
+        vorige.after(nieuw); vorige = nieuw;
+      });
     });
     const alleBladen = $$(".papier--drank");
     alleBladen.forEach((b, i) => { $(".papier__nr", b).textContent = (i + 1) + " / " + alleBladen.length; });
