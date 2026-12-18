@@ -101,7 +101,7 @@
         const prijs = fles ? num(fles[1]) : num(prijsTxt);
         let soort = { schuim: "schuim", rose: "rose", wit: "wit", rood: "rood", kelder: sub.indexOf("rood") >= 0 ? "rood" : "wit", aperitief: "aperitief", zonder: "zonder", bier: "bier", fris: "fris" }[groep] || groep;
         const alcohol = !(groep === "zonder" || groep === "fris" || /alcoholvrij|\(0[,.]\d%\)/i.test(naam + " " + oms));
-        kaart.dranken.push({ groep, soort, naam: naam.trim(), oms: oms.trim(), prijs, glas: glas ? num(glas[1]) : null, perFles: ["schuim", "rose", "wit", "rood", "kelder"].includes(groep), alcohol });
+        kaart.dranken.push({ groep, soort, naam: naam.trim(), oms: oms.trim(), prijs, glas: glas ? num(glas[1]) : null, perFles: ["schuim", "rose", "wit", "rood", "kelder"].includes(groep), alcohol, extra: /^\s*\+/.test(prijsTxt) });
       });
     });
     return kaart;
@@ -277,7 +277,9 @@
     if (!wilDrank) return [];
     let lijst = kaart.dranken.slice();
     if (w.alcohol === "nee") lijst = lijst.filter(d => !d.alcohol);
-    const soorten = w.drank.filter(s => s !== "zonder");
+    // "witte wijn": de kleur telt, het woord "wijn" voegt dan niets toe
+    let soorten = w.drank.filter(s => s !== "zonder");
+    if (soorten.some(s => ["rood", "wit", "rose", "schuim"].includes(s))) soorten = soorten.filter(s => s !== "wijn");
     if (soorten.length) {
       lijst = lijst.filter(d => soorten.some(s => s === "wijn" ? ["rood", "wit", "rose", "schuim"].includes(d.soort) : d.soort === s || (s === "schuim" && /champagne|cremant|schuim|pet nat|spritz/.test(norm(d.naam)))));
     } else if (w.alcohol !== "nee" && (w.koppel.length || w.smaak.length)) {

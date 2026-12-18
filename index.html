@@ -420,6 +420,32 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 .papier--drank .r b{ grid-column:1 !important; grid-row:1 !important; justify-self:start; text-align:left; text-transform:none; }
 .papier--drank .r .p{ grid-column:2 !important; grid-row:1 !important; padding:0 !important; text-align:right; }
 .papier--drank .drank-groep li{ grid-template-columns:none !important; }
+.papier__kop{ grid-template-columns:auto 1fr !important; align-items:end !important; }
+.papier__info{ line-height:1.6 !important; }
+.papier__uren{ display:flex !important; flex-direction:column; margin:0 !important; }
+.papier__uren b{ display:inline-block; min-width:4.2em; }
+/* Op maat: Krudie zelf, in de site, op de plek van het blad */
+.krudie-raam{ position:relative; height:min(calc(100svh - 170px), 940px); max-width:1100px; margin-inline:auto; background:#FBFCFA;
+  border-top:3px solid var(--inkt); box-shadow:0 1px 0 var(--lijn), 0 18px 40px rgba(11,15,13,.10); overflow:hidden; }
+@media (max-width:999px){ .krudie-raam{ height:calc(100svh - 58px - 150px); min-height:520px; } }
+.krudie-raam iframe{ display:block; width:100%; height:100%; border:0; }
+.krudie-open .krudie-knop{ opacity:0 !important; pointer-events:none; transform:translateY(20px) !important; }
+.krudie-knop{ transition:opacity .3s, transform .3s; }
+/* wisselen tussen lunch, diner, drank en op maat: het blad schuift in */
+.paneel{ animation:none; }
+.paneel.komt-in{ animation:blad-in .42s cubic-bezier(.2,.8,.2,1) both; }
+.paneel.komt-in.van-links{ animation-name:blad-in-l; }
+@keyframes blad-in{ from{ opacity:0; transform:translateX(34px); } to{ opacity:1; transform:none; } }
+@keyframes blad-in-l{ from{ opacity:0; transform:translateX(-34px); } to{ opacity:1; transform:none; } }
+.tabs{ position:relative; }
+.tab{ position:relative; z-index:1; transition:color .3s, background-color .2s; }
+.tab[aria-selected="true"]{ background:transparent !important; color:var(--papier) !important; }
+.tabs__duim{ position:absolute; z-index:0; top:0; left:0; height:100%; border-radius:999px; background:var(--inkt); transition:transform .42s cubic-bezier(.2,.8,.2,1), width .42s cubic-bezier(.2,.8,.2,1); pointer-events:none; }
+@media (prefers-reduced-motion:reduce){ .paneel.komt-in{ animation:none; } .tabs__duim{ transition:none; } }
+/* de tabs: vier even grote vakken */
+.tabs{ display:grid !important; grid-auto-flow:column; grid-auto-columns:1fr; }
+.tab{ text-align:center; }
+@media (max-width:699px){ .kaart__kop .tabs{ width:100%; } .tab{ padding:9px 2px 8px; font-size:.8rem; } }
 /* ===== EINDE ECHTE KAART ===== */
 </style>
 <link rel="stylesheet" href="menu-ai.css">
@@ -506,14 +532,14 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
       </div>
 
       <div class="paneel" role="tabpanel" id="p-lunch" aria-labelledby="tab-lunch">
-        <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Lunch</h3><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+        <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Lunch</h3><p class="papier__info"><span class="papier__uren"><span><b>Lunch</b> 12:00 – 14:00</span><span><b>Diner</b> 19:00 – 21:30</span></span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
           <ol class="gangen"><li class="gang"><span class="gang__nr">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span><span class="gerecht__komma">, </span><span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr">2</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span><span class="gerecht__komma">, </span><span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr">3</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span><span class="gerecht__komma">, </span><span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">chutney en brood</span> <span class="gerecht__extra">+8,0</span></p></div></div></li></ol>
           <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>49,0</b><span class="label">drie gangen</span></p><p class="prijs"><b>65,0</b><span class="label">vier gangen</span></p><p class="prijs prijs--extra"><b>+14,0</b><span class="label">kaas en dessert</span></p></div><p class="menu-noot">Wij serveren aangepaste wijntjes per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en -intoleranties</p></div>
         </div>
         <p class="kaart__onder">Vegetariër of zwanger? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu. Lactosevrije en vegan menu's bieden we niet aan.</p>
       </div>
       <div class="paneel" role="tabpanel" id="p-diner" aria-labelledby="tab-diner" hidden>
-        <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Diner</h3><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+        <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Diner</h3><p class="papier__info"><span class="papier__uren"><span><b>Lunch</b> 12:00 – 14:00</span><span><b>Diner</b> 19:00 – 21:30</span></span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
           <ol class="gangen"><li class="gang"><span class="gang__nr">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span><span class="gerecht__komma">, </span><span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr">2</span><div><div class="gerecht" data-tags="rund rauw" data-soort="vlees"><p><span class="gerecht__hoofd">Tartaar van rundsbavette</span><span class="gerecht__komma">, </span><span class="gerecht__rest">duindoornbes, wortel, zonnebloempit</span></p></div></div></li><li class="gang"><span class="gang__nr">3</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span><span class="gerecht__komma">, </span><span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div></div></li><li class="gang"><span class="gang__nr">4</span><div><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr">5</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span><span class="gerecht__komma">, </span><span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">chutney, brood</span> <span class="gerecht__extra">+8,0</span></p></div></div></li></ol>
           <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>79,0</b><span class="label">vijf gangen</span></p><p class="prijs prijs--extra"><b>+14,0</b><span class="label">kaas en dessert</span></p></div><p class="menu-noot">Wij kunnen wijnsuggesties serveren per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en -intoleranties</p></div>
         </div>
@@ -521,50 +547,26 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
       </div>
       <div class="paneel" role="tabpanel" id="p-drank" aria-labelledby="tab-drank" hidden>
         <div class="bladen" tabindex="0" aria-label="Drankkaart, opzij vegen voor de volgende bladzijde">
-          <div class="papier papier--drank" data-blad="1"><div class="papier__kop"><span></span><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+          <div class="papier papier--drank" data-blad="1">
             <div class="drank-kolommen"><section class="drank-groep" id="d-aperitief"><h3>Aperitief</h3><p class="glfl" aria-hidden="true"><span>GL</span><span>FL</span></p><ul><li><div class="r"><b>Champagne Gilbert Leseurre, extra brut, Pinot noir</b><span class="p"><i class="vh">glas </i>15/<i class="vh">fles </i>75</span></div><p>Weelderige champagne met toetsen van peer, heerlijk mineraal met lange afdronk.</p></li><li><div class="r"><b>Domaine David Régnier, Crémant de Loire, Chenin, Cabernet, Grolleau, Chardonnay</b><span class="p"><i class="vh">glas </i>10/<i class="vh">fles </i>50</span></div><p>Frisse, licht parelende crémant. 3 jaar sur lattes, lage dosage. Toetsen van peer en witte bloemen</p></li><li><div class="r"><b>Cherry Spritz</b><span class="p">14,5</span></div><p>Huisgemaakte cocktail van zomerkersen, vodka en bubbels, aanrader!</p></li><li class="na-wit"><div class="r"><b>Picon Vin Blanc</b><span class="p">10</span></div></li><li><div class="r"><b>Pastis Duval</b><span class="p">10</span></div></li><li><div class="r"><b>Negroni</b><span class="p">14</span></div></li><li><div class="r"><b>Witte vermouth</b><span class="p">9,5</span></div></li><li><div class="r"><b>Rode vermouth</b><span class="p">9,5</span></div></li><li><div class="r"><b>Virgini</b><span class="p">9,5</span></div></li><li><div class="r"><b>Sacred English Amber Vermouth</b><span class="p">12</span></div></li><li><div class="r"><b>Cynar</b><span class="p">9,5</span></div></li><li><div class="r"><b>Sherry Fino Gran Barquero</b><span class="p">9,5</span></div></li><li><div class="r"><b>Porto wit Graham's Extra Dry</b><span class="p">9,5</span></div></li><li><div class="r"><b>Porto rood Tawny Reserve</b><span class="p">9,5</span></div></li><li class="na-wit"><div class="r"><b>Gin Sea</b><span class="p">12</span></div></li><li><div class="r"><b>Gin The Drunken Horse</b><span class="p">12</span></div></li><li><div class="r"><b>Tonic</b><span class="p">+3</span></div></li><li class="na-wit"><div class="r"><b>Absolut Vodka</b><span class="p">11</span></div></li><li><div class="r"><b>Grey Goose Vodka</b><span class="p">13</span></div></li><li><div class="r"><b>Ron Brugal Añejo</b><span class="p">11</span></div></li><li><div class="r"><b>Fris <small>(cola/tonic/...)</small></b><span class="p">+3</span></div></li></ul></section><section class="drank-groep" id="d-zonder"><h3>Non-alcoholisch</h3><ul><li><div class="r"><b>NONA - June</b><span class="p">10</span></div><p>Belgische alcoholvrije gin.</p></li><li><div class="r"><b>Opius - Albedo</b><span class="p">10</span></div><p>Alcoholvrije pastis met een afdronk van kruidnagel en kardemom.</p></li><li><div class="r"><b>Tonic</b><span class="p">3</span></div></li><li><div class="r"><b>Oranj</b><span class="p">9</span></div><p>Heerlijk fris aperitief op basis van gefermenteerd ananassap en gember.</p></li><li><div class="r"><b>Bron kombucha</b><span class="p">8,5</span></div><p>Tamarinde<br>Vent du Sud<br>Bois de Bourgogne</p></li></ul></section></div><p class="papier__nr">1 / 5</p>
           </div>
-          <div class="papier papier--drank" data-blad="2"><div class="papier__kop"><span></span><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+          <div class="papier papier--drank" data-blad="2">
             <div class="drank-kolommen"><section class="drank-groep" id="d-bier"><h3>Bier</h3><ul><li><div class="r"><b>Stella</b><span class="p">5</span></div></li><li><div class="r"><b>Gruut Wit</b><span class="p">5</span></div></li><li><div class="r"><b>Moinette Bio</b><span class="p">6</span></div></li><li><div class="r"><b>Duvel</b><span class="p">6</span></div></li><li><div class="r"><b>Chimay Triple</b><span class="p">6</span></div></li><li><div class="r"><b>Papegaei</b><span class="p">6</span></div></li><li><div class="r"><b>Steeple Triple</b><span class="p">7</span></div></li><li><div class="r"><b>St. Bernardus Abt 12</b><span class="p">7</span></div></li><li><div class="r"><b>Orval gerijpt</b><span class="p">8</span></div></li><li><div class="r"><b>Oud Bruin Rolling Hills</b><span class="p">8</span></div></li><li class="na-wit"><div class="r"><b>Haeseveld Tripel</b><span class="p">6</span></div></li><li><div class="r"><b>L' Arogante</b><span class="p">6</span></div></li><li><div class="r"><b>Geuze Mariage Parfait <small>37,5 cl</small></b><span class="p">12</span></div></li><li><div class="r"><b>Geuze Oud Beersel <small>37,5 cl</small></b><span class="p">14</span></div></li><li><div class="r"><b>Oud Beersel Oude Kriek <small>37,5 cl</small></b><span class="p">14</span></div></li><li><div class="r"><b>Heilig Hart Brouwerij - Sabbat 2020 <small>75 cl</small></b><span class="p">45</span></div><p>Fantastisch friszuur bier uit Wetteren. 15 maand maceratie met duindoornbes en 20 maand in amfora. Voor liefhebbers van bijzondere geuzes.</p></li><li class="na-wit"><div class="r"><b>Ypra alcoholvrij (0,4%)</b><span class="p">6</span></div></li></ul></section><section class="drank-groep" id="d-fris"><h3>Fris</h3><ul><li><div class="r"><b>Water (0,5 l) <small>plat/bruisend</small></b><span class="p">6</span></div></li><li><div class="r"><b>Cola / Zero</b><span class="p">4</span></div></li><li><div class="r"><b>Tonic Gasco</b><span class="p">4</span></div></li><li><div class="r"><b>Ginger beer</b><span class="p">5</span></div></li><li><div class="r"><b>Sap van 't moment</b><span class="p">5</span></div></li></ul></section></div><p class="papier__nr">2 / 5</p>
           </div>
-          <div class="papier papier--drank" data-blad="3"><div class="papier__kop"><span></span><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+          <div class="papier papier--drank" data-blad="3">
             <div class="drank-kolommen"><section class="drank-groep drank-groep--wijn" id="d-schuim"><h3>Schuim</h3><p class="glfl" aria-hidden="true"><span>GL</span><span>FL</span></p><ul><li><div class="r"><b>D'hellekapelle, pet nat, Dornfelder, Heuvelland, 2024</b><span class="p">52</span></div><p>Fris en aromatisch, met toetsen van rood fruit en een levendige zuurtjes. Ongefilterd en puur met een fruitige, zachte afdronk.</p></li><li><div class="r"><b>Champagne Lacroix-Triaulaire, Aube, Le Biographe, Pinot noir, Pinot meunier, Chardonnay</b><span class="p">76</span></div><p>Weelderige en complexe champagne met toetsen van steenfruit en vijg, gedoseerd op 5g.</p></li><li><div class="r"><b>Champagne Lacroix - Triaulaire, L'interprète extra brut, Chardonnay, Pinot noir, 2019</b><span class="p">89</span></div><p>4 jaar "sur lattes" en 6g dosage. Mooie toetsen van amandel en brioche. Een champagne met karakter!</p></li><li><div class="r"><b>Josep Coca, Gran Reserva brut nature, Penedes, Corpinnat, 2017</b><span class="p">89</span></div><p>Josep Coca Gran Reserva brut nature heeft 67 maanden sur lattes gerijpt en heeft een zero dosage. De xarel-lo en macabeo druiven zijn afkomstig van oude wijnstokken aangeplant door Josep Coca, de opa van de huidige eigenaar en wijnmaker Marcel Sabate. Fijne parel, fris en loepzuiver!</p></li><li><div class="r"><b>Fleury, Notes blanches, brut nature, Côtes des Bar, Pinot blanc, 2014</b><span class="p">160</span></div><p>Notes Blanches is een bijzondere champagne van het biodynamische huis Fleury in de Cote des Bar. Gemaakt van 100% Pinot Blanc. Het aroma is elegant, met tonen van witte bloemen, peer, appel en een hint van amandel en brioche. De smaak is fris en zacht romig, gedragen door een minerale spanning.</p></li></ul></section><section class="drank-groep drank-groep--wijn" id="d-rose"><h3>Rosé</h3><ul><li><div class="r"><b>Château de Gragnos, Cosmos, Languedoc, Grenache&amp;Carignan, 2025</b><span class="p">45</span></div><p>Licht geparfumeerde doch intense rosé met veel diepgang. De blend van Carignan en Grenache draagt bij aan een fruitige afdronk van aardbei en gekonfijt rood fruit.</p></li><li><div class="r"><b>Thomas Harteneck, Baden, Pinot noir &amp; Cabernet Carol, 2023</b><span class="p">50</span></div><p>Diepe, sappige natuurrosé met indrukwekkende lengte die doet denken aan een gekoelde rode wijn. Toetsen van lychee, framboos en rozenblaadjes.</p></li><li><div class="r"><b>Menard Pierre, Rosetta MMXXIV, Loire, Cabernet Franc, Grolleau, Chenin, 2024</b><span class="p">64</span></div><p>Karaktervolle Rosé uit Anjou. Deze blend van wit en rood brengt een fraîcheur met lengte die weinig tot de verbeelding laat. Kers, rode appel en gekonfijte frambozen nemen de bovenhand in deze zomerse rosé!</p></li></ul></section></div><p class="papier__nr">3 / 5</p>
           </div>
-          <div class="papier papier--drank papier--een" data-blad="4"><div class="papier__kop"><span></span><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+          <div class="papier papier--drank papier--een" data-blad="4">
             <div class="drank-kolommen"><section class="drank-groep drank-groep--wijn" id="d-wit"><h3>Wit</h3><p class="glfl" aria-hidden="true"><span>GL</span><span>FL</span></p><ul><li><div class="r"><b>Domaine David Régnier, Guichardière, Chenin blanc, Saumur, Loire</b><span class="p">50</span></div><p>Elegante aroma's van wit fruit gecombineerd met tonen van honing, amandel en subtiele, frisse zuren. De wijn heeft een strakke, minerale ruggengraat en een mooie, volle textuur.</p></li><li><div class="r"><b>Mátyás Somlyó, Strekov, Slovakije, Pinot blanc, 2021</b><span class="p">52</span></div><p>Zuivere natuurwijn uit Zuid-Slovakije gerijpt op Hongaarse Eik. Schilmaceratie van 20 dagen brengt florale toetsen aan tafel van abrikoos en perzik. Licht oxidatief in afdronk.</p></li><li><div class="r"><b>Il Vinco, Forestico, Lazio, Moscato &amp; Procanico, 2022</b><span class="p">54</span></div><p>Complexe orange voor de natuurwijnliefhebber! Korte maceratie van twee dagen. Gedroogde abrikoos en heel veel bloemetjes.</p></li><li><div class="r"><b>Domaine Florent Delaunay, Clos du Paradis, Loire, Muscadet de Saivre et Maine sur lie, Melon de Bourgogne, 2025</b><span class="p">55</span></div><p>Een strakke, verfrissende aanzet met levendige zuren. Dankzij de lange rijping sur lie heeft de wijn een verrassend romige structuur en vulling op de tong. De smaak combineert sappig citrusfruit met een diepe, zilte mineraliteit.</p></li><li><div class="r"><b>Andrea Miro, Textura 5, Garnatxa Blanca, Terra Alta, Catalonië, 2023</b><span class="p">56</span></div><p>Amfoorwijn met toetsen van rijp citrusfruit en gele appel, gecombineerd met nootachtige en rokerige ondertonen. De wijn heeft een vlezige textuur en zachte zuren.</p></li><li><div class="r"><b>Sand&amp;Schotter, Jaunegg, Steiermark, Weissburgunder, 2022</b><span class="p">58</span></div><p>Frisse natuurwijn die voortkomt uit een zandrijke bodem. Levendige zuren met toetsen van vanille.</p></li><li><div class="r"><b>Domaine de l'Encantade, Sempre Felic, Lledoner Pelut, Macabeu, Carignan Blanc et Gris, Roussillon, 2022</b><span class="p">58</span></div><p>Levendige en zuivere natuurwijn met delicate florale toetsen. Toch rijk door 10 dagen schilmaceratie voor de macabeu.</p></li><li><div class="r"><b>Pacaud Vignerons, Monsieur Jacques, Bourgogne blanc, Chardonnay, 2023</b><span class="p">68</span></div><p>Zuivere natuurwijn met een rijping 'lie fine' voor 9 maanden in inox en betonnen citernes.</p></li><li><div class="r"><b>David Régnier, Magniacus, Saumur, Chenin, 2022</b><span class="p">75</span></div><p>Rijke en complexe Chenin uit Zuidelijk Loire. Rijpe peer, lichte honingtoets, toch voldoende spanning. Absolute aanrader!</p></li><li><div class="r"><b>Weingut Machherndl, Smaragd, Ried Kollmütz, Oostenrijk, Riesling, 2023</b><span class="p">78</span></div><p>Loepzuivere neus van rijpe perzik en ziltige mineralen. In de mond ontmoeten strakke citruszuren een rijke, gestructureerde textuur met een subtiel 'funky' karakter. De afdronk is opvallend lang, verfrissend droog en intens mineraal.</p></li></ul><p class="drank-slot">—<br>Vraag naar onze suggesties per glas!</p></section></div><p class="papier__nr">4 / 5</p>
           </div>
-          <div class="papier papier--drank papier--een" data-blad="5"><div class="papier__kop"><span></span><span class="papier__k" aria-hidden="true">K</span><p class="papier__info">Kortrijksesteenweg 27<br>B-9000 Gent<br><a href="tel:+3293119989">09 311 99 89</a><br>www.kruidtuingent.be<br><span class="papier__uren"><b>Lunch</b><br>12:00 - 14:00<br><b>Diner</b><br>19:00 - 21:30</span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
+          <div class="papier papier--drank papier--een" data-blad="5">
             <div class="drank-kolommen"><section class="drank-groep drank-groep--wijn" id="d-rood"><h3>Rood</h3><p class="glfl" aria-hidden="true"><span>GL</span><span>FL</span></p><ul><li><div class="r"><b>Lestignac, Fleuve, Merlot, Bergerac, 2023</b><span class="p">44</span></div><p>Gemakkelijk drinkbare merlot, enkel opvoeding op inox en beton. Klein rood fruit, kan ook licht gekoeld!</p></li><li><div class="r"><b>David Regnier, Loire, Sinua, 2022</b><span class="p">46</span></div><p>Sappige, lichte en kruidige rode amfoor wijn. Ideaal bij gevogelte en vis. Kan zeker ook gekoeld geserveerd worden!</p></li><li><div class="r"><b>Tregole Chianti Classico, Castellina, Sangiovese, 2023</b><span class="p">52</span></div><p>Rijk, soepel en zeer gelaagde Sangiovese zonder veel tannines. Rijpe braambes, lichte toets van kaneel die resulteert in een romige en lange afdronk. Perfecte match bij wild, gevogelte en licht gebakken rood vlees.</p></li><li><div class="r"><b>Tufenkian, Red Armenian blend, Vayots dzor, Areni &amp; Tozot, 2023</b><span class="p">54</span></div><p>Karaktervolle blend van twee inheemse Armeense druiven die zijn terroir kent op vulkanische kleigrond. Diep, intens en fijne tannine.</p></li><li><div class="r"><b>La Tuilière, Domaine de Piéblanc, Grenache, Syrah, Carignan, Cinsault, AOP Ventoux, 2024</b><span class="p">55</span></div><p>Krachtig, sappig en verfijnd. De aanzet is gul met gestoofd fruit. Dankzij de kalksteenbodems en de hooggelegen wijngaarden (300 meter) heeft de wijn een mooie spanning, minerale frisheid en een elegante structuur. De tannines zijn rijp en fluwelig zacht, met een aanhoudende en harmonieuze afdronk.</p></li><li><div class="r"><b>Maverlan, Marguerite, Gamay, Charente, 2020</b><span class="p">54</span></div><p>Rijke Gamay uit Charente, ten oosten van de Bordeaux-regio. De typische sappigheid van een pure gamay gecombineerd met een licht tanninerijke afdronk. Kers, aardbei, rabarber spelen mee in de expressie.</p></li><li><div class="r"><b>Kéké Descombes, Beaujolais Villages, Beaujolais-Morgon, Gamay, 2023</b><span class="p">65</span></div><p>Sappige natuurwijn uit de Beaujolais. De wijnranken kennen voornamelijk een terroir van graniet wat bijdraagt aan de structuur en minerale afdronk van deze wijn. Toetsen van kaneel en rode bessen.</p></li><li><div class="r"><b>Il Macchione, Toscana, Vino nobile de Montepulciano, Sangiovese, 2021</b><span class="p">78</span></div><p>In de neus heeft de wijn intense aroma's van rijp donker bosfruit, leder en subtiele aardse tonen. De smaak is verfijnd en gestructureerd, met stevige maar rijpe tannine en levendige zuurtjes die tot een lange, complexe afdronk leiden.</p></li><li><div class="r"><b>Aretheal Negre, Garnatxa, Carignena, Colls de Porrera, DOQ Priorat, 2023</b><span class="p">85</span></div><p>Aretheal Negre 2023 toont een diepe, robijnrode kleur en opent in de neus met expressieve aroma's van rijp zwart fruit, mediterrane kruiden en een subtiele toets van specerijen. In de mond is de wijn krachtig doch elegant, gedragen door een levendige frisheid en de typische mineraliteit van de Prioratse leisteen (llicorella). De afdronk is lang en harmonieus.</p></li></ul></section></div><p class="papier__nr">5 / 5</p>
           </div>
         </div>
         <div class="bladen__nav"><button type="button" class="bladen__knop" data-blad-stap="-1" aria-label="Vorige bladzijde">←</button><span class="bladen__teller">1 / 5</span><button type="button" class="bladen__knop" data-blad-stap="1" aria-label="Volgende bladzijde">→</button></div>
       </div>
-      <div class="paneel" role="tabpanel" id="p-opmaat" aria-labelledby="tab-opmaat" hidden data-ai="uit">
-        <div class="om">
-          <div class="om__links">
-            <p class="om__titel">Jouw kaart, <em>op maat</em>.</p>
-            <p class="om__uitleg">Zeg wat je wil of niet mag. De kaart past zich aan: wat past, wat de keuken kan aanpassen en welke drank erbij hoort.</p>
-            <form class="om-vraag" autocomplete="off">
-              <label class="sr-only" for="om-tekst">Jouw wens</label>
-              <textarea id="om-tekst" maxlength="300" rows="3" placeholder="Bv. ik ben zwanger en eet geen rauw vlees"></textarea>
-              <button type="submit">Pas aan</button>
-            </form>
-            <div class="om-voorbeelden" aria-label="Voorbeelden">
-              <button type="button" data-voorbeeld="Ik ben zwanger">Ik ben zwanger</button>
-              <button type="button" data-voorbeeld="Ik eet vegetarisch">Vegetarisch</button>
-              <button type="button" data-voorbeeld="Geen alcohol, ik moet nog rijden">Geen alcohol, ik rijd</button>
-              <button type="button" data-voorbeeld="Witte wijn bij de vis, fles onder 55 euro">Witte wijn bij de vis onder €55</button>
-              <button type="button" data-voorbeeld="Ik ben allergisch aan noten">Notenallergie</button>
-              <button type="button" data-voorbeeld="No shellfish please, and something fresh to drink">In English</button>
-            </div>
-            <div class="om-ai">
-              <p class="om-ai__status" role="status">Snelle modus.</p>
-              <div class="om-ai__balk" aria-hidden="true"><i></i></div>
-              <button class="om-ai__knop" type="button" hidden>Zet de slimme AI aan<small>Eenmalig ± 300 MB, draait op je eigen toestel</small></button>
-            </div>
-          </div>
-          <div class="om-uit" aria-live="polite"></div>
-        </div>
+      <div class="paneel" role="tabpanel" id="p-opmaat" aria-labelledby="tab-opmaat" hidden>
+        <div class="krudie-raam"><iframe title="Krudie, de hulp van Kruidtuin: de kaart op maat" data-src="krudie.html?in=site" allow="clipboard-write"></iframe></div>
       </div>
     </div>
   </section>
@@ -823,17 +825,41 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
     streep.style.left = t.offsetLeft + "px";
     streep.style.width = t.offsetWidth + "px";
   }
+  // een glijdend blok onder de actieve tab; het nieuwe blad schuift in vanaf de kant van de tab
+  const tabRij = $(".tabs"), duim = document.createElement("span");
+  duim.className = "tabs__duim"; duim.setAttribute("aria-hidden", "true"); if (tabRij) tabRij.prepend(duim);
+  function zetDuim() { const t = actieveTab(); if (!t) return; duim.style.width = t.offsetWidth + "px"; duim.style.transform = "translateX(" + t.offsetLeft + "px)"; }
+  // Op maat = Krudie zelf, in de site (laadt pas als de gast de tab opent)
+  function laadKrudie() {
+    const f = $(".krudie-raam iframe"); if (f && !f.src) f.src = f.dataset.src;
+  }
   function kies(tab, focus) {
+    const vorige = actieveTab(), richting = tabs.indexOf(tab) - tabs.indexOf(vorige);
     tabs.forEach(t => {
       const aan = t === tab;
       t.setAttribute("aria-selected", aan ? "true" : "false");
       t.tabIndex = aan ? 0 : -1;
       const paneel = document.getElementById(t.getAttribute("aria-controls"));
-      if (paneel) paneel.hidden = !aan;
+      if (!paneel) return;
+      paneel.hidden = !aan;
+      if (aan && richting) { paneel.classList.remove("komt-in", "van-links"); void paneel.offsetWidth; paneel.classList.add("komt-in"); if (richting < 0) paneel.classList.add("van-links"); }
     });
-    zetStreep();
+    const isKrudie = tab.dataset.hash === "opmaat";
+    if (isKrudie) laadKrudie();
+    document.documentElement.classList.toggle("krudie-open", isKrudie);
+    zetStreep(); zetDuim();
     if (focus) tab.focus();
   }
+  addEventListener("resize", zetDuim);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(zetDuim);
+  requestAnimationFrame(zetDuim);
+  // "Vraag het Krudie": naar de tab Op maat, waar Krudie in de site zit
+  $$('.krudie-knop, a[href="#opmaat"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const t = tabs.find(x => x.dataset.hash === "opmaat"); if (!t) return;
+    kies(t); history.replaceState(null, "", "#opmaat");
+    const m = $("#menu"); if (m) m.scrollIntoView({ behavior: minderBeweging.matches ? "auto" : "smooth" });
+  }));
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => { kies(t); history.replaceState(null, "", "#" + t.dataset.hash); });
     t.addEventListener("keydown", e => {
@@ -869,7 +895,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
       delen.forEach((deel, i) => {
         if (i === 0) { blad.classList.add("is-kolom"); const kol = $(".drank-kolommen", blad); kol.replaceChildren(deel); return; }
         const nieuw = blad.cloneNode(false); nieuw.classList.add("is-kolom");
-        nieuw.append(kop.cloneNode(true));
+        if (kop) nieuw.append(kop.cloneNode(true));
         const kol = document.createElement("div"); kol.className = "drank-kolommen"; kol.append(deel); nieuw.append(kol);
         nieuw.append($(".papier__nr", blad).cloneNode(true));
         vorige.after(nieuw); vorige = nieuw;
@@ -1004,9 +1030,8 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   }
 })();
 </script>
-<a class="krudie-knop" href="krudie.html" aria-label="Vraag het aan Krudie, de hulp van Kruidtuin"><img src="img/krudie.svg" width="44" height="55" alt=""><span>Vraag het <b>Krudie</b></span></a>
+<a class="krudie-knop" href="#opmaat" aria-label="Vraag het aan Krudie, de hulp van Kruidtuin"><img src="img/krudie.svg" width="44" height="55" alt=""><span>Vraag het <b>Krudie</b></span></a>
 <script src="menu-ai-engine.js"></script>
 <script src="kruidtuin-ai.js"></script>
-<script src="menu-ai.js"></script>
 </body>
 </html>
