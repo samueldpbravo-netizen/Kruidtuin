@@ -115,7 +115,9 @@
       wifi: "Voor de wifi vraag je het best even aan het personeel.",
       betalen: "Afrekenen doe je bij het personeel. Vraag hen gerust welke betaalmanieren kunnen.",
       ober: "Steek gerust even je hand op, het personeel komt meteen naar je toe.",
-      wie: "Ik ben Krudie, de digitale hulp van Kruidtuin 🌿 Ik ben geen mens: ik ken de kaart, de dranken en het restaurant, en ik draai gewoon op je eigen gsm. Voor alles wat ik niet weet, is het personeel er.",
+      werking: { lunch: "Bij de lunch kies je per gang één gerecht: dat is het menu van 3 gangen (€49). Staat er \"en/of\", dan mag je ook allebei nemen: neem je bij gang 2 de vis én het vlees, dan heb je 4 gangen (€65). Kaas in plaats van ijs kost € 8 extra, kaas én ijs € 14 extra.",
+        diner: "Bij het diner krijg je alle 5 gangen (€79), je hoeft niets te kiezen. Enkel bij de laatste gang kies je ijs of kaas: kaas kost € 8 extra, kaas én ijs samen € 14 extra." },
+      wie: "Ik ben Krudie, de AI-hulp van Kruidtuin 🌿 Ik ben geen mens: ik ken de kaart, de dranken en het restaurant, en ik draai gewoon op je eigen gsm. Voor alles wat ik niet weet, is het personeel er.",
       naam: "Ik heet Krudie, naar de kruidentuin 🌿",
       kan: "Ik pas de kaart aan aan je dieet of allergie, zoek een drank die past, vertel wat er in een gerecht zit, en weet hoe laat het is en wanneer we open zijn. Probeer maar: \"Ik eet geen vis\" of \"Wat is het dessert?\"",
       hoegaat: () => kies(["Heel goed, dank je! Mijn blaadjes staan recht 🌿 En met jou? Waarmee kan ik helpen?", "Prima, dank je! Klaar om je te helpen met de kaart."]),
@@ -157,7 +159,9 @@
       wifi: "For the wifi, best ask the staff.",
       betalen: "You pay with the staff. Ask them which payment methods work.",
       ober: "Just raise your hand, the staff will come right over.",
-      wie: "I'm Krudie, Kruidtuin's digital helper 🌿 I'm not a person: I know the menu, the drinks and the restaurant, and I run right on your own phone. For anything I don't know, the staff are here.",
+      werking: { lunch: "At lunch you pick one dish per course: that's the 3-course menu (€49). Where it says \"and/or\", you may take both: fish and meat at course 2 makes 4 courses (€65). Cheese instead of ice cream is € 8 extra, cheese and ice cream € 14 extra.",
+        diner: "At dinner you get all 5 courses (€79), no need to choose. Only at the last course you pick ice cream or cheese: cheese is € 8 extra, cheese and ice cream together € 14 extra." },
+      wie: "I'm Krudie, Kruidtuin's AI helper 🌿 I'm not a person: I know the menu, the drinks and the restaurant, and I run right on your own phone. For anything I don't know, the staff are here.",
       naam: "My name is Krudie, after the herb garden 🌿",
       kan: "I adapt the menu to your diet or allergy, find a drink that fits, tell you what's in a dish, and know the time and when we're open. Try: \"I don't eat fish\" or \"What's for dessert?\"",
       hoegaat: "Very well, thanks! Leaves up 🌿 And you? How can I help?",
@@ -240,11 +244,19 @@
     if (ids.includes("tijd") && ids.includes("uren") && !/\b(hoe ?laat is het|what time is it)\b/.test(z)) ids.splice(ids.indexOf("tijd"), 1);
     if (ids.includes("dag") && ids.includes("uren")) ids.splice(ids.indexOf("dag"), 1);
     if (ids.includes("weer") && ids.includes("hoegaat")) ids.splice(ids.indexOf("hoegaat"), 1);
-    // "kindermenu" gaat over kinderen, niet over het menu; "reserveren" in "tafelgenoot" telt niet
+    // hoe het menu werkt: alles kiezen of één per gang? wat betekent +8 en +14?
+    const overMenu = /\b(menu|menus|gang|gangen|lunch|diner|dinner|gerecht\w*|en of|courses?|course|kaart|keuzes?)\b/.test(z);
+    const werking = /\b(hoe werkt (het|dat|dit|de kaart|het menu|de lunch|het diner)|how does (it|this|the menu|lunch|dinner) work|supplement|kaas en (dessert|ijs)|cheese and (dessert|ice cream)|wat betekent|what does .* mean)\b/.test(z)
+      || (overMenu && /\b(alle|allemaal|alles|keuze\w*|kiezen|kies|samenstel\w*|samengesteld|moet ik|mag ik|moeten we|mogen we|allebei|beide|alle 3|alle drie|of is (het|dat)|choose|choice|both|all of|pick|do i have to|can i have)\b/.test(z));
+    if (werking) { ids.splice(0, ids.length, ...ids.filter(i => i !== "prijs" && i !== "kan")); ids.unshift("werking"); }
     const uit = [];
     ids.forEach(id => {
       if (id === "tijd") uit.push(t.tijd(n));
       else if (id === "dag") { uit.push(t.dag(n)); uit.push(...uren(t, n, { dag: n.dag, plus: 0 }).slice(0, 1)); }
+      else if (id === "werking") {
+        const mo = /\b(lunch|middag|noon)\b/.test(z) ? "lunch" : /\b(diner|dinner|avond|vanavond|tonight)\b/.test(z) ? "diner" : null;
+        if (mo) uit.push(t.werking[mo]); else uit.push(t.werking.lunch, t.werking.diner);
+      }
       else if (id === "uren") { uit.push(...uren(t, n, dagInfo)); if (!dagInfo && /feestdag|holiday|kerst|christmas|nieuwjaar|new year/.test(z)) uit.push(t.feest); }
       else if (t[id]) uit.push(typeof t[id] === "function" ? t[id](n) : t[id]);
     });
@@ -252,6 +264,7 @@
     const moment = /\b(lunch|middag|noon)\b/.test(z) ? "lunch" : /\b(diner|dinner|avond|vanavond|tonight)\b/.test(z) ? "diner" : standaardMoment(n);
     const gang = GANG.find(g => g.re.test(z));
     const wilWeten = /\b(wat is|wat zit|wat zijn|wat eten|wat hebben|wat krijg|hoe is|vertel|bevat|zit er|ingredient|allergeen|allergenen|what is|whats|what's|tell me|contains|in the|what do you|is er)\b/.test(z) || /\?$/.test(String(tekst).trim());
+    if (werking) { if (ids.length) ctx.vorige = ids[0]; return { ids, antwoorden: uit, moment: standaardMoment(n), nu: n }; }
     if (gang && !ids.length) { const a = gangAntwoord(gang.id, t, taal, kaart, moment); if (a) { uit.push(a); ids.push("gang"); } }
     if (!o.geenGerecht && (!ids.length || wilWeten)) {
       const gs = zoekGerecht(z, kaart);

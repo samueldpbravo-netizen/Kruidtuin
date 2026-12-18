@@ -39,10 +39,13 @@
   /* ---------- teksten ---------- */
   const Z = {
     nl: {
-      intro: "Hallo! Ik ben Krudie, jouw hulp vandaag.",
-      welkom: ["Hallo! Ik ben Krudie 🌿 Zeg wat je niet mag of niet wil, dan pas ik de kaart hierboven aan.", "Vraag me ook wat er in een gerecht zit, welke wijn past, hoe laat het is of wanneer we open zijn."],
+      intro: "Hallo! Ik ben Krudie, de AI-hulp van Kruidtuin.",
+      welkom: ["Hallo! Ik ben Krudie 🌿 Ik ben geen mens, maar een AI: een computerhulp die de kaart kent.", "Typ hieronder je vraag of tik op een knop. Bijvoorbeeld: \"Ik eet geen vis\". Dan pas ik de kaart aan."],
+      hoe: "Hoe werkt het?",
+      uitleg: { lunch: "Kies per gang één gerecht: dan zijn het 3 gangen. Neem je bij gang 2 allebei, dan zijn het 4 gangen. Kaas in plaats van ijs: + €8. Kaas én ijs: + €14.",
+        diner: "Je krijgt alle 5 gangen. Bij gang 5 kies je ijs of kaas (kaas: + €8). Kaas én ijs: + €14." },
       terug: "Welkom terug! Wat wil je nog weten?",
-      denkt: "denkt na…", status: "Hulp van Kruidtuin", statusSlim: "✦ Slimme modus aan",
+      denkt: "denkt na…", status: "AI-hulp van Kruidtuin", statusSlim: "✦ Slimme modus aan",
       titel: "Wat eten we vandaag?", titelOpMaat: "Jouw kaart op maat", kaartNu: "De kaart", kaartJij: "Jouw kaart",
       past: "Past", aanpassen: "Wordt aangepast", vragen: "Vraag het personeel",
       menuWens: "Hierboven staat de kaart. Zeg wat je niet mag of niet wil, dan pas ik ze aan.",
@@ -62,14 +65,17 @@
       opnieuw: "Oké, we beginnen opnieuw. Wat wil je weten?",
       tafelgenoot: "Jij drinkt geen alcohol, dus de wijn is voor je tafelgenoot. Vraag gerust naar de alcoholvrije dranken.",
       slimLaden: "Slimme modus laden", slimAan: "✦ Slimme modus staat aan, op je eigen toestel.", slimFout: "De slimme modus lukt niet op dit toestel. Ik begrijp je ook zo.",
-      snel: ["Wat staat er op het menu?", "Ik ben zwanger", "Ik eet vegetarisch", "Notenallergie", "Witte wijn onder €50", "Geen alcohol, ik rijd", "Wat is het dessert?", "Hebben jullie een kindermenu?", "Tot hoe laat is de keuken open?"],
+      snel: ["Hoe werkt het menu?", "Wat staat er op het menu?", "Ik ben zwanger", "Ik eet vegetarisch", "Notenallergie", "Witte wijn onder €50", "Geen alcohol, ik rijd", "Wat is het dessert?", "Hebben jullie een kindermenu?", "Tot hoe laat is de keuken open?"],
       begin: "Opnieuw", lunch: "Lunch", diner: "Diner", groter: "Chat groter maken", kleiner: "Chat kleiner maken", glas: " glas"
     },
     en: {
-      intro: "Hi! I'm Krudie, your helper today.",
-      welkom: ["Hi! I'm Krudie 🌿 Tell me what you can't or don't want to eat, and I'll adapt the menu above.", "Ask me what's in a dish, which wine fits, what time it is or when we're open."],
+      intro: "Hi! I'm Krudie, Kruidtuin's AI helper.",
+      welkom: ["Hi! I'm Krudie 🌿 I'm not a person but an AI: a computer helper that knows the menu.", "Type your question below or tap a button. For example: \"I don't eat fish\". Then I'll adapt the menu."],
+      hoe: "How does it work?",
+      uitleg: { lunch: "Pick one dish per course: that's 3 courses. Take both at course 2 and it's 4 courses. Cheese instead of ice cream: + €8. Cheese and ice cream: + €14.",
+        diner: "You get all 5 courses. At course 5 you pick ice cream or cheese (cheese: + €8). Cheese and ice cream: + €14." },
       terug: "Welcome back! What else would you like to know?",
-      denkt: "thinking…", status: "Kruidtuin's helper", statusSlim: "✦ Smart mode on",
+      denkt: "thinking…", status: "Kruidtuin's AI helper", statusSlim: "✦ Smart mode on",
       titel: "What are we eating today?", titelOpMaat: "Your menu, tailored", kaartNu: "The menu", kaartJij: "Your menu",
       past: "Fits", aanpassen: "Will be adapted", vragen: "Ask the staff",
       menuWens: "The menu is up top. Tell me what you can't or don't want to eat and I'll adapt it.",
@@ -89,7 +95,7 @@
       opnieuw: "Okay, let's start over. What would you like to know?",
       tafelgenoot: "You don't drink alcohol, so the wine is for your companion. Just ask for the alcohol-free drinks.",
       slimLaden: "Loading smart mode", slimAan: "✦ Smart mode is on, on your own device.", slimFout: "Smart mode doesn't work on this device. I understand you anyway.",
-      snel: ["What's on the menu?", "I'm pregnant", "I'm vegetarian", "Nut allergy", "White wine under €50", "No alcohol, I'm driving", "What's for dessert?", "Is there a kids' menu?", "Until when is the kitchen open?"],
+      snel: ["How does the menu work?", "What's on the menu?", "I'm pregnant", "I'm vegetarian", "Nut allergy", "White wine under €50", "No alcohol, I'm driving", "What's for dessert?", "Is there a kids' menu?", "Until when is the kitchen open?"],
       begin: "Start over", lunch: "Lunch", diner: "Dinner", groter: "Make chat bigger", kleiner: "Make chat smaller", glas: " glass"
     }
   };
@@ -115,11 +121,9 @@
   function zetBlad(s) {
     if (s === true) s = "open"; if (s === false) s = "midden";
     stand = s;
-    pasMee(() => {
-      blad.classList.remove("sleept"); blad.style.height = "";
-      blad.classList.toggle("is-open", s === "open");
-      blad.classList.toggle("is-dicht", s === "dicht");
-    });
+    blad.classList.remove("sleept"); blad.style.height = "";
+    blad.classList.toggle("is-open", s === "open");
+    blad.classList.toggle("is-dicht", s === "dicht");
     greep.setAttribute("aria-expanded", String(s !== "dicht"));
     greep.setAttribute("aria-label", s === "open" ? t().kleiner : t().groter);
     if (s !== "dicht") setTimeout(naarOnder, 480);
@@ -154,9 +158,9 @@
   greep.addEventListener("pointerup", loslaten); greep.addEventListener("pointercancel", loslaten);
   // wie begint te typen, krijgt het gesprek terug
   const popOp = () => { if (stand === "dicht") zetBlad("midden"); };
+  // wie de kaart aanraakt, wil de kaart zien: de chat zakt naar beneden (enkel het tekstvak blijft)
+  $(".kaart").addEventListener("pointerdown", () => { if (stand === "midden" && !inSite && !matchMedia("(orientation:landscape) and (max-height:599px)").matches) { invoer.blur(); zetBlad("dicht"); } });
   invoer.addEventListener("focus", popOp); invoer.addEventListener("input", popOp);
-  // als het blad klaar is met bewegen, past de kaart zich aan de nieuwe ruimte aan
-  blad.addEventListener("transitionend", e => { if (e.target === blad && e.propertyName === "height") pas(); });
 
   /* ---------- chatberichten (kort) ---------- */
   const naarOnder = () => { lijst.scrollTop = lijst.scrollHeight; };
@@ -256,7 +260,7 @@
       sec.animate(richting ? [{ opacity: 0, transform: `translateX(${Math.sign(richting) * 26}px)` }, { opacity: 1, transform: "none" }]
         : [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: richting ? 340 : 480, easing: ease });
     }
-    const rijen = sec.querySelectorAll(enkelLijst ? ".drank li, .omslaan" : ".rij, .cat, .drank li, .omslaan, .voet, .terug, .sub, .kaart__noot");
+    const rijen = sec.querySelectorAll(enkelLijst ? ".drank li, .omslaan" : ".rij, .cat, .drank li, .omslaan, .voet, .uitleg, .terug, .sub, .kaart__noot");
     rijen.forEach((r, i) => r.animate([{ opacity: 0, transform: enkelLijst ? `translateX(${Math.sign(richting) * 16}px)` : "translateY(10px)" }, { opacity: 1, transform: "none" }],
       { duration: 360, delay: Math.min(480, 50 + i * 38), easing: ease, fill: "backwards" }));
   }
@@ -311,6 +315,7 @@
       const r = el("p", "prijs"); const bed = el("span", null, x.extra ? "+ " : ""); bed.append(el("i", "eur", "€"), x.bedrag.toFixed(1).replace(".", ",")); r.append(bed, el("b", null, x.label)); voet.append(r);
     });
     sec.append(voet);
+    const uitleg = t().uitleg[m.moment]; if (uitleg) { const u = el("p", "uitleg"); u.append(el("b", null, t().hoe), " " + uitleg); sec.append(u); }
     if (metStatus) sec.append(el("p", "kaart__noot", t().noot));
   }
 
@@ -368,16 +373,21 @@
       if (d.oms || rest.length) { const w = hoofd.lastIndexOf(" "), staart = el("span", "drank__staart", hoofd.slice(w + 1)); staart.append(el("span", "drank__plus", "+")); naam.append(hoofd.slice(0, w + 1), staart); }
       else naam.textContent = hoofd;
       const prijs = el("span", "drank__prijs");
-      const eur = n => [el("span", "eur", "€"), geld(n)];
-      if (d.glas != null) prijs.append(el("small", null, taal === "en" ? "glass" : "glas"), ...eur(d.glas), "  ", el("small", null, taal === "en" ? "bottle" : "fles"), ...eur(d.prijs));
-      else prijs.append(d.extra ? "+ " : "", ...eur(d.prijs));
+      const eur = n => { const s = el("span", "drank__bedrag"); s.append(el("span", "eur", "€"), geld(n)); return s; };
+      if (d.glas != null) { prijs.classList.add("is-twee"); prijs.append(el("small", null, taal === "en" ? "glass" : "glas"), eur(d.glas), el("small", null, taal === "en" ? "bottle" : "fles"), eur(d.prijs)); }
+      else if (d.extra) { prijs.append(el("small", null, taal === "en" ? "extra" : "extra"), eur(d.prijs)); li.classList.add("is-erbij"); naam.prepend(el("span", "erbij", taal === "en" ? "add" : "erbij")); }
+      else prijs.append(eur(d.prijs));
       b.append(naam, prijs);
       // één regel per drank; streek, druif en beschrijving komen tevoorschijn bij een tik
       const meer = [rest.join(", "), d.oms].filter(Boolean);
       if (meer.length) {
         const o = el("span", "drank__oms"), i = el("span"); meer.forEach((x, n) => i.append(n ? el("span", "drank__uitleg", x) : el("b", "drank__meer", x))); o.append(i); b.append(o);
         b.setAttribute("aria-expanded", "false");
-        b.addEventListener("click", () => { const open = li.classList.toggle("is-open"); b.setAttribute("aria-expanded", String(open)); setTimeout(pas, 380); });
+        b.addEventListener("click", () => {
+          const was = [...ul.children].map(x => x.classList.contains("is-open")), nu = !li.classList.contains("is-open");
+          const zet = staat => [...ul.children].forEach((x, i) => { const aan = staat(x, i); x.classList.toggle("is-open", aan); const k = x.querySelector("button"); if (k.hasAttribute("aria-expanded")) k.setAttribute("aria-expanded", String(aan)); });
+          zacht(() => zet(x => x === li && nu), () => zet((x, i) => was[i]));
+        });
       } else b.disabled = true;
       li.append(b); ul.append(li);
     });
@@ -430,19 +440,16 @@
     pasMaat(sec); void sec.offsetHeight; sec.style.transition = "";
     zetLijn(sec, true);
   }
-  // het blad verandert van hoogte: meet eerst waar de kaart uitkomt, dan bewegen blad en letters samen (geen sprong)
-  function pasMee(zet) {
+  // iets op de kaart gaat open of dicht: meet eerst hoe groot de letters worden, dan bewegen tekst en letters samen
+  function zacht(zet, terug) {
     const sec = $(".kaart");
-    if (rustig || !sec || !sec.clientHeight || !(window.CSS && "registerProperty" in CSS)) { zet(); return; }
-    const oudH = blad.getBoundingClientRect().height, oudS = getComputedStyle(sec).getPropertyValue("--s").trim() || "1";
-    blad.style.transition = "none";
-    zet();
-    const doel = pasMaat(sec);
-    blad.style.height = oudH + "px"; sec.style.setProperty("--s", oudS);
-    void blad.offsetHeight;
-    blad.style.transition = ""; sec.style.transition = "";
-    blad.style.height = ""; sec.style.setProperty("--s", doel);
-    zetLijn(sec, false);
+    if (rustig || !sec || !sec.clientHeight || !(window.CSS && "registerProperty" in CSS)) { zet(); pas(); return; }
+    const oudS = getComputedStyle(sec).getPropertyValue("--s").trim() || "1";
+    sec.classList.add("meet");
+    zet(); const doel = pasMaat(sec);
+    terug(); sec.style.setProperty("--s", oudS); void sec.offsetHeight;
+    sec.classList.remove("meet"); sec.style.transition = "";
+    zet(); sec.style.setProperty("--s", doel);
   }
   addEventListener("resize", () => pas());
   // wat er past, in woorden, voor het moment dat op de kaart staat

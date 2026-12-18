@@ -90,7 +90,7 @@ body.is-binnen:not(.is-intro) .kop__av.is-geland{ animation:land .5s var(--veer)
 .klaar:active{ transform:scale(.95); }
 
 /* ---------- podium (boven): wensen, lunch/diner/drank, de kaart ---------- */
-.podium{ flex:1 1 auto; min-height:0; overflow:hidden; padding:2px 14px 14px; display:flex; flex-direction:column; gap:10px; transition:opacity .35s var(--ease), transform .45s var(--ease); }
+.podium{ flex:1 1 auto; min-height:0; overflow:hidden; padding:2px 14px calc(3px + 26px + 66px + env(safe-area-inset-bottom) + 12px); display:flex; flex-direction:column; gap:10px; transition:opacity .35s var(--ease), transform .45s var(--ease); }
 .podium > *{ flex-shrink:0; }
 .podium__boven, .podium__titel, .podium .dranken, .podium__acties, .podium__noot, .podium .slim{ display:none !important; }
 .podium__kop:not(:has(.wensen:not([hidden]))){ display:none; }
@@ -174,18 +174,26 @@ body.is-binnen:not(.is-intro) .kop__av.is-geland{ animation:land .5s var(--veer)
 .drank button:disabled{ cursor:default; color:inherit; }
 .drank__naam{ font-weight:800; font-stretch:92%; font-size:1.02em; line-height:1.15; }
 .drank__prijs{ font-weight:850; font-stretch:90%; font-size:1.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.drank__prijs small{ font-weight:650; font-stretch:125%; font-size:.55em; letter-spacing:.08em; color:var(--grijs); margin-right:.3em; text-transform:uppercase; }
-.drank__meer{ display:block; font-weight:650; color:var(--grijs); }
-.drank__uitleg{ display:block; margin-top:.15em; }
-.drank__oms{ grid-column:1 / -1; display:grid; grid-template-rows:0fr; transition:grid-template-rows .35s var(--ease); }
-.drank__oms > span{ overflow:hidden; font-weight:500; font-size:.84em; line-height:1.35; color:var(--inkt); }
+.drank__prijs small{ font-weight:650; font-stretch:125%; font-size:.55em; letter-spacing:.08em; color:var(--grijs); margin-right:.5em; text-transform:uppercase; }
+.drank__prijs.is-twee{ display:grid; grid-template-columns:auto auto; align-items:baseline; column-gap:.2em; row-gap:.15em; }
+.drank__prijs.is-twee small{ justify-self:start; margin-right:.6em; }
+.drank__prijs.is-twee .drank__bedrag{ justify-self:end; }
+.drank li.is-erbij .drank__naam{ font-weight:700; color:var(--grijs); }
+.erbij{ display:inline-block; margin-right:.5em; padding:.2em .45em .1em; background:var(--munt-zacht); color:var(--inkt); font-weight:700; font-stretch:120%; font-size:.6em; letter-spacing:.08em; text-transform:uppercase; vertical-align:.15em; }
+.kaart.meet, .kaart.meet *{ transition:none !important; }
+.uitleg{ margin:.7em 0 0; padding:.55em .7em .5em; background:var(--munt-licht); border-left:3px solid var(--munt); font-weight:500; font-size:.74em; line-height:1.4; }
+.uitleg b{ font-weight:800; }
+.drank__meer{ display:block; font-weight:650; font-stretch:120%; font-size:.72em; letter-spacing:.08em; text-transform:uppercase; color:var(--munt-diep); }
+.drank__uitleg{ display:block; margin-top:.35em; font-size:1.02em; line-height:1.4; }
+.drank__oms{ grid-column:1 / -1; display:grid; grid-template-rows:0fr; transition:grid-template-rows .48s var(--ease); }
+.drank__oms > span{ overflow:hidden; font-weight:500; font-size:.84em; line-height:1.35; color:var(--inkt); border-left:3px solid var(--munt); padding-left:.7em !important; }
 .drank li.is-open .drank__oms{ grid-template-rows:1fr; }
-.drank li.is-open .drank__oms > span{ padding:.3em 0 .1em; }
+.drank li.is-open .drank__oms > span{ padding:.4em 0 .35em; margin-top:.25em; }
 .drank__plus{ font-weight:800; color:var(--munt-diep); margin-left:.3em; display:inline-block; transition:transform .3s var(--ease); }
 .drank li.is-open .drank__plus{ transform:rotate(45deg); }
 
 /* ---------- blad (onder): de chat. Drie standen: dicht (enkel het tekstvak), 1/3, open. Slepen kan omhoog en omlaag. ---------- */
-.blad{ position:relative; z-index:2; flex:0 0 auto; height:var(--blad); display:flex; flex-direction:column; overflow:hidden; background:var(--blad-k);
+.blad{ position:absolute; left:0; right:0; bottom:0; z-index:2; height:var(--blad); display:flex; flex-direction:column; overflow:hidden; background:var(--blad-k);
   border-top:3px solid var(--inkt); box-shadow:0 -12px 32px rgba(11,15,13,.08); padding-bottom:env(safe-area-inset-bottom);
   transition:height .48s var(--ease); }
 .blad.is-open{ height:calc(100% - var(--kop) - 26px); }
@@ -239,7 +247,8 @@ html.in-site .app{ height:100vh; }
   html.in-site .app{ display:grid; grid-template-columns:minmax(0,1fr) minmax(320px, 40%); grid-template-rows:var(--kop) minmax(0,1fr); }
   html.in-site .kop{ grid-column:1 / -1; border-bottom:2px solid var(--inkt); }
   html.in-site .podium{ grid-row:2; padding:14px 18px 18px; opacity:1 !important; transform:none !important; }
-  html.in-site .blad, html.in-site .blad.is-open, html.in-site .blad.is-dicht{ grid-row:2; height:auto; border-top:0; border-left:2px solid var(--inkt); box-shadow:none; }
+  html.in-site .podium{ padding-bottom:18px; }
+  html.in-site .blad, html.in-site .blad.is-open, html.in-site .blad.is-dicht{ position:relative; grid-row:2; height:auto; border-top:0; border-left:2px solid var(--inkt); box-shadow:none; }
   html.in-site .blad__greep{ display:none; }
   html.in-site .blad .snel, html.in-site .blad .berichten{ opacity:1; pointer-events:auto; }
   html.in-site .snel{ flex-wrap:wrap; padding-top:12px; }
@@ -251,7 +260,8 @@ html.in-site .app{ height:100vh; }
   .demo-band{ grid-column:1 / -1; }
   .kop{ grid-column:1 / -1; padding-left:max(14px, env(safe-area-inset-left)); padding-right:max(14px, env(safe-area-inset-right)); }
   .podium{ grid-row:3; padding-left:max(16px, env(safe-area-inset-left)); opacity:1 !important; transform:none !important; }
-  .blad, .blad.is-open, .blad.is-dicht{ grid-row:3; height:auto; border-top:0; border-left:2px solid var(--inkt); box-shadow:none; padding-right:env(safe-area-inset-right); }
+  .podium{ padding-bottom:14px; }
+  .blad, .blad.is-open, .blad.is-dicht{ position:relative; grid-row:3; height:auto; border-top:0; border-left:2px solid var(--inkt); box-shadow:none; padding-right:env(safe-area-inset-right); }
   .blad__greep{ display:none; }
   .blad .snel, .blad .berichten{ opacity:1; pointer-events:auto; }
   .snel{ padding-top:10px; }
