@@ -440,6 +440,8 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
 .tabs{ position:relative; }
 .tab{ position:relative; z-index:1; transition:color .3s, background-color .2s; }
 .tab[aria-selected="true"]{ background:transparent !important; color:var(--papier) !important; }
+a.tab--krudie{ display:flex; align-items:center; justify-content:center; text-decoration:none; line-height:normal; }
+a.tab--krudie:hover{ background:var(--munt); }
 .tabs__duim{ position:absolute; z-index:0; top:0; left:0; height:100%; border-radius:999px; background:var(--inkt); transition:transform .42s cubic-bezier(.2,.8,.2,1), width .42s cubic-bezier(.2,.8,.2,1); pointer-events:none; }
 @media (prefers-reduced-motion:reduce){ .paneel.komt-in{ animation:none; } .tabs__duim{ transition:none; } }
 /* de tabs: vier even grote vakken */
@@ -526,7 +528,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
           <button class="tab" type="button" role="tab" id="tab-lunch" aria-controls="p-lunch" aria-selected="true" data-hash="lunch">Lunch</button>
           <button class="tab" type="button" role="tab" id="tab-diner" aria-controls="p-diner" aria-selected="false" tabindex="-1" data-hash="diner">Diner</button>
           <button class="tab" type="button" role="tab" id="tab-drank" aria-controls="p-drank" aria-selected="false" tabindex="-1" data-hash="drank">Drank</button>
-          <button class="tab" type="button" role="tab" id="tab-opmaat" aria-controls="p-opmaat" aria-selected="false" tabindex="-1" data-hash="opmaat">Op maat ✦</button>
+          <a class="tab tab--krudie" href="krudie.html">Krudie ✦</a>
           <span class="tabs__streep" aria-hidden="true"></span>
         </div>
       </div>
@@ -565,9 +567,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
         </div>
         <div class="bladen__nav"><button type="button" class="bladen__knop" data-blad-stap="-1" aria-label="Vorige bladzijde">←</button><span class="bladen__teller">1 / 5</span><button type="button" class="bladen__knop" data-blad-stap="1" aria-label="Volgende bladzijde">→</button></div>
       </div>
-      <div class="paneel" role="tabpanel" id="p-opmaat" aria-labelledby="tab-opmaat" hidden>
-        <div class="krudie-raam"><iframe title="Krudie, de hulp van Kruidtuin: de kaart op maat" data-src="krudie.html?in=site" allow="clipboard-write"></iframe></div>
-      </div>
+
     </div>
   </section>
 
@@ -829,10 +829,8 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   const tabRij = $(".tabs"), duim = document.createElement("span");
   duim.className = "tabs__duim"; duim.setAttribute("aria-hidden", "true"); if (tabRij) tabRij.prepend(duim);
   function zetDuim() { const t = actieveTab(); if (!t) return; duim.style.width = t.offsetWidth + "px"; duim.style.transform = "translateX(" + t.offsetLeft + "px)"; }
-  // Op maat = Krudie zelf, in de site (laadt pas als de gast de tab opent)
-  function laadKrudie() {
-    const f = $(".krudie-raam iframe"); if (f && !f.src) f.src = f.dataset.src;
-  }
+  // oude link naar "Op maat": Krudie heeft nu een eigen pagina
+  if (location.hash === "#opmaat") location.replace("krudie.html");
   function kies(tab, focus) {
     const vorige = actieveTab(), richting = tabs.indexOf(tab) - tabs.indexOf(vorige);
     tabs.forEach(t => {
@@ -844,22 +842,12 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
       paneel.hidden = !aan;
       if (aan && richting) { paneel.classList.remove("komt-in", "van-links"); void paneel.offsetWidth; paneel.classList.add("komt-in"); if (richting < 0) paneel.classList.add("van-links"); }
     });
-    const isKrudie = tab.dataset.hash === "opmaat";
-    if (isKrudie) laadKrudie();
-    document.documentElement.classList.toggle("krudie-open", isKrudie);
     zetStreep(); zetDuim();
     if (focus) tab.focus();
   }
   addEventListener("resize", zetDuim);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(zetDuim);
   requestAnimationFrame(zetDuim);
-  // "Vraag het Krudie": naar de tab Op maat, waar Krudie in de site zit
-  $$('.krudie-knop, a[href="#opmaat"]').forEach(a => a.addEventListener("click", e => {
-    e.preventDefault();
-    const t = tabs.find(x => x.dataset.hash === "opmaat"); if (!t) return;
-    kies(t); history.replaceState(null, "", "#opmaat");
-    const m = $("#menu"); if (m) m.scrollIntoView({ behavior: minderBeweging.matches ? "auto" : "smooth" });
-  }));
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => { kies(t); history.replaceState(null, "", "#" + t.dataset.hash); });
     t.addEventListener("keydown", e => {
@@ -1030,7 +1018,7 @@ dialog.jur::backdrop{ background:rgba(11,15,13,.75); }
   }
 })();
 </script>
-<a class="krudie-knop" href="#opmaat" aria-label="Vraag het aan Krudie, de hulp van Kruidtuin"><img src="img/krudie.svg" width="44" height="55" alt=""><span>Vraag het <b>Krudie</b></span></a>
+<a class="krudie-knop" href="krudie.html" aria-label="Vraag het aan Krudie, de hulp van Kruidtuin"><img src="img/krudie.svg" width="44" height="55" alt=""><span>Vraag het <b>Krudie</b></span></a>
 <script src="menu-ai-engine.js"></script>
 <script src="kruidtuin-ai.js"></script>
 </body>
