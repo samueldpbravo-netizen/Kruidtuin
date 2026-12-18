@@ -115,8 +115,11 @@
   function zetBlad(s) {
     if (s === true) s = "open"; if (s === false) s = "midden";
     stand = s;
-    blad.classList.toggle("is-open", s === "open");
-    blad.classList.toggle("is-dicht", s === "dicht");
+    pasMee(() => {
+      blad.classList.remove("sleept"); blad.style.height = "";
+      blad.classList.toggle("is-open", s === "open");
+      blad.classList.toggle("is-dicht", s === "dicht");
+    });
     greep.setAttribute("aria-expanded", String(s !== "dicht"));
     greep.setAttribute("aria-label", s === "open" ? t().kleiner : t().groter);
     if (s !== "dicht") setTimeout(naarOnder, 480);
@@ -144,7 +147,6 @@
       let doel = rij.reduce((a, b) => Math.abs(h[b] - nu) < Math.abs(h[a] - nu) ? b : a);
       if (v < -0.45) doel = rij.find(s => h[s] > nu + 10) || "open";
       else if (v > 0.45) doel = rij.slice().reverse().find(s => h[s] < nu - 10) || "dicht";
-      blad.classList.remove("sleept"); blad.style.height = "";
       zetBlad(doel);
     }
     setTimeout(() => { gesleept = false; }, 0);
@@ -270,8 +272,15 @@
     zetSeg();
     sec.classList.toggle("is-op-maat", metStatus);
     sec.dataset.m = podiumStaat.moment;
-    if (podiumStaat.moment === "drank" && metDrank) tekenDrank(sec, richting, enkelLijst);
-    else tekenMenu(sec, menus, metStatus);
+    if (podiumStaat.moment === "drank" && metDrank) {
+      // zoveel mogelijk dranken op één blad; pas een volgend blad als ze echt niet meer leesbaar passen
+      const vorigSub = sec.dataset.subI;
+      for (let bladen = 1; ; bladen++) {
+        sec.replaceChildren();
+        const n = tekenDrank(sec, richting, enkelLijst, bladen, vorigSub);
+        if (!n || pasMaat(sec) >= 0.84 || Math.ceil(n / (bladen + 1)) < 3) break;
+      }
+    } else tekenMenu(sec, menus, metStatus);
     pas();
     beweeg(sec, richting, nieuw, enkelLijst);
   }
@@ -291,7 +300,7 @@
         if (metStatus && o.status === "aanpassen") kopje.append(el("span", "tag tag--aan", t().tagAan(o.redenen || [])));
         if (metStatus && o.status === "vragen") kopje.append(el("span", "tag tag--vraag", t().tagVraag(o.redenen || [])));
         d.append(kopje);
-        if (o.rest || ex) { const r = el("small", null, o.rest || ""); if (ex) r.append(" ", el("i", null, "+" + geld(ex))); d.append(r); }
+        if (o.rest || ex) { const r = el("small", null, o.rest || ""); if (ex) r.append(" ", el("i", null, "+ €" + geld(ex))); d.append(r); }
         kol.append(d);
       });
       li.append(kol); ol.append(li);
@@ -299,13 +308,13 @@
     sec.append(ol);
     const voet = el("div", "voet");
     kaart.menus.filter(x => x.moment === m.moment).forEach(x => {
-      const r = el("p", "prijs"); r.append(el("span", null, (x.extra ? "+" : "") + x.bedrag.toFixed(1).replace(".", ",")), el("b", null, x.label)); voet.append(r);
+      const r = el("p", "prijs"); const bed = el("span", null, x.extra ? "+ " : ""); bed.append(el("i", "eur", "€"), x.bedrag.toFixed(1).replace(".", ",")); r.append(bed, el("b", null, x.label)); voet.append(r);
     });
     sec.append(voet);
     if (metStatus) sec.append(el("p", "kaart__noot", t().noot));
   }
 
-  function tekenDrank(sec, richting, enkelLijst) {
+  function tekenDrank(sec, richting, enkelLijst, aantalBladen, vorigSub) {
     const voorJou = podiumStaat.dranken.length > 0;
     const g = podiumStaat.drankGroep;
     // stap 1: de inhoud
@@ -323,42 +332,45 @@
         li.append(b); ol.append(li);
       });
       sec.append(ol);
-      return;
+      return 0;
     }
     // stap 2: één categorie
     const cat = g === "voor" ? { id: "voor", nl: "Voor jou", en: "For you", subs: [] } : CATS.find(c => c.id === g);
-    const terug = el("div", "terug"); const tb = el("button", null, "← " + t().drankTitel); tb.type = "button";
+    const terug = el("div", "terug"); const tb = el("button", null); tb.type = "button"; tb.innerHTML = PIJL_L;
+    tb.setAttribute("aria-label", taal === "en" ? "Back to drinks" : "Terug naar drank");
     tb.addEventListener("click", () => { podiumStaat.drankGroep = null; wissel(-1); });
     terug.append(tb, el("h2", null, naamVan(cat))); sec.append(terug);
     const subs = (cat.subs || []).filter(s => kaart.dranken.some(s.f));
     let sub = subs.find(s => s.id === podiumStaat.drankSub) || subs[0];
     if (subs.length > 1) {
-      const rij = el("div", "seg sub"); rij.style.setProperty("--n", subs.length); rij.setAttribute("role", "tablist");
-      rij.append(el("span", "seg__duim"));
-      const nu = subs.indexOf(sub), vorig = Number(sec.dataset.subI != null && enkelLijst ? sec.dataset.subI : nu);
-      rij.style.setProperty("--i", vorig);
+      const rij = el("div", "sub"); rij.setAttribute("role", "tablist");
+      const nu = subs.indexOf(sub), vorig = Number(vorigSub != null && enkelLijst ? vorigSub : nu);
       subs.forEach((s, i) => {
         const b = el("button", null, naamVan(s)); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(s === sub));
         b.addEventListener("click", () => { if (s === sub) return; podiumStaat.drankSub = s.id; podiumStaat.drankBlad = 0; wissel(i - nu, true); });
         rij.append(b);
       });
+      rij.append(el("span", "sub__lijn"));
+      rij.dataset.van = vorig; rij.dataset.nu = nu;
       sec.dataset.subI = nu;
-      if (vorig !== nu) requestAnimationFrame(() => requestAnimationFrame(() => rij.style.setProperty("--i", nu)));
       sec.append(rij);
     }
     const alles = g === "voor" ? podiumStaat.dranken.slice(0, 4) : kaart.dranken.filter(sub.f);
-    // een lange groep wordt in bladzijden verdeeld (max 6 per blad), zoals een kaart die je omslaat
-    const bladen = Math.ceil(alles.length / 6), per = Math.ceil(alles.length / Math.max(1, bladen));
+    // past de groep niet op één blad, dan wordt ze verdeeld in bladzijden, zoals een kaart die je omslaat
+    const bladen = Math.max(1, Math.min(aantalBladen || 1, alles.length)), per = Math.ceil(alles.length / bladen);
     const blz = Math.min(bladen - 1, Math.max(0, podiumStaat.drankBlad || 0));
     const lijst = alles.slice(blz * per, blz * per + per);
     const ul = el("ul", "drank");
     lijst.forEach(d => {
       const li = el("li"), b = el("button"); b.type = "button";
       const [hoofd, ...rest] = d.naam.split(/,\s+/);
-      const naam = el("span", "drank__naam", hoofd); if (d.oms || rest.length) naam.append(el("span", "drank__plus", "+"));
+      const naam = el("span", "drank__naam");
+      if (d.oms || rest.length) { const w = hoofd.lastIndexOf(" "), staart = el("span", "drank__staart", hoofd.slice(w + 1)); staart.append(el("span", "drank__plus", "+")); naam.append(hoofd.slice(0, w + 1), staart); }
+      else naam.textContent = hoofd;
       const prijs = el("span", "drank__prijs");
-      if (d.glas != null) prijs.append(el("small", null, taal === "en" ? "glass" : "glas"), geld(d.glas) + "  ", el("small", null, taal === "en" ? "bottle" : "fles"), geld(d.prijs));
-      else prijs.append((d.extra ? "+" : "") + geld(d.prijs));
+      const eur = n => [el("span", "eur", "€"), geld(n)];
+      if (d.glas != null) prijs.append(el("small", null, taal === "en" ? "glass" : "glas"), ...eur(d.glas), "  ", el("small", null, taal === "en" ? "bottle" : "fles"), ...eur(d.prijs));
+      else prijs.append(d.extra ? "+ " : "", ...eur(d.prijs));
       b.append(naam, prijs);
       // één regel per drank; streek, druif en beschrijving komen tevoorschijn bij een tik
       const meer = [rest.join(", "), d.oms].filter(Boolean);
@@ -372,7 +384,7 @@
     sec.append(ul);
     if (bladen > 1) {
       const nav = el("div", "omslaan"), naar = d => { const n = blz + d; if (n < 0 || n >= bladen) return; podiumStaat.drankBlad = n; wissel(d, true); };
-      const v = el("button", null, "←"), w = el("button", null, "→"); v.type = w.type = "button";
+      const v = el("button"), w = el("button"); v.type = w.type = "button"; v.innerHTML = PIJL_L; w.innerHTML = PIJL_R;
       v.setAttribute("aria-label", taal === "en" ? "Previous page" : "Vorige bladzijde"); w.setAttribute("aria-label", taal === "en" ? "Next page" : "Volgende bladzijde");
       v.disabled = blz === 0; w.disabled = blz === bladen - 1;
       v.addEventListener("click", () => naar(-1)); w.addEventListener("click", () => naar(1));
@@ -384,12 +396,53 @@
       ul.addEventListener("pointerup", e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) naar(dx < 0 ? 1 : -1); });
     }
     if (podiumStaat.tafelgenoot && g === "voor") sec.append(el("p", "kaart__noot", t().tafelgenoot));
+    return alles.length;
+  }
+  // de kaart is een vaste pagina: alles past erop, de letters worden kleiner tot het past (nooit scrollen)
+  const PIJL_L = '<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const PIJL_R = '<svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // de grootste letters waarbij alles op de kaart past (meet zonder animatie)
+  function pasMaat(sec) {
+    sec.style.transition = "none";
+    let s = 1; sec.style.setProperty("--s", s);
+    while (sec.scrollHeight > sec.clientHeight + 1 && s > 0.5) { s = Math.round((s - 0.04) * 100) / 100; sec.style.setProperty("--s", s); }
+    return s;
+  }
+  // het lijntje onder de gekozen soort; glijdt van de vorige soort naar de nieuwe
+  function zetLijn(sec, glij) {
+    const rij = sec.querySelector(".sub"); if (!rij) return;
+    const lijn = rij.querySelector(".sub__lijn"), knop = i => rij.querySelectorAll("button")[i];
+    // alle soorten op één regel: de letters krimpen tot ze passen
+    rij.style.fontSize = ""; let f = 1;
+    while (rij.scrollWidth > rij.clientWidth + 1 && f > 0.72) { f -= 0.04; rij.style.fontSize = f + "em"; }
+    const op = b => { if (b) { lijn.style.left = b.offsetLeft + "px"; lijn.style.width = b.offsetWidth + "px"; } };
+    const nu = knop(Number(rij.dataset.nu)), van = knop(Number(rij.dataset.van));
+    if (glij && van && van !== nu && !rustig) {
+      lijn.style.transition = "none"; op(van); void lijn.offsetWidth; lijn.style.transition = "";
+      requestAnimationFrame(() => op(nu));
+    } else { op(nu); }
+    rij.dataset.van = rij.dataset.nu;
+    if (nu && rij.scrollWidth > rij.clientWidth) rij.scrollTo({ left: nu.offsetLeft - (rij.clientWidth - nu.offsetWidth) / 2, behavior: glij && !rustig ? "smooth" : "auto" });
   }
   // de kaart is een vaste pagina: alles past erop, de letters worden kleiner tot het past (nooit scrollen)
   function pas() {
     const sec = $(".kaart"); if (!sec || !sec.clientHeight) return;
-    let s = 1; sec.style.setProperty("--s", s);
-    while (sec.scrollHeight > sec.clientHeight + 1 && s > 0.5) { s = Math.round((s - 0.04) * 100) / 100; sec.style.setProperty("--s", s); }
+    pasMaat(sec); void sec.offsetHeight; sec.style.transition = "";
+    zetLijn(sec, true);
+  }
+  // het blad verandert van hoogte: meet eerst waar de kaart uitkomt, dan bewegen blad en letters samen (geen sprong)
+  function pasMee(zet) {
+    const sec = $(".kaart");
+    if (rustig || !sec || !sec.clientHeight || !(window.CSS && "registerProperty" in CSS)) { zet(); return; }
+    const oudH = blad.getBoundingClientRect().height, oudS = getComputedStyle(sec).getPropertyValue("--s").trim() || "1";
+    blad.style.transition = "none";
+    zet();
+    const doel = pasMaat(sec);
+    blad.style.height = oudH + "px"; sec.style.setProperty("--s", oudS);
+    void blad.offsetHeight;
+    blad.style.transition = ""; sec.style.transition = "";
+    blad.style.height = ""; sec.style.setProperty("--s", doel);
+    zetLijn(sec, false);
   }
   addEventListener("resize", () => pas());
   // wat er past, in woorden, voor het moment dat op de kaart staat

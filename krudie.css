@@ -107,10 +107,11 @@ body.is-binnen:not(.is-intro) .kop__av.is-geland{ animation:land .5s var(--veer)
 .seg button{ position:relative; z-index:1; border:0; background:none; padding:9px 4px 8px; border-radius:999px; font-weight:800; font-stretch:105%; font-size:.86rem; letter-spacing:.04em; text-transform:uppercase; transition:color .3s; }
 .seg button[aria-selected="true"]{ color:var(--papier); }
 
+@property --s{ syntax:'<number>'; inherits:true; initial-value:1; }
 /* de kaart: een VASTE pagina zoals het blad op de site. Ze scrolt nooit; de letters schalen (--s) tot alles erop past. */
 .kaart{ --s:1; flex:1 1 auto; min-height:0; overflow:hidden; display:flex; flex-direction:column; background:var(--blad-k); color:var(--inkt);
   border-top:3px solid var(--inkt); box-shadow:0 1px 0 var(--lijn-licht), 0 14px 30px rgba(11,15,13,.10);
-  padding:calc(10px * var(--s) + 4px) 16px calc(10px * var(--s) + 4px); font-size:calc(16px * var(--s)); }
+  padding:calc(10px * var(--s) + 4px) 16px calc(10px * var(--s) + 4px); font-size:calc(16px * var(--s)); transition:--s .48s var(--ease); }
 .kaart > *{ flex:none; }
 /* menu */
 .gangen{ list-style:none; margin:auto 0; padding:0; }
@@ -147,13 +148,18 @@ body.is-binnen:not(.is-intro) .kop__av.is-geland{ animation:land .5s var(--veer)
 .cat:hover .cat__pijl, .cat:active .cat__pijl{ background:var(--inkt); color:var(--papier); transform:translateX(3px); }
 .cat--jou{ background:var(--munt-zacht); padding-inline:.6em; margin-bottom:.2em; }
 /* drank, stap 2: één categorie, met terug en (bij wijn, bier) kleine vakjes */
-.terug{ display:flex; align-items:center; justify-content:space-between; gap:.6em; padding-bottom:.5em; border-bottom:2px solid var(--inkt); }
-.terug button{ display:inline-flex; align-items:center; gap:.4em; border:2px solid var(--inkt); border-radius:999px; background:none; padding:.35em .8em .28em .6em;
-  font-weight:800; font-stretch:105%; font-size:.66em; letter-spacing:.05em; text-transform:uppercase; transition:background-color .2s, color .2s; }
-.terug button:hover{ background:var(--inkt); color:var(--papier); }
-.terug h2{ margin:0; font-weight:900; font-stretch:94%; font-size:1.45em; line-height:1; text-transform:uppercase; }
-.sub{ margin-top:.6em; font-size:.92em; border-width:1.5px; }
-.sub button{ padding:.5em .2em .42em; font-size:.74em; }
+.terug{ display:flex; align-items:center; gap:.7em; padding-bottom:.35em; border-bottom:2px solid var(--inkt); }
+.terug button{ flex:none; width:2em; height:2em; display:grid; place-items:center; border:2px solid var(--inkt); border-radius:50%; background:none; padding:0; transition:background-color .2s, color .2s, transform .25s var(--ease); }
+.terug button:hover, .terug button:active{ background:var(--inkt); color:var(--papier); transform:translateX(-2px); }
+.terug h2{ margin:0; font-weight:900; font-stretch:94%; font-size:1.3em; line-height:1; text-transform:uppercase; }
+/* soorten binnen een categorie: tekst op één regel, een lijntje glijdt naar de gekozen soort */
+.sub{ position:relative; display:flex; justify-content:space-between; gap:.9em; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid var(--lijn); }
+.sub::-webkit-scrollbar{ display:none; }
+.sub button{ flex:none; white-space:nowrap; border:0; background:none; padding:.62em 0 .5em; font-weight:800; font-stretch:105%; font-size:.7em; letter-spacing:.05em; text-transform:uppercase; color:var(--grijs); transition:color .3s; }
+.sub button[aria-selected="true"]{ color:var(--inkt); }
+.sub__lijn{ position:absolute; bottom:0; left:0; width:0; height:3px; background:var(--inkt); pointer-events:none; transition:left .42s var(--ease), width .42s var(--ease); }
+.drank__staart{ white-space:nowrap; }
+.eur{ font-style:normal; font-weight:650; font-size:.78em; margin-right:.12em; color:var(--grijs); }
 .drank{ list-style:none; margin:.3em 0 auto; padding:0; touch-action:pan-y; }
 .omslaan{ display:flex; align-items:center; justify-content:center; gap:1em; padding-top:.5em; }
 .omslaan button{ width:2.3em; height:2.3em; border:2px solid var(--inkt); border-radius:50%; background:none; font-weight:800; transition:background-color .2s, color .2s, opacity .2s; }
