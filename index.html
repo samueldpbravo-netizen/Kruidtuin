@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Kruidtuin · Restaurant in Gent</title>
 <meta name="description" content="Restaurant Kruidtuin, Kortrijksesteenweg 27 in Gent. Lichte seizoenskeuken met producten van lokale kweek. Lunch van drie of vier gangen vanaf 49 euro, vijfgangendiner 79 euro. Open op dinsdag, woensdag, vrijdag en zaterdag.">
 <meta name="theme-color" content="#6CBA96">
@@ -525,6 +525,27 @@ a.prak__groot:hover{ color:var(--munt); }
   .menu-noot{ font-size:1.05em; } .menu-allergie{ font-size:1em; }
   .papier--menu .prijs .label{ font-size:.9em; }
 }
+/* drankkaart op gsm: groepen samen, uitleg klapt open (Samuel 18 dec) */
+@media (max-width:699px){
+  .papier--drank .drank-groep + .drank-groep{ break-before:auto; margin-top:1.6em; }
+  .papier--drank li.klapt > p{ display:none; }
+  .papier--drank li.klapt.is-open > p{ display:block; margin:.3em 0 .35em; padding:.45em .6em; background:#E3F1E9; border-left:2px solid var(--munt); font-size:.9em; line-height:1.4; }
+  .papier--drank li.klapt .r{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .papier--drank li.klapt .r b::after{ content:""; display:inline-block; width:.42em; height:.42em; margin-left:.5em; border-right:1.6px solid var(--grijs); border-bottom:1.6px solid var(--grijs); transform:translateY(-.2em) rotate(45deg); transition:transform .2s; }
+  .papier--drank li.klapt.is-open .r b::after{ transform:translateY(0) rotate(-135deg); }
+  .papier--drank li{ padding:.42em 0 .4em !important; }
+  /* lunch en diner: zelfde rustige maat als de drankkaart */
+  .papier--menu .gerecht__hoofd{ font-size:1.15em !important; }
+  .papier--menu .gerecht p{ font-size:.95em !important; }
+  .papier--menu .prijs b{ font-size:1.3em !important; }
+  .papier--menu .prijs .label{ font-size:.78em !important; }
+  .menu-uitleg{ font-size:.98em !important; }
+  .menu-noot{ font-size:.95em !important; } .menu-allergie{ font-size:.9em !important; }
+}
+html{ touch-action:manipulation; }
+/* kleinere belknop en een iets kleiner woord op de eerste foto */
+.knop{ font-size:.82rem; padding:14px 22px 13px 18px; gap:.7em; clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+.hero__badge{ font-size:clamp(2.2rem, 6.6vw, 6.2rem); font-size:clamp(2.2rem, 10.6cqi, 6.4rem); }
 </style>
 <link rel="stylesheet" href="menu-ai.css">
 <script>
@@ -611,14 +632,14 @@ a.prak__groot:hover{ color:var(--munt); }
       <div class="paneel" role="tabpanel" id="p-lunch" aria-labelledby="tab-lunch">
         <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Lunch</h3><p class="papier__info"><span class="papier__uren"><span><b>Lunch</b> 12:00 – 14:00</span><span><b>Diner</b> 19:00 – 21:30</span></span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
           <ol class="gangen"><li class="gang"><span class="gang__nr">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span><span class="gerecht__komma">, </span><span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr">2</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span><span class="gerecht__komma">, </span><span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr">3</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span><span class="gerecht__komma">, </span><span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">chutney en brood</span> <span class="gerecht__extra">+€8,0</span></p></div></div></li></ol>
-          <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>€49,0</b><span class="label">drie gangen</span></p><p class="prijs"><b>€65,0</b><span class="label">vier gangen</span></p><p class="prijs prijs--extra"><b>+€14,0</b><span class="label">supplement voor kaas én dessert</span></p></div><div class="menu-uitleg"><p class="menu-uitleg__kop">Hoe werkt het?</p><ul><li><b>3 gangen · €49</b><span>Bij elke gang kies je één gerecht.</span></li><li><b>4 gangen · €65</b><span>Bij gang 2 krijg je de vis én het vlees.</span></li><li><b>Dessert</b><span>IJs, of kaas (+ €8), of allebei (+ €14).</span></li></ul></div><p class="menu-noot">Wij serveren aangepaste wijntjes per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en&nbsp;&#8209;intoleranties</p></div>
+          <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>€49,0</b><span class="label">drie gangen</span></p><p class="prijs"><b>€65,0</b><span class="label">vier gangen</span></p><p class="prijs prijs--extra"><b>+€14,0</b><span class="label">supplement voor kaas én dessert</span></p></div><div class="menu-uitleg"><p class="menu-uitleg__kop">Hoe werkt het?</p><ul><li><b>3 gangen · €49</b><span>Bij elke gang kies je één gerecht.</span></li><li><b>4 gangen · €65</b><span>Bij gang 2 krijg je de vis én het vlees.</span></li><li><b>Dessert</b><span>IJs, of kaas (+&nbsp;€8), of allebei (+&nbsp;€14).</span></li></ul></div><p class="menu-noot">Wij serveren aangepaste wijntjes per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en&nbsp;&#8209;intoleranties</p></div>
         </div>
         <p class="kaart__onder">Vegetariër of zwanger? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu. Lactosevrije en vegan menu's bieden we niet aan.</p>
       </div>
       <div class="paneel" role="tabpanel" id="p-diner" aria-labelledby="tab-diner" hidden>
         <div class="papier papier--menu"><div class="papier__kop"><h3 class="papier__titel">Diner</h3><p class="papier__info"><span class="papier__uren"><span><b>Lunch</b> 12:00 – 14:00</span><span><b>Diner</b> 19:00 – 21:30</span></span><small>Gesloten op maandag, donderdag en zondag</small></p></div>
           <ol class="gangen"><li class="gang"><span class="gang__nr">1</span><div><div class="gerecht" data-tags="weekdieren selderij" data-soort="vis"><p><span class="gerecht__hoofd">Coquille</span><span class="gerecht__komma">, </span><span class="gerecht__rest">knolselder, viltwier</span></p></div></div></li><li class="gang"><span class="gang__nr">2</span><div><div class="gerecht" data-tags="rund rauw" data-soort="vlees"><p><span class="gerecht__hoofd">Tartaar van rundsbavette</span><span class="gerecht__komma">, </span><span class="gerecht__rest">duindoornbes, wortel, zonnebloempit</span></p></div></div></li><li class="gang"><span class="gang__nr">3</span><div><div class="gerecht" data-tags="vis weekdieren ei melk" data-soort="vis"><p><span class="gerecht__hoofd">Vlaswijting</span><span class="gerecht__komma">, </span><span class="gerecht__rest">gerookte mossel, bloemkool, béarnaise</span></p></div></div></li><li class="gang"><span class="gang__nr">4</span><div><div class="gerecht" data-tags="gevogelte melk" data-soort="vlees"><p><span class="gerecht__hoofd">Parelhoen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">rode biet, witlof, pommes Anna</span></p></div></div></li><li class="gang"><span class="gang__nr">5</span><div><div class="gerecht" data-tags="melk ei noten gluten" data-soort="veg"><p><span class="gerecht__hoofd">IJs rozemarijn</span><span class="gerecht__komma">, </span><span class="gerecht__rest">frangipane, cox appel, veenbes</span></p></div><p class="of">en/of</p><div class="gerecht" data-tags="melk gluten kaas" data-soort="veg"><p><span class="gerecht__hoofd">Selectie kazen</span><span class="gerecht__komma">, </span><span class="gerecht__rest">chutney, brood</span> <span class="gerecht__extra">+€8,0</span></p></div></div></li></ol>
-          <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>€79,0</b><span class="label">vijf gangen</span></p><p class="prijs prijs--extra"><b>+€14,0</b><span class="label">supplement voor kaas én dessert</span></p></div><div class="menu-uitleg"><p class="menu-uitleg__kop">Hoe werkt het?</p><ul><li><b>5 gangen · €79</b><span>Je krijgt alles, je hoeft niets te kiezen.</span></li><li><b>Dessert</b><span>IJs, of kaas (+ €8), of allebei (+ €14).</span></li></ul></div><p class="menu-noot">Wij kunnen wijnsuggesties serveren per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en&nbsp;&#8209;intoleranties</p></div>
+          <div class="papier__voet"><div class="prijzen"><p class="prijs"><b>€79,0</b><span class="label">vijf gangen</span></p><p class="prijs prijs--extra"><b>+€14,0</b><span class="label">supplement voor kaas én dessert</span></p></div><div class="menu-uitleg"><p class="menu-uitleg__kop">Hoe werkt het?</p><ul><li><b>5 gangen · €79</b><span>Je krijgt alles, je hoeft niets te kiezen.</span></li><li><b>Dessert</b><span>IJs, of kaas (+&nbsp;€8), of allebei (+&nbsp;€14).</span></li></ul></div><p class="menu-noot">Wij kunnen wijnsuggesties serveren per gerecht</p><p class="menu-allergie">Vraag gerust info over voedselallergieën en&nbsp;&#8209;intoleranties</p></div>
         </div>
         <p class="kaart__onder">Vegetariër of zwanger? Laat het weten bij je reservatie, dan zorgen we voor een aangepast menu. Lactosevrije en vegan menu's bieden we niet aan.</p>
       </div>
@@ -940,35 +961,45 @@ a.prak__groot:hover{ color:var(--munt); }
 
 
   /* ---------- 2b. de kaart is vast: elk blad past op het scherm, de letters schalen mee ---------- */
-  // op de gsm: elke kolom van een drankblad wordt een eigen vast blad (zoals de kaart omslaan)
+  // prijzen op de drankkaart altijd met €: "15/75" wordt "€15 / €75"
+  $$(".papier--drank .r .p").forEach(p => {
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), tn = [];
+    while (w.nextNode()) tn.push(w.currentNode);
+    tn.forEach(t => { if (t.parentElement.classList.contains("vh")) return; t.textContent = t.textContent.replace(/(\+?)(\d+(?:,\d+)?)/g, "$1€$2").replace(/\s*\/\s*/g, " / "); });
+  });
+  // op de gsm: zoals bij Krudie. Wat samen hoort staat op één blad, uitleg klapt open, alle bladen even lang
   if (matchMedia("(max-width: 699px)").matches) {
-    // elke groep op een eigen blad; lange groepen (wijn, aperitief) in twee helften
-    $$(".papier--drank").forEach(blad => {
-      const kop = $(".papier__kop", blad), delen = [];
-      $$(".drank-groep", blad).forEach(sec => {
-        const lis = $$("li", sec), lang = sec.classList.contains("drank-groep--wijn") ? lis.length > 4 : lis.length > 12;
-        delen.push(sec);
-        if (lang) {
-          const tweede = document.createElement("section"); tweede.className = sec.className;
-          const h = document.createElement("h3"); h.textContent = $("h3", sec).textContent; tweede.append(h);
-          const ul = document.createElement("ul"); lis.slice(Math.ceil(lis.length / 2)).forEach(li => ul.append(li)); tweede.append(ul);
-          const slot = $(".drank-slot", sec); if (slot) tweede.append(slot);
-          delen.push(tweede);
-        }
+    const oud = $$(".papier--drank"), sjabloon = oud[0], houder = sjabloon && sjabloon.parentElement;
+    const sec = id => document.getElementById(id);
+    const groepen = [["d-aperitief"], ["d-bier"], ["d-zonder", "d-fris"], ["d-schuim", "d-rose"], ["d-wit"], ["d-rood"]];
+    if (houder && groepen.flat().every(sec)) {
+      const kop = $(".papier__kop", sjabloon), nr = $(".papier__nr", sjabloon);
+      const nieuwe = groepen.map(ids => {
+        const b = sjabloon.cloneNode(false); b.classList.add("is-kolom"); b.removeAttribute("data-blad");
+        if (kop) b.append(kop.cloneNode(true));
+        const kol = document.createElement("div"); kol.className = "drank-kolommen";
+        ids.forEach(id => kol.append(sec(id)));
+        b.append(kol);
+        if (nr) b.append(nr.cloneNode(true));
+        return b;
       });
-      let vorige = blad;
-      delen.forEach((deel, i) => {
-        if (i === 0) { blad.classList.add("is-kolom"); const kol = $(".drank-kolommen", blad); kol.replaceChildren(deel); return; }
-        const nieuw = blad.cloneNode(false); nieuw.classList.add("is-kolom");
-        if (kop) nieuw.append(kop.cloneNode(true));
-        const kol = document.createElement("div"); kol.className = "drank-kolommen"; kol.append(deel); nieuw.append(kol);
-        nieuw.append($(".papier__nr", blad).cloneNode(true));
-        vorige.after(nieuw); vorige = nieuw;
+      houder.replaceChildren(...nieuwe);
+      nieuwe.forEach((b, i) => { $(".papier__nr", b).textContent = (i + 1) + " / " + nieuwe.length; });
+      const tel = $(".bladen__teller"); if (tel) tel.textContent = "1 / " + nieuwe.length;
+      // uitleg uitklappen: tik op een drank, de andere klapt dicht
+      $$(".papier--drank li").forEach(li => {
+        const uitleg = $(":scope > p", li); if (!uitleg) return;
+        li.classList.add("klapt"); const r = $(".r", li);
+        r.setAttribute("role", "button"); r.tabIndex = 0; r.setAttribute("aria-expanded", "false");
+        const wissel = () => {
+          const open = !li.classList.contains("is-open");
+          $$(".papier--drank li.is-open").forEach(x => { x.classList.toggle("is-open", false); $(".r", x).setAttribute("aria-expanded", "false"); });
+          if (open) { li.classList.add("is-open"); r.setAttribute("aria-expanded", "true"); }
+        };
+        r.addEventListener("click", wissel);
+        r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); wissel(); } });
       });
-    });
-    const alleBladen = $$(".papier--drank");
-    alleBladen.forEach((b, i) => { $(".papier__nr", b).textContent = (i + 1) + " / " + alleBladen.length; });
-    const tel = $(".bladen__teller"); if (tel) tel.textContent = "1 / " + alleBladen.length;
+    }
   }
   function pasBlad(b) {
     if (!b.clientHeight) return;
@@ -986,10 +1017,12 @@ a.prak__groot:hover{ color:var(--munt); }
     const welk = () => bladen.scrollLeft >= bladen.scrollWidth - bladen.clientWidth - 2 ? alle.length - 1 : Math.round(bladen.scrollLeft / (alle[0].offsetWidth + 20));
     bladen.addEventListener("scroll", () => { bladTeller.textContent = (welk() + 1) + " / " + alle.length; }, { passive: true });
     $$("[data-blad-stap]").forEach(k => k.addEventListener("click", () => {
-      const i = Math.max(0, Math.min(alle.length - 1, welk() + Number(k.dataset.bladStap)));
+      const i = (welk() + Number(k.dataset.bladStap) + alle.length) % alle.length;
       bladen.scrollTo({ left: alle[i].offsetLeft - bladen.offsetLeft, behavior: minderBeweging.matches ? "auto" : "smooth" });
     }));
   }
+  // geen inzoomen (Samuel): knijpen doet niets
+  ["gesturestart", "gesturechange"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
   /* ---------- 3. vensters (juridisch, privacy, cookies) ---------- */
   let terugFocus = null;
   function openVenster(naam) {
